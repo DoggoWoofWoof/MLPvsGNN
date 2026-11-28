@@ -1,0 +1,162 @@
+{
+ "stage": "GST1 collect",
+ "declared_in": "docs/GST1_GRAPH_BUCKETS.md",
+ "set": "multihoprag",
+ "utc": "2026-11-28T22:05:32Z",
+ "nodes": 609,
+ "questions": 1130,
+ "stores": {
+  "pool": {
+   "nodes": 609,
+   "rows": 608,
+   "entries": 50164,
+   "empty_nodes": 0.0016420361247947454,
+   "max": 273,
+   "mean": 82.50657894736842,
+   "percentile_len": {
+    "p50": 78,
+    "p90": 133,
+    "p95": 163,
+    "p99": 196,
+    "p99.9": 273
+   },
+   "share_rows_over_25": 0.9506578947368421,
+   "share_entries_over_25": 0.9893349812614624,
+   "share_rows_over_50": 0.78125,
+   "share_entries_over_50": 0.9076429311857108,
+   "mean_degree": 82.37110016420361,
+   "density": 0.13547878316480857,
+   "gini": 0.26960240362350385,
+   "in_max": 273,
+   "in_top1pct_share": 0.032712702336336816,
+   "inout_corr": 0.9999999999999998
+  },
+  "structural": {
+   "nodes": 609,
+   "rows": 4,
+   "entries": 4,
+   "empty_nodes": 0.993431855500821,
+   "max": 1,
+   "mean": 1.0,
+   "percentile_len": {
+    "p50": 1,
+    "p90": 1,
+    "p95": 1,
+    "p99": 1,
+    "p99.9": 1
+   },
+   "share_rows_over_25": 0.0,
+   "share_entries_over_25": 0.0,
+   "share_rows_over_50": 0.0,
+   "share_entries_over_50": 0.0,
+   "mean_degree": 0.006568144499178982,
+   "density": 1.0802869242070695e-05,
+   "gini": 0.9934318555008208,
+   "in_max": 1,
+   "in_top1pct_share": 1.0,
+   "inout_corr": 1.0
+  },
+  "ner": {
+   "nodes": 609,
+   "rows": 608,
+   "entries": 50160,
+   "empty_nodes": 0.0016420361247947454,
+   "max": 273,
+   "mean": 82.5,
+   "percentile_len": {
+    "p50": 78,
+    "p90": 133,
+    "p95": 163,
+    "p99": 196,
+    "p99.9": 273
+   },
+   "share_rows_over_25": 0.9506578947368421,
+   "share_entries_over_25": 0.9893341307814992,
+   "share_rows_over_50": 0.78125,
+   "share_entries_over_50": 0.9076555023923445,
+   "mean_degree": 82.36453201970443,
+   "density": 0.1354679802955665,
+   "gini": 0.2696045233250315,
+   "in_max": 273,
+   "in_top1pct_share": 0.03269537480063796,
+   "inout_corr": 1.0
+  },
+  "knn_entries": 0
+ },
+ "record": {
+  "structural": {
+   "n_edges": null,
+   "directed": null,
+   "reverse_rows": null,
+   "self_loops": null,
+   "relation_vocabulary": 0
+  },
+  "ner": {
+   "n_edges": null,
+   "directed": null,
+   "reverse_rows": null,
+   "self_loops": null,
+   "relation_vocabulary": 0
+  }
+ },
+ "relations": null,
+ "components": {
+  "count": 2,
+  "largest_share": 0.9983579638752053,
+  "isolated_share": 0.0016420361247947454
+ },
+ "overlap": {
+  "ner_in_structural": 7.974481658692185e-05,
+  "structural_in_ner": 1.0
+ },
+ "gold": {
+  "questions": 1130,
+  "golds_per_question": 2.6415929203539825,
+  "golds_median": 2.0,
+  "max_golds": 4,
+  "share_questions_with_2plus_golds": 1.0,
+  "gold_nodes": 2985,
+  "gold_row_rank_mean": 0.5480880043347552,
+  "gold_row_rank_median": 0.49261083743842365,
+  "gold_in_rank_mean": 0.5480880043347552,
+  "gold_row_ratio": 1.0731553269096459,
+  "gold_empty_row_share": 0.0006700167504187605
+ },
+ "pairs": {
+  "questions": 200,
+  "pairs": 499,
+  "adjacent_structural": 0.0,
+  "adjacent_ner": 0.8557114228456913,
+  "adjacent_any": 0.8557114228456913,
+  "within_two_hops": 0.9939879759519038
+ },
+ "dense": {
+  "depth": 609,
+  "questions": 1130,
+  "rank_le_5": 0.612395309882747,
+  "rank_le_20": 0.9179229480737019,
+  "rank_le_50": 0.9835845896147404,
+  "rank_le_200": 1.0,
+  "rank_le_depth": 1.0,
+  "questions_all_in_200": 1.0,
+  "precision_at_1": 0.6168141592920354,
+  "seed_gold_share": 0.32353982300884593,
+  "seed_row_ratio": 1.0535312846430083
+ },
+ "text": {
+  "words_mean": 1746.008210180624,
+  "words_median": 1298.0,
+  "words_p90": 2917.4,
+  "words_p99": 7951.799999999991,
+  "words_max": 12387,
+  "share_up_to_3_words": 0.0,
+  "chars_mean": 10340.182266009851
+ },
+ "question_text": {
+  "questions_with_text": 1130,
+  "words_per_question": 46.0070796460177,
+  "gold_words_mean": 1724.32797319933,
+  "lexical_cover": 0.6934913933106883
+ },
+ "seconds": 1.9
+}

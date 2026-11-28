@@ -58,7 +58,171 @@ Disclosure: two of the pooled row-length lines that UNI2's `rowstats` printed we
 
 ## 7. Results
 
-None yet.
+Read 29 Nov 2026 04:39 IST, after `collect` and `ppr` on all ten sets and `buckets` on the laptop (`outputs/gst1/buckets.json`, module sha256 prefix `dd6d2c22afd912db`).
+
+### 7.1 Gates
+
+- **G-G0** holds: all ten sets have a statistics file and UNI1's reach figures (development chunks; searched depth in 7.2).
+- **G-G1** holds by construction (the ten names come only from UNI1's tuples).
+- **G-G2** (read per store, Amendment 2, section 9.2) holds on all ten sets: the structural and the ner store's non-empty rows, entries and row-length percentiles equal UNI2's `rowstats`.
+- **G-G3** holds: the self-test passed on the host's copy (sha equal to the laptop's) before the first `collect`.
+- **G-G4** (the dense top-200 share of `collect` within 0.03 of UNI1's development head share): FAILS on Prime, Amazon. Largest difference 6.8 points (Prime).
+  Cause, read after the whole-split reach of the failing sets finished: the two figures are taken over different questions. `collect` reads every question of the set; the gate's comparison figure reads the three development chunks. On the whole split UNI1's head share equals `collect`'s to within 0.05 points on Prime, Amazon (asserted by the generator): Prime (development chunks 50.7 over 369 questions, whole split 43.9 over 2801 questions, `collect` 43.9); Amazon (development chunks 75.4 over 384 questions, whole split 72.2 over 1642 questions, `collect` 72.2). The gap is the development slice's, not a defect of `collect`; the gate as declared compared a whole-split figure with a slice figure, and it fails where the slice is not representative. Nothing in the statistics is changed by this.
+  Section 8.4 says a failing set stops being read until its cause is stated here; `buckets` evaluates the gate inside the same command that clusters, so the clustering and the correlations below were computed before this cause was written, and the reading of the two sets was not stopped. Post-hoc check, not declared (`outputs/gst1/sens_head.json`, from a script that imports `zgst1.cluster_view` unchanged): with the core view's `R_head` (a development-chunk figure) replaced on every set by `collect`'s whole-split dense top-200 share, the partitions at k = 2, 3 and 4 are the same as the stored ones.
+
+### 7.2 The statistics
+
+Per set; the questions of the set for the text, question, gold and dense columns, the 128 questions of one chunk for the PPR columns, the development chunks for the reach columns. Words are whitespace-separated words of the node text.
+
+| set | nodes | words/node | share of nodes at most 3 words | mean pooled row | p99 row | entries in rows over 50 | nodes with no row | largest component | golds/question | gold row rank |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2Wiki | 5,989,847 | 74.4 | 1% | 22.0 | 124 | 41% | 5.4% | 94.5% | 2.44 | 0.75 |
+| HotpotQA | 5,233,329 | 43.7 | 0% | 14.7 | 74 | 25% | 7.6% | 92.0% | 2.00 | 0.79 |
+| MetaQA | 43,234 | 2.3 | 91% | 6.0 | 29 | 16% | 0.0% | 99.8% | 7.43 | 0.79 |
+| MultiHop-RAG | 609 | 1746.0 | 0% | 82.5 | 196 | 91% | 0.2% | 99.8% | 2.64 | 0.55 |
+| MuSiQue | 117,534 | 73.3 | 0% | 60.1 | 601 | 77% | 2.3% | 97.6% | 2.65 | 0.60 |
+| SQuAD | 20,233 | 117.2 | 0% | 95.5 | 511 | 90% | 6.8% | 93.0% | 1.00 | 0.49 |
+| WebQSP | 2,592,894 | 12.2 | 24% | 6.9 | 50 | 28% | 0.0% | 100.0% | 7.04 | 0.89 |
+| Prime | 129,375 | 36.5 | 2% | 65.5 | 1002 | 90% | 0.0% | 100.0% | 2.47 | 0.81 |
+| MAG | 1,872,968 | 57.7 | 49% | 27.8 | 179 | 52% | 0.0% | 100.0% | 2.83 | 0.79 |
+| Amazon | 1,035,542 | 147.1 | 6% | 22.2 | 119 | 35% | 0.7% | 99.0% | 5.43 | 0.60 |
+
+| set | relation types in use | ner entries also in structural | gold pairs (questions) | pairs adjacent (any store) | pairs within two hops | golds with no row | lexical cover |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2Wiki | 1 | 10.3% | 400 (200) | 45% | 52% | 0.3% | 68% |
+| HotpotQA | 1 | 10.0% | 200 (200) | 83% | 86% | 0.2% | 71% |
+| MetaQA | 9 | 2.2% | 1240 (200) | 0% | 100% | 0.0% | 0% |
+| MultiHop-RAG | - | 0.0% | 499 (200) | 86% | 99% | 0.1% | 69% |
+| MuSiQue | 1 | 8.3% | 200 (200) | 78% | 92% | 0.5% | 51% |
+| SQuAD | 1 | 13.3% | none (one gold per question) | - | - | 7.6% | 59% |
+| WebQSP | 7058 | 17.4% | 1444 (200) | 5% | 96% | 0.0% | 8% |
+| Prime | 18 | 4.7% | 1360 (200) | 23% | 100% | 0.0% | 25% |
+| MAG | 4 | 13.2% | 1131 (200) | 32% | 100% | 0.0% | 40% |
+| Amazon | 5 | 2.5% | 1929 (200) | 24% | 83% | 0.5% | 56% |
+
+| set | dense top 5 | dense top 200 | top-1 precision | UNI1 head (development) | golds within 1 hop | within 2 | within 3 | not reached | depth searched | PPR top 200 | PPR top 2,000 | dense top 200 (PPR chunk) | dense 200 or PPR 2,000 | not scored by PPR |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2Wiki | 59.9 | 70.2 | 89.3 | 69.1 | 97.8 | 98.7 | 99.8 | 0.2% | 3 | 94.4 | 96.1 | 71.9 | 98.4 | 1.0% |
+| HotpotQA | 65.3 | 84.2 | 80.6 | 83.3 | 97.7 | 98.8 | 99.7 | 0.3% | 3 | 91.8 | 93.8 | 83.2 | 97.7 | 0.4% |
+| MetaQA | 0.2 | 3.1 | 0.0 | 2.8 | 17.6 | 42.4 | 100.0 | 0.0% | 5 | 19.6 | 78.0 | 2.3 | 78.3 | 0.0% |
+| MultiHop-RAG | 61.2 | 100.0 | 61.7 | 100.0 | 100.0 | 100.0 | 100.0 | 0.0% | 5 | 96.6 | 100.0 | 100.0 | 100.0 | 0.0% |
+| MuSiQue | 45.0 | 74.3 | 67.6 | 76.0 | 82.1 | 94.8 | 99.5 | 0.2% | 5 | 76.0 | 84.4 | 82.6 | 93.5 | 1.6% |
+| SQuAD | 83.7 | 97.9 | 63.9 | 97.9 | 98.2 | 99.5 | 100.0 | 0.0% | 5 | 89.1 | 94.5 | 94.5 | 98.4 | 0.0% |
+| WebQSP | 1.9 | 10.8 | 5.5 | 8.9 | 40.6 | 93.7 | 99.3 | 0.0% | 5 | 52.8 | 94.9 | 12.1 | 94.9 | 0.0% |
+| Prime | 14.6 | 43.9 | 13.1 | 50.7 | 72.7 | 94.7 | 98.5 | 0.0% | 5 | 61.6 | 86.2 | 58.0 | 89.1 | 5.1% |
+| MAG | 23.6 | 60.6 | 27.7 | 61.6 | 80.1 | 99.9 | 100.0 | 0.0% | 3 | 68.8 | 93.7 | 58.9 | 95.5 | 0.0% |
+| Amazon | 20.3 | 72.2 | 39.0 | 75.4 | 79.6 | 95.1 | 98.4 | 0.1% | 5 | 51.3 | 73.4 | 77.9 | 88.7 | 3.0% |
+
+### 7.3 The buckets
+
+**core nine (primary)**: 9 features used.
+
+| k | buckets |
+| --- | --- |
+| 2 | **1**: 2Wiki, HotpotQA, MultiHop-RAG, MuSiQue, SQuAD, Prime, MAG, Amazon ; **2**: MetaQA, WebQSP |
+| 3 | **1**: 2Wiki, HotpotQA, MAG, Amazon ; **2**: MetaQA, WebQSP ; **3**: MultiHop-RAG, MuSiQue, SQuAD, Prime |
+| 4 | **1**: 2Wiki, HotpotQA, MAG, Amazon ; **2**: MetaQA, WebQSP ; **3**: MultiHop-RAG, SQuAD ; **4**: MuSiQue, Prime |
+
+Merge heights (last three, from the top): 8.83, 6.62, 3.69.
+
+**graph only**: 44 features used; 4 duplicate column(s) not counted (G_ner_max_log10 = G_ner_in_max_log10, G_pool_empty = G_comp_isolated, G_pool_max_log10 = G_pool_in_max_log10, G_struct_max_log10 = G_struct_in_max_log10); dropped (no spread or a missing value): G_ner_inout_corr, G_pool_inout_corr, G_struct_directed, G_struct_inout_corr, G_struct_rel_entropy, G_struct_rel_in_use_log10, G_struct_rel_top_share, G_struct_reverse_share, G_struct_selfloop_share.
+
+| k | buckets |
+| --- | --- |
+| 2 | **1**: 2Wiki, HotpotQA, MetaQA, MuSiQue, SQuAD, WebQSP, Prime, MAG, Amazon ; **2**: MultiHop-RAG |
+| 3 | **1**: 2Wiki, HotpotQA, MuSiQue, SQuAD, WebQSP, Prime, MAG, Amazon ; **2**: MetaQA ; **3**: MultiHop-RAG |
+| 4 | **1**: 2Wiki, HotpotQA, WebQSP, MAG, Amazon ; **2**: MetaQA ; **3**: MultiHop-RAG ; **4**: MuSiQue, SQuAD, Prime |
+
+Merge heights (last three, from the top): 19.26, 13.34, 12.21.
+
+**all statistics**: 73 features used; 5 duplicate column(s) not counted (G_ner_max_log10 = G_ner_in_max_log10, G_pool_empty = G_comp_isolated, G_pool_max_log10 = G_pool_in_max_log10, G_struct_max_log10 = G_struct_in_max_log10, QG_gold_row_rank = QG_gold_in_rank); dropped (no spread or a missing value): G_ner_inout_corr, G_pool_inout_corr, G_struct_directed, G_struct_inout_corr, G_struct_rel_entropy, G_struct_rel_in_use_log10, G_struct_rel_top_share, G_struct_reverse_share, G_struct_selfloop_share, QG_pair_adj_any, QG_pair_adj_ner, QG_pair_adj_struct, QG_pair_within2.
+
+| k | buckets |
+| --- | --- |
+| 2 | **1**: 2Wiki, HotpotQA, MultiHop-RAG, MuSiQue, SQuAD, Prime, MAG, Amazon ; **2**: MetaQA, WebQSP |
+| 3 | **1**: 2Wiki, HotpotQA, MuSiQue, SQuAD, Prime, MAG, Amazon ; **2**: MetaQA, WebQSP ; **3**: MultiHop-RAG |
+| 4 | **1**: 2Wiki, HotpotQA ; **2**: MetaQA, WebQSP ; **3**: MultiHop-RAG ; **4**: MuSiQue, SQuAD, Prime, MAG, Amazon |
+
+Merge heights (last three, from the top): 21.90, 19.83, 12.37.
+
+### 7.4 Rank correlations with UNI1's development result
+
+Spearman over the ten sets (uncorrected p; a feature with fewer than three distinct values, or a missing value on two or more sets, is not listed). (a) the development ALL of `bfh3fu`; (b) the change the fixed length rule makes (`bfh3fu_rl` minus `bfh3fu`). UNI1's development figures used:
+
+| set | bfh3fu ALL | pool | with the length rule, change | best of the sixteen | its ALL |
+| --- | --- | --- | --- | --- | --- |
+| 2Wiki | 97.1 | 2,126 | -0.3 | bfh3fu | 97.1 |
+| HotpotQA | 97.9 | 2,122 | -0.8 | bfh3vr | 98.2 |
+| MetaQA | 81.5 | 2,124 | +14.3 | bfh3fu_rl | 95.8 |
+| MultiHop-RAG | 100.0 | 608 | +0.0 | c25h2 | 100.0 |
+| MuSiQue | 78.6 | 2,042 | -2.1 | bfh3vr | 82.3 |
+| SQuAD | 99.5 | 2,036 | -0.3 | c100h2 | 99.5 |
+| WebQSP | 87.0 | 2,095 | -34.6 | bfh2fu | 87.5 |
+| Prime | 85.6 | 2,070 | -14.1 | c100h2 | 86.2 |
+| MAG | 90.9 | 2,042 | +0.8 | c25h3 | 92.4 |
+| Amazon | 79.4 | 2,065 | -8.1 | bfh3vr | 79.7 |
+
+**(a) the development ALL of bfh3fu**: 87 features listed, 5 with |rho| of at least 0.7 (about 2.1 would reach that by chance at p of 0.024 if the features were independent noise). The ten largest:
+
+| feature | rho | p (uncorrected) | sets |
+| --- | --- | --- | --- |
+| P_union | +0.90 | 0.000 | 10 |
+| P_ppr2000 | +0.83 | 0.003 | 10 |
+| P_ppr200 | +0.75 | 0.013 | 10 |
+| R_within2 | +0.73 | 0.016 | 10 |
+| R_within1 | +0.72 | 0.019 | 10 |
+| D_rank5 | +0.70 | 0.025 | 10 |
+| D_rank50 | +0.68 | 0.029 | 10 |
+| G_overlap_struct_in_ner | +0.68 | 0.029 | 10 |
+| D_rank20 | +0.67 | 0.033 | 10 |
+| D_all_in_200 | +0.66 | 0.038 | 10 |
+
+**(b) the length rule's effect**: 87 features listed, 1 with |rho| of at least 0.7 (about 2.1 would reach that by chance at p of 0.024 if the features were independent noise). The ten largest:
+
+| feature | rho | p (uncorrected) | sets |
+| --- | --- | --- | --- |
+| R_within3 | +0.91 | 0.000 | 10 |
+| P_not_scored | -0.58 | 0.081 | 10 |
+| D_seed_row_ratio_log10 | -0.52 | 0.126 | 10 |
+| G_pool_gini | -0.50 | 0.143 | 10 |
+| G_struct_in_top1pct | -0.48 | 0.160 | 10 |
+| G_ner_inout_corr | +0.46 | 0.183 | 10 |
+| G_struct_hub50 | -0.45 | 0.192 | 10 |
+| G_pool_in_top1pct | -0.44 | 0.199 | 10 |
+| G_struct_gini | -0.44 | 0.199 | 10 |
+| G_struct_rel_in_use_log10 | -0.42 | 0.261 | 9 |
+
+### 7.5 Priors G1 to G14 against the figures
+
+- **G1: NOT HELD.** At k = 3 (core) Prime's bucket holds MultiHop-RAG, MuSiQue, SQuAD, Prime.
+- **G2: NOT HELD.** The four are not in one bucket: 2Wiki in bucket 1; HotpotQA in bucket 1; MultiHop-RAG in bucket 3; SQuAD in bucket 3.
+- **G3: NOT HELD.** MetaQA is in bucket 2 with WebQSP.
+- **G4: HELD.** Gold row rank above 0.8 on WebQSP, Prime (2 sets); WebQSP 0.886.
+- **G5: HELD.** Hub mass runs from 15.9% (MetaQA) to 90.8% (MultiHop-RAG): a factor of 5.7.
+- **G6: NOT HELD.** Within-bucket spans of the development ALL: bucket 1 (2Wiki, HotpotQA, MAG, Amazon) 18.5 points, bucket 2 (MetaQA, WebQSP) 5.5 points, bucket 3 (MultiHop-RAG, MuSiQue, SQuAD, Prime) 21.4 points; bucket means 91.3, 84.2, 90.9 (range 7.1).
+- **G7: NOT HELD.** Largest over smallest mean 769x (held); MetaQA 2.3 and WebQSP 12.2 words (not held); SQuAD, MuSiQue, HotpotQA, 2Wiki, MultiHop-RAG 117.2, 73.3, 43.7, 74.4, 1746.0 (held).
+- **G8: HELD.** Above 5 percent on SQuAD; exactly zero on MetaQA, WebQSP, Prime, MAG (4 sets).
+- **G9: NOT HELD.** At least 90 percent on 10 sets; under 50 percent on no set; smallest largest component 92.0% (HotpotQA).
+- **G10: NOT HELD.** Of 9 sets with gold pairs, 9 have at least 50 percent of the pairs within two hops (2Wiki, HotpotQA, MetaQA, MultiHop-RAG, MuSiQue, WebQSP, Prime, MAG, Amazon) and 0 have under 20 percent (none); lowest 52.2% (2Wiki).
+- **G11: NOT HELD.** G-G4 fails on Prime, Amazon.
+- **G12: NOT HELD.** PPR top 200 below the dense top 200 on 4 sets (MultiHop-RAG, MuSiQue, SQuAD, Amazon); the union gains at least 5 points over the dense top 200 on 8 sets (2Wiki, HotpotQA, MetaQA, MuSiQue, WebQSP, Prime, MAG, Amazon); gains 2Wiki +26.5, HotpotQA +14.5, MetaQA +76.1, MultiHop-RAG +0.0, MuSiQue +10.9, SQuAD +3.9, WebQSP +82.8, Prime +31.2, MAG +36.6, Amazon +10.8.
+- **G13: NOT HELD.** At k = 3 (graph only) Prime's bucket holds 2Wiki, HotpotQA, MuSiQue, SQuAD, WebQSP, Prime, MAG, Amazon.
+- **G14: NOT HELD.** 53 graph-only features listed; 0 with |rho| of at least 0.8; the largest: G_pool_gini -0.50 (p 0.143), G_struct_in_top1pct -0.48 (p 0.160), G_ner_inout_corr +0.46 (p 0.183).
+
+Held: G4, G5, G8. Not held: G1, G2, G3, G6, G7, G9, G10, G11, G12, G13, G14.
+
+### 7.6 What it says
+
+The words below were chosen after the figures above were read; the generator asserts every comparison they state, and nothing here is a rule or a choice.
+
+1. **Most of the structure priors were wrong.** Three of fourteen held (G4, G5, G8); eleven did not. The three that held describe single statistics (G4: the gold nodes' rows are longer than 80 percent of all rows on WebQSP and Prime, golds are hubs there; G5: hub mass, the share of entries in rows longer than 50, runs from 15.9 percent on MetaQA to 90.8 percent on MultiHop-RAG; G8: more than 5 percent of the gold nodes have no row on SQuAD and exactly none on four sets). The priors that said which sets would sit together (G1, G2, G3, G13) and that a graph property would explain the results (G6, G14) did not hold.
+2. **One stable finding: MetaQA and WebQSP are a bucket of their own.** They are together, and alone, in every cut of the core view (k = 2, 3 and 4) and together in the all-statistics view at k = 2 and 3. They are the two sets with the smallest node text (2.3 and 12.2 words per node), the lowest dense head (3.1 and 10.8 percent of golds in the dense top 200) and the largest gains from adding the PPR top 2,000 to the dense top 200 (+76.1 and +82.8 points). They are not alike in what UNI1's fixed length rule does to them (+14.3 on MetaQA, -34.6 on WebQSP): a bucket shares the statistics and the weak head, not the response to a rule.
+3. **The buckets do not sort the results.** The three weakest sets of the chosen configuration on the development chunks (MuSiQue, Amazon, MetaQA, 78.6, 79.4, 81.5) sit in three different buckets of the core view at k = 3, and the bucket means differ by 7.1 points. A rule written per bucket would also be a rule per dataset in effect, which the user's ruling of 29 Nov (no rule specific to a dataset) rules out; the buckets are used here to read where results differ, not to set anything.
+4. **Reach saturates, so some correlations are artifacts.** Within three hops UNI1's reach covers at least 98.4 percent of the golds on every set; the rank correlation of R_within3 with the length rule's effect (+0.91) is a correlation of near-ties and is not read as a graph law. No graph-only statistic reaches |rho| 0.8 with the rule's effect (G14), and the largest is G_pool_gini at -0.50 (p 0.143) among the graph-only ones above.
+5. **What predicts the development ALL is how much of the gold set a cheap candidate set already holds.** The strongest correlation is P_union (+0.90, the share of golds in the dense top 200 or the PPR top 2,000), then the PPR top 2,000 and 200 and the reach within one and two hops: five features at |rho| of at least 0.7, against about 2.1 expected by chance, and they come from two families of measure (the golds a cheap candidate set holds, the golds a short walk reaches). This is the pool, not a graph law, and with ten sets it is descriptive.
+6. **PPR is a pool lead, not an order lead.** The PPR top 200 alone holds fewer golds than the dense top 200 on four sets (MultiHop-RAG, MuSiQue, SQuAD, Amazon), so G12's first half failed; the dense top 200 or the PPR top 2,000 gains at least 5 points on eight sets. BRG2 found the support and PPR orders worse than the question's cosine as a walk order; the two readings agree: PPR adds candidates the cosine does not put in the head (largest where the node text is a name or a short phrase) and orders them worse.
+7. **Caveats.** Ten sets, uncorrected p-values, about two of the eighty-seven correlations reaching 0.7 by chance; the PPR figures are one chunk of 128 questions per set; the reach figures are development chunks (7.1 on the head share of Prime and Amazon). The buckets are a description of the ten graphs; nothing is adopted from this page, no variant, no rule and no decision about the learned stage.
+
 
 ## 8. Amendment 1: every statistic, three views of the buckets, the rank correlations, one scoring read
 

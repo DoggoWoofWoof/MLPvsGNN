@@ -1,0 +1,19 @@
+{
+ "stage": "GST1 ppr",
+ "declared_in": "docs/GST1_GRAPH_BUCKETS.md",
+ "set": "hotpotqa",
+ "utc": "2026-11-28T22:21:14Z",
+ "chunk": 22,
+ "questions": 128,
+ "golds": 256,
+ "alpha": 0.15,
+ "steps": 3,
+ "cap": 40000000,
+ "ppr_top200": 0.91796875,
+ "ppr_top2000": 0.9375,
+ "dense_top200": 0.83203125,
+ "union_dense200_ppr2000": 0.9765625,
+ "not_scored": 0.00390625,
+ "cut_questions": 0,
+ "seconds": 259.2
+}

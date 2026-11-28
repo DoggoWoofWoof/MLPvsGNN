@@ -1,0 +1,166 @@
+{
+ "stage": "GST1 collect",
+ "declared_in": "docs/GST1_GRAPH_BUCKETS.md",
+ "set": "metaqa",
+ "utc": "2026-11-28T22:05:51Z",
+ "nodes": 43234,
+ "questions": 9785,
+ "stores": {
+  "pool": {
+   "nodes": 43234,
+   "rows": 43234,
+   "entries": 261247,
+   "empty_nodes": 0.0,
+   "max": 4176,
+   "mean": 6.042628486839062,
+   "percentile_len": {
+    "p50": 3,
+    "p90": 12,
+    "p95": 16,
+    "p99": 29,
+    "p99.9": 241
+   },
+   "share_rows_over_25": 0.014849424064393765,
+   "share_entries_over_25": 0.21623214812036118,
+   "share_rows_over_50": 0.003955220428366563,
+   "share_entries_over_50": 0.158792254073731,
+   "mean_degree": 6.042628486839062,
+   "density": 0.00013976889151433075,
+   "gini": 0.5752387992192689,
+   "in_max": 4176,
+   "in_top1pct_share": 0.19441754355073934,
+   "inout_corr": 1.0
+  },
+  "structural": {
+   "nodes": 43234,
+   "rows": 43234,
+   "entries": 249349,
+   "empty_nodes": 0.0,
+   "max": 4176,
+   "mean": 5.767428412823241,
+   "percentile_len": {
+    "p50": 3,
+    "p90": 11,
+    "p95": 15,
+    "p99": 28,
+    "p99.9": 241
+   },
+   "share_rows_over_25": 0.01262894943794236,
+   "share_entries_over_25": 0.21401730105193925,
+   "share_rows_over_50": 0.003885830596289957,
+   "share_entries_over_50": 0.16546286530124443,
+   "mean_degree": 5.767428412823241,
+   "density": 0.00013340338197264222,
+   "gini": 0.5766463647625597,
+   "in_max": 4176,
+   "in_top1pct_share": 0.2019177939354078,
+   "inout_corr": 1.0
+  },
+  "ner": {
+   "nodes": 43234,
+   "rows": 5682,
+   "entries": 11898,
+   "empty_nodes": 0.8685756580469075,
+   "max": 29,
+   "mean": 2.0939809926082367,
+   "percentile_len": {
+    "p50": 1,
+    "p90": 4,
+    "p95": 8,
+    "p99": 17,
+    "p99.9": 24
+   },
+   "share_rows_over_25": 0.0005279831045406547,
+   "share_entries_over_25": 0.007144057824844512,
+   "share_rows_over_50": 0.0,
+   "share_entries_over_50": 0.0,
+   "mean_degree": 0.27520007401582086,
+   "density": 6.3655095416885455e-06,
+   "gini": 0.9291442839065363,
+   "in_max": 29,
+   "in_top1pct_share": 0.40426962514708353,
+   "inout_corr": 1.0
+  },
+  "knn_entries": 0
+ },
+ "record": {
+  "structural": {
+   "n_edges": 133582,
+   "directed": true,
+   "reverse_rows": 11,
+   "self_loops": 11,
+   "relation_vocabulary": 9
+  },
+  "ner": {
+   "n_edges": 5949,
+   "directed": false,
+   "reverse_rows": 0,
+   "self_loops": 0,
+   "relation_vocabulary": 0
+  }
+ },
+ "relations": {
+  "in_use": 9,
+  "top_share": 0.25241424742854573,
+  "entropy_bits": 2.6465198479065926
+ },
+ "components": {
+  "count": 28,
+  "largest_share": 0.9983346440301615,
+  "isolated_share": 0.0
+ },
+ "overlap": {
+  "ner_in_structural": 0.021852412170112624,
+  "structural_in_ner": 0.001042715230460118
+ },
+ "gold": {
+  "questions": 9785,
+  "golds_per_question": 7.429432805314256,
+  "golds_median": 2.0,
+  "max_golds": 173,
+  "share_questions_with_2plus_golds": 0.6049054675523761,
+  "gold_nodes": 72697,
+  "gold_row_rank_mean": 0.7910084141370124,
+  "gold_row_rank_median": 0.8982513762316695,
+  "gold_in_rank_mean": 0.7910084141370124,
+  "gold_row_ratio": 30.347513595143845,
+  "gold_empty_row_share": 0.0
+ },
+ "pairs": {
+  "questions": 200,
+  "pairs": 1240,
+  "adjacent_structural": 0.0,
+  "adjacent_ner": 0.0008064516129032258,
+  "adjacent_any": 0.0008064516129032258,
+  "within_two_hops": 1.0
+ },
+ "dense": {
+  "depth": 1000,
+  "questions": 9785,
+  "rank_le_5": 0.002187160405518797,
+  "rank_le_20": 0.004938305569693385,
+  "rank_le_50": 0.00964276380043193,
+  "rank_le_200": 0.03075780293547189,
+  "rank_le_depth": 0.1136635624578731,
+  "questions_all_in_200": 0.04506898313745529,
+  "precision_at_1": 0.00020439448134900357,
+  "seed_gold_share": 0.0032498722534491514,
+  "seed_row_ratio": 1.3631206855558036
+ },
+ "text": {
+  "words_mean": 2.270157746218254,
+  "words_median": 2.0,
+  "words_p90": 3.0,
+  "words_p99": 6.0,
+  "words_max": 14,
+  "share_up_to_3_words": 0.9068557154091688,
+  "chars_mean": 13.51989175186196
+ },
+ "question_text": {
+  "questions_with_text": 9785,
+  "words_per_question": 10.586203372508942,
+  "gold_words_mean": 1.9178920725752093,
+  "lexical_cover": 0.004191712732847123
+ },
+ "seconds": 7.2
+}

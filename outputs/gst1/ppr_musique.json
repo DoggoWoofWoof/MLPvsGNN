@@ -1,0 +1,19 @@
+{
+ "stage": "GST1 ppr",
+ "declared_in": "docs/GST1_GRAPH_BUCKETS.md",
+ "set": "musique",
+ "utc": "2026-11-28T22:10:44Z",
+ "chunk": 12,
+ "questions": 128,
+ "golds": 384,
+ "alpha": 0.15,
+ "steps": 3,
+ "cap": 40000000,
+ "ppr_top200": 0.7604166666666666,
+ "ppr_top2000": 0.84375,
+ "dense_top200": 0.8255208333333334,
+ "union_dense200_ppr2000": 0.9348958333333334,
+ "not_scored": 0.015625,
+ "cut_questions": 0,
+ "seconds": 279.4
+}
