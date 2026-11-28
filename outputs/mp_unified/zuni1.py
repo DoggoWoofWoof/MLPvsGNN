@@ -55,8 +55,11 @@ CELLS = ("dense_top200+FULL:h2_c25~cs-vr", "dense_top200+FULL:h3_c25_v2000~cs-vr
          "dense_top200+FULL:h2_bf_v2000~cs-vr", "dense_top200+FULL:h2_bf_v2000~cs-vr-rr", "dense_top200+FULL:h2_bf_v2000~cs-fu",
          "dense_top200+FULL:h3_bf_v2000~cs-vr", "dense_top200+FULL:h3_bf_v2000~cs-fu")
 SHORT = ("c25h2", "c25h3", "c100h2", "bfh2vr", "bfh2rr", "bfh2fu", "bfh3vr", "bfh3fu")
+WIDE_BASE = "rrf1000_b800"       # Amendment 1: the first stage's head 800 deep instead of 200 (the dense-only arm's fused list: the SPLADE list is the dense list)
 VARIANTS = tuple((s, c, False) for s, c in zip(SHORT, CELLS)) + tuple((s + "_rl", c, True) for s, c in zip(SHORT, CELLS))
+VARIANTS = VARIANTS + tuple((n + "_w800", c.replace("dense_top200", WIDE_BASE, 1), rl) for n, c, rl in VARIANTS)
 VN = tuple(v[0] for v in VARIANTS)
+BASE16 = VN[:16]
 
 
 def qcols(names):
@@ -143,7 +146,10 @@ def cmd_screen(a):
     d = D1.variant(src, "both")
     for x in D2.arm_fails(src, d, "both"):
         stop(f"G-D1 failed: {x}")
-    names = [a.only] if a.only else list(VN)
+    if a.only == "w800":
+        names = [n for n in VN if n.endswith("_w800")]
+    else:
+        names = [a.only] if a.only else list(BASE16)
     if any(n not in VN for n in names):
         stop(f"unknown variant {names}")
     npos = nch if int(a.chunks) == 0 else min(int(a.chunks), nch)
@@ -311,11 +317,11 @@ def cmd_read(a):
     return 0
 
 
-def choose_rule(table):
+def choose_rule(table, names=None):
     """table: {set: {variant: dev summary}}. Eligible = mean pool at most POOL_MAX on every set; the choice = the largest macro mean of ALL over the ten sets; ties: the smaller macro mean pool, then the variant's place in VN."""
     best = None
     rows = {}
-    for v in VN:
+    for v in (names or VN):
         if not all(table.get(s, {}).get(v) for s in SETS):
             continue
         x = [table[s][v] for s in SETS]
@@ -330,16 +336,17 @@ def choose_rule(table):
     return (best[1] if best else None), rows
 
 
-def cmd_choose(_a):
+def cmd_choose(a):
     table = {}
     for s in SETS:
         p = OUT / f"read_{s}.json"
         if not p.is_file():
             stop(f"{s}: no read file")
         table[s] = {v: r["dev"] for v, r in rjson(p)["variants"].items() if r.get("dev")}
-    v, rows = choose_rule(table)
-    rec = {"stage": "UNI1 choice", "declared_in": DOC, "utc": utc(), "choice": v, "variants": rows, "dev": table}
-    wjson(OUT / "choice.json", rec)
+    wide = getattr(a, "pool", "16") == "32"
+    v, rows = choose_rule(table, VN if wide else BASE16)
+    rec = {"stage": "UNI1 choice" + (" (32 variants, Amendment 1)" if wide else ""), "pool": 32 if wide else 16, "declared_in": DOC, "utc": utc(), "choice": v, "variants": rows, "dev": table}
+    wjson(OUT / ("choice32.json" if wide else "choice.json"), rec)
     for k, r in rows.items():
         log(f"{k}: eligible {r['eligible']}, macro ALL {100 * r['macro_ALL']:.2f}, macro nodes {r['macro_nodes']:.0f}, max nodes {r['max_nodes']:.0f}, min ALL {100 * r['min_ALL']:.1f}, at 0.95 on {r['at_floor']}")
     log(f"choice: {v}")
@@ -362,7 +369,8 @@ def cmd_selftest(_a):
         except Exception:
             good = False
         check(good, f"cell parses: {c}")
-    check(len(VARIANTS) == 16 and len(set(VN)) == 16, "16 distinct variants")
+    check(len(VARIANTS) == 32 and len(set(VN)) == 32 and VN[:16] == BASE16, "32 distinct variants, the first 16 as declared")
+    check(all(Z5.parse5(v[1])[0] == "G" for v in VARIANTS), "every variant string parses")
     check(all("dataset" not in c and not any(s in c for s in SETS) for c in CELLS), "no cell names a dataset")
     # shards cover the positions once
     for k in (1, 2, 3, 5):
@@ -416,7 +424,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("selftest")
-    sub.add_parser("choose")
+    sub.add_parser("choose").add_argument("--pool", choices=("16", "32"), default="16")
     for c in ("screen", "reach", "read"):
         p = sub.add_parser(c)
         p.add_argument("--ds", choices=tuple(s for s in SETS if s not in KBS))
