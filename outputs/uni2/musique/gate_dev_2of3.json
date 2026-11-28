@@ -1,0 +1,36 @@
+{
+ "stage": "UNI2 gates",
+ "declared_in": "docs/UNI2_GRAPH_RELATIVE_ROW_RULE.md",
+ "set": "musique",
+ "variants": [
+  "base",
+  "p95h3",
+  "p95h10",
+  "p99h3",
+  "p99h10",
+  "p99.9h3",
+  "p99.9h10"
+ ],
+ "L": {
+  "p95": 97,
+  "p99": 331,
+  "p99.9": 1576
+ },
+ "shard": [
+  2,
+  3
+ ],
+ "chunks": {
+  "11": {
+   "position": 2,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 2000.0
+  }
+ },
+ "positions": [
+  2
+ ],
+ "verdict": "PASS",
+ "utc": "2026-11-28T22:24:29Z"
+}

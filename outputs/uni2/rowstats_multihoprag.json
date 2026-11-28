@@ -1,0 +1,67 @@
+{
+ "stage": "UNI2 rowstats",
+ "declared_in": "docs/UNI2_GRAPH_RELATIVE_ROW_RULE.md",
+ "set": "multihoprag",
+ "utc": "2026-11-28T21:50:44Z",
+ "families": {
+  "knn": {
+   "rows": 0
+  },
+  "ner": {
+   "rows": 608,
+   "entries": 50160,
+   "max": 273,
+   "mean": 82.5,
+   "percentile_len": {
+    "p50": 78,
+    "p90": 133,
+    "p95": 163,
+    "p99": 196,
+    "p99.9": 273
+   },
+   "share_rows_over_50": 0.78125,
+   "share_entries_over_50": 0.9076555023923445,
+   "share_rows_over_25": 0.9506578947368421,
+   "share_entries_over_25": 0.9893341307814992
+  },
+  "structural": {
+   "rows": 4,
+   "entries": 4,
+   "max": 1,
+   "mean": 1.0,
+   "percentile_len": {
+    "p50": 1,
+    "p90": 1,
+    "p95": 1,
+    "p99": 1,
+    "p99.9": 1
+   },
+   "share_rows_over_50": 0.0,
+   "share_entries_over_50": 0.0,
+   "share_rows_over_25": 0.0,
+   "share_entries_over_25": 0.0
+  },
+  "pooled": {
+   "rows": 612,
+   "entries": 50164,
+   "max": 273,
+   "mean": 81.9673202614379,
+   "percentile_len": {
+    "p50": 78,
+    "p90": 133,
+    "p95": 163,
+    "p99": 196,
+    "p99.9": 273
+   },
+   "share_rows_over_50": 0.7761437908496732,
+   "share_entries_over_50": 0.9075831273423172,
+   "share_rows_over_25": 0.9444444444444444,
+   "share_entries_over_25": 0.9892552428036042
+  }
+ },
+ "L": {
+  "p95": 163,
+  "p99": 196,
+  "p99.9": 273
+ }
+}

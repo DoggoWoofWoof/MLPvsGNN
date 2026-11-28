@@ -1,0 +1,113 @@
+{
+ "stage": "UNI2 read",
+ "declared_in": "docs/UNI2_GRAPH_RELATIVE_ROW_RULE.md",
+ "set": "webqsp",
+ "utc": "2026-11-28T22:37:43Z",
+ "variants": {
+  "base": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.8697916666666666,
+    "golds_in_pool": 0.6382902298850575,
+    "mean_nodes": 2095.4661458333335
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.8697916666666666,
+    "golds_in_pool": 0.6382902298850575,
+    "mean_nodes": 2095.4661458333335
+   }
+  },
+  "p95h3": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.4296875,
+    "golds_in_pool": 0.20186781609195403,
+    "mean_nodes": 325.4817708333333
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.4296875,
+    "golds_in_pool": 0.20186781609195403,
+    "mean_nodes": 325.4817708333333
+   }
+  },
+  "p95h10": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.5677083333333334,
+    "golds_in_pool": 0.30926724137931033,
+    "mean_nodes": 697.6510416666666
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.5677083333333334,
+    "golds_in_pool": 0.30926724137931033,
+    "mean_nodes": 697.6510416666666
+   }
+  },
+  "p99h3": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.4869791666666667,
+    "golds_in_pool": 0.2521551724137931,
+    "mean_nodes": 566.5572916666666
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.4869791666666667,
+    "golds_in_pool": 0.2521551724137931,
+    "mean_nodes": 566.5572916666666
+   }
+  },
+  "p99h10": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.6041666666666666,
+    "golds_in_pool": 0.33405172413793105,
+    "mean_nodes": 1058.8307291666667
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.6041666666666666,
+    "golds_in_pool": 0.33405172413793105,
+    "mean_nodes": 1058.8307291666667
+   }
+  },
+  "p99.9h3": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.7083333333333334,
+    "golds_in_pool": 0.4730603448275862,
+    "mean_nodes": 1860.9348958333333
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.7083333333333334,
+    "golds_in_pool": 0.4730603448275862,
+    "mean_nodes": 1860.9348958333333
+   }
+  },
+  "p99.9h10": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.75,
+    "golds_in_pool": 0.49461206896551724,
+    "mean_nodes": 1984.1119791666667
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.75,
+    "golds_in_pool": 0.49461206896551724,
+    "mean_nodes": 1984.1119791666667
+   }
+  }
+ }
+}

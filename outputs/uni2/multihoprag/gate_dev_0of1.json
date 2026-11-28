@@ -1,0 +1,50 @@
+{
+ "stage": "UNI2 gates",
+ "declared_in": "docs/UNI2_GRAPH_RELATIVE_ROW_RULE.md",
+ "set": "multihoprag",
+ "variants": [
+  "base",
+  "p95h3",
+  "p95h10",
+  "p99h3",
+  "p99h10",
+  "p99.9h3",
+  "p99.9h10"
+ ],
+ "L": {
+  "p95": 163,
+  "p99": 196,
+  "p99.9": 273
+ },
+ "shard": [
+  0,
+  1
+ ],
+ "chunks": {
+  "6": {
+   "position": 0,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 23.3
+  },
+  "0": {
+   "position": 1,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 22.1
+  },
+  "7": {
+   "position": 2,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 22.7
+  }
+ },
+ "positions": [
+  0,
+  1,
+  2
+ ],
+ "verdict": "PASS",
+ "utc": "2026-11-28T21:51:59Z"
+}

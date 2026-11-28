@@ -1,0 +1,67 @@
+{
+ "stage": "UNI2 rowstats",
+ "declared_in": "docs/UNI2_GRAPH_RELATIVE_ROW_RULE.md",
+ "set": "metaqa",
+ "utc": "2026-11-28T21:51:11Z",
+ "families": {
+  "knn": {
+   "rows": 0
+  },
+  "ner": {
+   "rows": 5682,
+   "entries": 11898,
+   "max": 29,
+   "mean": 2.0939809926082367,
+   "percentile_len": {
+    "p50": 1,
+    "p90": 4,
+    "p95": 8,
+    "p99": 17,
+    "p99.9": 24
+   },
+   "share_rows_over_50": 0.0,
+   "share_entries_over_50": 0.0,
+   "share_rows_over_25": 0.0005279831045406547,
+   "share_entries_over_25": 0.007144057824844512
+  },
+  "structural": {
+   "rows": 43234,
+   "entries": 249349,
+   "max": 4176,
+   "mean": 5.767428412823241,
+   "percentile_len": {
+    "p50": 3,
+    "p90": 11,
+    "p95": 15,
+    "p99": 28,
+    "p99.9": 241
+   },
+   "share_rows_over_50": 0.003885830596289957,
+   "share_entries_over_50": 0.16546286530124443,
+   "share_rows_over_25": 0.01262894943794236,
+   "share_entries_over_25": 0.21401730105193925
+  },
+  "pooled": {
+   "rows": 48916,
+   "entries": 261247,
+   "max": 4176,
+   "mean": 5.340726960503721,
+   "percentile_len": {
+    "p50": 3,
+    "p90": 11,
+    "p95": 14,
+    "p99": 27,
+    "p99.9": 215
+   },
+   "share_rows_over_50": 0.0034344590726960505,
+   "share_entries_over_50": 0.15792717236944348,
+   "share_rows_over_25": 0.011223321612560308,
+   "share_entries_over_25": 0.20459565085914863
+  }
+ },
+ "L": {
+  "p95": 14,
+  "p99": 27,
+  "p99.9": 215
+ }
+}
