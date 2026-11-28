@@ -51,6 +51,61 @@ The wrapper replaces `zpl5g.expand5` for the duration of a variant's pass over a
 
 Three streams on the host, CPU only, two threads each: `zbrg12.py screen --ds webqsp | --kb prime | --kb mag --chunks 3 --host`. Module sha256 prefix `3cd07fb2e8ffb652` (host must equal local before the rows).
 
-## 7. Results
+## 7. Results of the screen (29 Nov 2026 00:19 IST)
 
-None yet.
+`zbrg12.py screen --chunks 3` on WebQSP, Prime and MAG, module sha256 prefix `3cd07fb2e8ffb652` (local = host; committed 08af13b1; self-test PASS), three streams on the host 23:18 to 00:16 (two threads each, with the BRG10 and BRG11 streams beside them; the WebQSP and MAG streams and BRG11's MAG stream stopped when the laptop's connection to the relay broke at 23:33 (the host's process list at 00:03 showed none of the three; the cause is read from that, not traced) and were resumed from their written chunks at 00:06, which the screen's per-chunk files allow; no written chunk was recomputed, the chunk in progress at the stop was). All gates PASS on every set: G-C0, G-S0 (`same` equals `eng` on every question of the three chunks: 0 differences), G-S1 (`eng` equals BRG5's control rows per question: 0 differences), G-S3. Records: `outputs/brg12/<set>/gate_s.json`, `scr_c*.npz`, `read_<set>.json`.
+
+Per set, first cell: ALL and mean nodes of `eng` (the cell of DRP1 section 17 on these questions). Then the four budgets: ALL, and in brackets the paired difference to `eng` in points and its call (A above, L level, B below at the 1.0-point line, 2,000 bootstrap resamples, seed 20261128).
+
+| set | questions | `eng` (2,000) | v22 | v23 | v24 | v25 |
+| --- | --- | --- | --- | --- | --- | --- |
+| WebQSP | 384 | 87.8 @ 2,097 | 88.3 (+0.52 L) | 89.3 (+1.56 L) | 89.6 (+1.82 L) | 89.6 (+1.82 L) |
+| Prime | 369 | 86.7 @ 2,076 | 87.3 (+0.54 L) | 87.8 (+1.08 L) | 87.8 (+1.08 L) | 88.1 (+1.36 L) |
+| MAG | 384 | 92.4 @ 2,045 | 93.0 (+0.52 L) | 93.2 (+0.78 L) | 93.2 (+0.78 L) | 93.2 (+0.78 L) |
+
+Mean pool in nodes (the pool is about the budget plus 96, 74 and 43 nodes on WebQSP, Prime and MAG; the 2,500 line is the target):
+
+| set | `eng` | v22 | v23 | v24 | v25 |
+| --- | --- | --- | --- | --- | --- |
+| WebQSP | 2,097 | 2,296 | 2,396 | 2,496 | 2,596 |
+| Prime | 2,076 | 2,275 | 2,374 | 2,473 | 2,572 |
+| MAG | 2,045 | 2,243 | 2,343 | 2,442 | 2,542 |
+
+The 95 percent interval of the paired difference to `eng` in points, then the number of questions that `eng` misses and the variant completes (the number of questions `eng` completes and the variant loses is 0 for every variant on every set):
+
+| set | v22 | v23 | v24 | v25 |
+| --- | --- | --- | --- | --- |
+| WebQSP | [+0.00, +1.30], +2 | [+0.52, +2.86], +6 | [+0.52, +3.39], +7 | [+0.52, +3.39], +7 |
+| Prime | [+0.00, +1.36], +2 | [+0.27, +2.17], +4 | [+0.27, +2.17], +4 | [+0.27, +2.71], +5 |
+| MAG | [+0.00, +1.30], +2 | [+0.00, +1.82], +3 | [+0.00, +1.82], +3 | [+0.00, +1.82], +3 |
+
+**Calls on the priors.**
+
+- **Z1 HELD.** G-S0 and G-S1: 0 differences on every chunk of the three sets.
+- **Z2 HELD.** `v24`'s mean pool is 2,496, 2,473, 2,442 on WebQSP, Prime and MAG (2,430 to 2,530 was expected).
+- **Z3 HELD.** `v25` is at least `eng` on each set (+1.82, +1.36, +0.78 points) and `v24`'s gain is positive on each set and at most +3.0 (+1.82, +1.08, +0.78).
+- **Z4 HELD.** No variant is ABOVE `eng` on any set: all twelve calls are LEVEL (the largest, WebQSP's v24 and v25, +1.82 with its interval [+0.52, +3.39]).
+- **Z5 HELD.** No variant reaches 95: WebQSP's best ALL is 89.6 (under 92), Prime's 88.1 (under 90), MAG's 93.2 (under 95).
+- **Z6 HELD.** The largest `v24` gain (WebQSP +1.82) is 2.3 times the smallest (MAG +0.78); at least 2 was expected.
+
+**What it says.** The budget between 2,000 and 2,500 is free: no question that `eng` completes is lost under any raised budget on any set (0 of 384, 369 and 384 for each of the four variants), and 7, 4 and 3 questions are gained at `v24`, the budget that ends at the 2,500 line (pool 2,496, 2,473 and 2,442). The gain stops by v24: from 2,400 to 2,500 WebQSP and MAG gain nothing more and Prime one question (+0.27), so the cut golds that sit just beyond the budget are few and the rest sit far beyond it (BRG1: a median of 2.25 to 2.58 times the hop budget). The 1.0-point rule calls all twelve LEVEL on 369 to 384 questions; the point estimates are +1.82, +1.08 and +0.78 at `v24`. ALL stays at 89.6, 87.8 and 93.2, far from 95: the budget is not the main limit of these three sets; the missed golds are ranked past the budget, which is the order (BRG2: a perfect order of the walk's own candidates would give Prime +9.8, WebQSP +5.4 and MAG +5.0 points). Nothing is adopted; the whole split of the three sets decides whether a constant budget of 2,400 is worth its 400 nodes (Amendment 1, section 8).
+
+## 8. Amendment 1 (declared 29 Nov 2026 00:20 IST, before any row of it): the whole split of WebQSP, Prime and MAG
+
+Why. The screen finds the budget between 2,000 and 2,500 free (no question lost under any variant on any set; gains of +1.82, +1.08 and +0.78 points at `v24`, pools 2,496, 2,473 and 2,442) and the 1.0-point rule calls every variant LEVEL on 369 to 384 questions (section 7). Whether a constant budget of 2,400 is a gain of its own is read on the whole split of the three sets: WebQSP (1,503 questions, 12 chunks), Prime (2,801, 22 chunks) and MAG (2,665, 21 chunks). No code change: `screen --chunks 0` with the same module (sha `3cd07fb2e8ffb652`), which keeps the chunk files of the screen and adds the others, then `read`; all four budgets are computed (the module has one variant list).
+
+Gate G-S4 (read time, no code): the whole-split `eng` ALL of a set equals DRP1 section 17's filed value within 0.1 point (WebQSP 86.6, Prime 85.0, MAG 91.7) and the question count is the filed one (1,503, 2,801, 2,665); if not, no number of that set is used. G-S0 holds per chunk as before, and G-S1 on the three screen chunks.
+
+Read. As in BRG9 section 8 and BRG11 section 8: the whole split, the unseen part (every chunk outside the three screen chunks) and its two halves (even and odd chunk positions) per set, the same calls and bootstrap, and the number of questions gained and lost against `eng`.
+
+Priors (written before any row of this amendment).
+
+- **Y1.** G-S0 and G-S4 hold on the three sets.
+- **Y2.** `v24`'s mean pool on the whole split is 2,430 to 2,530 on each set.
+- **Y3.** `v24`'s whole-split ALL is within 1.0 point of `eng`'s whole-split ALL plus the screen's gain (WebQSP 86.6 + 1.82 = 88.4, Prime 85.0 + 1.08 = 86.1, MAG 91.7 + 0.78 = 92.5): the screen's gain carries to the whole split.
+- **Y4.** On the unseen part `v24` is ABOVE `eng` on WebQSP and LEVEL on Prime and MAG.
+- **Y5.** The questions lost under `v24` number at most a quarter of the questions gained, on each set.
+- **Y6.** `v25` gains at most +0.5 point over `v24` on each set (the gain flattens at the line).
+- **Y7.** No variant brings ALL to 95 or above on any of the three sets.
+
+Rows: three streams on the host (CPU only, two threads each), `zbrg12.py screen --ds webqsp | --kb prime | --kb mag --chunks 0 --host`, started with the resumable wrapper (three streams stopped when the laptop's connection to the relay broke on 28 Nov at 23:33; the screen's per-chunk files let a stream continue where it stopped).

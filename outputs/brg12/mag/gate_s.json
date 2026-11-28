@@ -1,0 +1,91 @@
+{
+ "stage": "BRG9 gates",
+ "declared_in": "docs/BRG12_BUDGET_HEADROOM.md",
+ "set": "mag",
+ "cell": "dense_top200+STRUCT:h3_bf_v2000~cs-fu",
+ "variants": [
+  [
+   "eng",
+   null,
+   null
+  ],
+  [
+   "same",
+   0,
+   0
+  ],
+  [
+   "v22",
+   2200,
+   0
+  ],
+  [
+   "v23",
+   2300,
+   0
+  ],
+  [
+   "v24",
+   2400,
+   0
+  ],
+  [
+   "v25",
+   2500,
+   0
+  ]
+ ],
+ "chunks": {
+  "10": {
+   "position": 0,
+   "questions": 128,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": {
+    "mismatches": 0,
+    "first": []
+   },
+   "seconds": 716.9
+  },
+  "8": {
+   "position": 1,
+   "questions": 128,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": {
+    "mismatches": 0,
+    "first": []
+   },
+   "seconds": 666.2
+  },
+  "17": {
+   "position": 2,
+   "questions": 128,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": {
+    "mismatches": 0,
+    "first": []
+   },
+   "seconds": 620.2
+  }
+ },
+ "order": [
+  10,
+  8,
+  17
+ ],
+ "questions_expected": 384,
+ "questions_read": 384,
+ "G-S3": {
+  "complete": true
+ },
+ "verdict": "PASS",
+ "utc": "2026-11-28T18:47:47Z"
+}
