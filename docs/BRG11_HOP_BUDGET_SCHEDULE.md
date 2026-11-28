@@ -102,3 +102,44 @@ Priors (written before any row of this amendment).
 - **X6.** Every variant's mean pool is within 0.98 and 1.02 of `eng`'s on all three sets.
 
 Rows: three streams on the host (CPU only, two threads each), `zbrg11.py screen --kb prime|mag | --ds webqsp --chunks 0 --host`.
+
+## 9. Results of Amendment 1 (29 Nov 2026 03:05 IST)
+
+`zbrg11.py screen --chunks 0` on the whole split of WebQSP (12 chunks, 1,503 questions), Prime (22 chunks, 2,801) and MAG (21 chunks, 2,665), then `read`; module sha256 prefix `b2544915449ea838`, unchanged (local = host); three streams on the host, CPU only, two threads each. Gates: G-S0 0 differences on every chunk of the three sets, G-S1 0 differences on the screen chunks, **G-S4** the whole-split `eng` ALL equals DRP1 section 17's filed value within 0.1 point and the question counts are the filed ones: WebQSP 86.63 (filed 86.6, 1,503 questions); Prime 84.97 (filed 85.0, 2,801 questions); MAG 91.74 (filed 91.7, 2,665 questions).
+
+These are whole-split reads of the schedules on the per-dataset cells of BRG1 (`eng` is each set's own cell of DRP1 section 17), so under the ruling of 29 Nov they are development numbers: they say whether the hop split is a lever on those cells, not what one configuration reaches.
+
+Whole split, per set: ALL of `eng` at its mean pool, then the six schedules: ALL, in brackets the paired difference to `eng` in points and its call (A above, L level, B below at the 1.0-point line, 2,000 bootstrap resamples, seed 20261128). f2, f4, f8 give the earlier hops more (r = 1/2, 1/4, 1/8), b2, b4, b8 the later ones (r = 2, 4, 8).
+
+| set | questions | `eng` | f2 | f4 | f8 | b2 | b4 | b8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| WebQSP | 1,503 | 86.6 @ 2,099 | 87.7 (+1.06 L) | 87.7 (+1.06 L) | 87.6 (+0.93 L) | 82.4 (-4.19 B) | 76.4 (-10.25 B) | 62.6 (-24.02 B) |
+| Prime | 2,801 | 85.0 @ 2,073 | 85.5 (+0.57 L) | 85.8 (+0.79 L) | 85.8 (+0.79 L) | 83.6 (-1.39 L) | 80.5 (-4.43 B) | 77.6 (-7.35 B) |
+| MAG | 2,665 | 91.7 @ 2,043 | 92.2 (+0.45 L) | 92.8 (+1.01 L) | 92.9 (+1.13 L) | 91.3 (-0.45 L) | 88.5 (-3.26 B) | 84.6 (-7.17 B) |
+
+The unseen part (every chunk outside the three screen chunks) and its two halves (even and odd chunk positions): the calls on the unseen part, the even half and the odd half in that order, with the unseen part's difference to `eng` in points.
+
+| set | unseen questions | f2 | f4 | f8 | b2 | b4 | b8 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| WebQSP | 1,119 | L/L/L (+0.89) | L/L/L (+1.07) | L/L/L (+0.80) | B/B/B (-3.93) | B/B/B (-10.19) | B/B/B (-24.22) |
+| Prime | 2,432 | L/L/L (+0.70) | L/L/L (+0.78) | L/L/L (+0.82) | L/L/L (-1.56) | B/B/B (-4.61) | B/B/B (-7.44) |
+| MAG | 2,281 | L/L/L (+0.53) | L/L/L (+1.14) | L/L/L (+1.14) | L/L/L (-0.48) | B/B/B (-3.33) | B/B/B (-7.28) |
+
+Questions that gain and lose all their golds against `eng` (whole split, front-loaded schedules):
+
+| set | f2 | f4 | f8 |
+| --- | --- | --- | --- |
+| WebQSP | f2 +22 / -6 | f4 +31 / -15 | f8 +36 / -22 |
+| Prime | f2 +32 / -16 | f4 +51 / -29 | f8 +57 / -35 |
+| MAG | f2 +23 / -11 | f4 +41 / -14 | f8 +48 / -18 |
+
+**Calls on the priors.**
+
+- **X1 HELD.** G-S0 and G-S4 hold on the three sets (above).
+- **X2 NOT HELD.** No front-loaded schedule is ABOVE on the unseen part of WebQSP: f2, f4, f8 are LEVEL on it and on both halves (+0.89, +1.07, +0.80 points). The screen's +1.0 to +1.6 shrinks to +0.8 to +1.1 on the whole split, and no interval has its lower end above 1.0.
+- **X3 HELD.** On Prime and MAG no schedule is ABOVE on the unseen part (the front-loaded ones are LEVEL with +0.5 to +1.1 points, the back-loaded ones LEVEL or BELOW).
+- **X4 HELD.** The best schedule of each set stays under the bound: WebQSP 87.7 (under 90), Prime 85.8 (under 88), MAG 92.9 (under 94); none is near 95.
+- **X5 HELD.** b2, b4 and b8 are BELOW `eng` on WebQSP on the whole split (-4.19, -10.25, -24.02), and b8 is BELOW on Prime (-7.35) and on MAG (-7.17).
+- **X6 HELD.** Every schedule's mean pool is within 0.998 and 1.013 of `eng`'s on all three sets.
+
+**What it says.** The hop split is not a lever on these cells. Front-loading never lowers the mean coverage and on the whole split it adds +0.45 to +1.13 points (eight of the nine intervals of f2, f4, f8 have their lower end above 0; WebQSP's f8 is [-0.07, +1.86]), at the same pool; none of the nine is ABOVE the 1.0-point line, on the whole split, on the unseen part or on both halves, and the best ALL per set (WebQSP 87.7, Prime 85.8, MAG 92.9) leaves the gap to 95 at 7.3, 9.2 and 2.1 points. Back-loading, which gives the late hops the larger share, loses 0.45 to 24 points and is BELOW from r = 4 on every set. Together with the earlier screens (order, window, depth, beam, row length, budget) none of the parameter-free levers read on these three sets closes the gap of the budget-following cells; what remains is the order of the candidates and the links (BRG5 to BRG7: a perfect order reaches 93 to 97 on them). Nothing is adopted, and the front-loaded schedules are not carried into UNI1.

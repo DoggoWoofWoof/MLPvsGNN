@@ -84,18 +84,216 @@
     "first": []
    },
    "seconds": 531.3
+  },
+  "18": {
+   "position": 3,
+   "questions": 128,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": null,
+   "seconds": 678.2
+  },
+  "12": {
+   "position": 4,
+   "questions": 128,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": null,
+   "seconds": 806.8
+  },
+  "16": {
+   "position": 5,
+   "questions": 128,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": null,
+   "seconds": 712.7
+  },
+  "7": {
+   "position": 6,
+   "questions": 128,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": null,
+   "seconds": 674.9
+  },
+  "9": {
+   "position": 7,
+   "questions": 128,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": null,
+   "seconds": 666.1
+  },
+  "13": {
+   "position": 8,
+   "questions": 128,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": null,
+   "seconds": 608.9
+  },
+  "5": {
+   "position": 9,
+   "questions": 128,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": null,
+   "seconds": 583.4
+  },
+  "19": {
+   "position": 10,
+   "questions": 128,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": null,
+   "seconds": 618.4
+  },
+  "11": {
+   "position": 11,
+   "questions": 128,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": null,
+   "seconds": 601.0
+  },
+  "3": {
+   "position": 12,
+   "questions": 128,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": null,
+   "seconds": 555.9
+  },
+  "2": {
+   "position": 13,
+   "questions": 128,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": null,
+   "seconds": 587.7
+  },
+  "4": {
+   "position": 14,
+   "questions": 128,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": null,
+   "seconds": 524.5
+  },
+  "0": {
+   "position": 15,
+   "questions": 128,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": null,
+   "seconds": 534.5
+  },
+  "15": {
+   "position": 16,
+   "questions": 128,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": null,
+   "seconds": 485.7
+  },
+  "14": {
+   "position": 17,
+   "questions": 128,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": null,
+   "seconds": 482.3
+  },
+  "20": {
+   "position": 18,
+   "questions": 105,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": null,
+   "seconds": 433.9
+  },
+  "6": {
+   "position": 19,
+   "questions": 128,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": null,
+   "seconds": 1127.4
+  },
+  "1": {
+   "position": 20,
+   "questions": 128,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": null,
+   "seconds": 659.5
   }
  },
  "order": [
   10,
   8,
-  17
+  17,
+  18,
+  12,
+  16,
+  7,
+  9,
+  13,
+  5,
+  19,
+  11,
+  3,
+  2,
+  4,
+  0,
+  15,
+  14,
+  20,
+  6,
+  1
  ],
- "questions_expected": 384,
- "questions_read": 384,
+ "questions_expected": 2665,
+ "questions_read": 2665,
  "G-S3": {
   "complete": true
  },
  "verdict": "PASS",
- "utc": "2026-11-28T17:39:19Z"
+ "utc": "2026-11-28T21:21:44Z"
 }
