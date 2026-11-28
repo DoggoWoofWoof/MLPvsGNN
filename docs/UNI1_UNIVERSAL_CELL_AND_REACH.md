@@ -126,3 +126,16 @@ Reading of the development part (nothing here is a held-out number):
 - **W3.** At most 8 of the 16 `_w800` variants are eligible (a head of 800 nodes plus a visited budget of 2,000 lifts the mean pool above 2,500 on at least one set).
 - **W4.** The second choice has a macro mean ALL under one point above the first choice's (89.76): a wider first stage does not close the gap to 95 as one configuration.
 - **W5.** Where a `_w800` variant gains more than 3 points on a set over the same cell, the gain is on a set where bfh3fu is under 90 on the development part (the head helps where the walk misses, not where it already holds).
+
+## 9. Amendment 2 (29 Nov 2026 03:03 IST, before any reach row of it): the depth of the reach search
+
+Why. Part A of section 2 searched five hops without a cap or a budget. On 2Wiki, HotpotQA and MAG no chunk of 128 questions was finished in 25 to 40 minutes (seven streams; no `rch_c*.npz` existed on those three sets, while MultiHop-RAG, MetaQA, MuSiQue, SQuAD, WebQSP, Prime and Amazon finished theirs in seconds to minutes): a hop of the uncapped search gathers up to 60 million entries before the search stops. The cost is the depth, not the number of questions: the five-hop search over the whole split of those sets is not feasible, and three hops (the depth of every variant of section 2) is. The seven streams were stopped on the host.
+
+Change (module sha `a43bb4212a15ad5b`; the only changes are the `--hops` option of `reach`, default 3, the depth stored per file, the read of it, and three more self-test checks; the screen and the choice are untouched). A reach file stores the depth it searched. The read reports, per set and part, the share of golds in the head or within H hops for every H up to the least depth searched over the selected chunks, and the share not reached within that depth. The files already written at five hops (the development chunks of the seven fast sets) stay; the development read of those sets is therefore at five hops and the whole-split read of every set at three.
+
+Priors V7 and V8 are restated at three hops, before any reach number of them was read (the only reach figure seen so far is MultiHop-RAG's: every gold of its 384 development questions is in the head):
+
+- **V7'.** On the whole split of MetaQA, HotpotQA, SQuAD and MultiHop-RAG the golds not within three hops of the seeds (and not in the head) are under 1 percent of the golds.
+- **V8'.** On MuSiQue and on Amazon the golds not within three hops are above 2 percent, and the share of questions all of whose golds are within two hops is at least 5 points under the share within three.
+
+Rows: `reach --chunks 0` on every chunk of the ten sets at the default depth, sharded as before; the second choice (`_w800`) and the held-out run of Amendment 1 are unchanged.

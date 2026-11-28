@@ -46,7 +46,8 @@ KBS = ("prime", "mag", "amazon")
 DEV = 3                      # chunks at positions 0..2 of a set's seeded order: the development part; the others are read once
 HEAD = 200
 SEEDS = 5
-HOPS_REACH = 5
+HOPS_REACH = 5               # the columns of a reach file (hop distances 0 to 5)
+REACH_DEFAULT = 3            # Amendment 2: the depth a reach run searches by default (the five-hop search did not finish a chunk of 128 questions in 28 minutes on three sets)
 RL = (50, 3)                 # the length rule of BRG10's common pair: a row of at most 50 entries whole, a longer one cut at 3
 POOL_MAX = 2500
 FLOOR = 0.95
@@ -202,12 +203,12 @@ def cmd_screen(a):
 RCOLS = ("q", "ng", "head") + tuple(f"d{h}" for h in range(HOPS_REACH + 1)) + ("dinf", "cut")
 
 
-def reach_row(q, golds, dense_q, fams1, fams2, buf):
+def reach_row(q, golds, dense_q, fams1, fams2, buf, hops=HOPS_REACH):
     """One question: golds (unique, sorted), those in the dense head, and for the others the count at each hop distance from the seeds (0 = a seed), then the count not reached within HOPS_REACH hops; cut = 1 when the search stopped at BFS_CAP."""
     g = np.unique(np.asarray(golds, dtype=np.int64))
     head = np.isin(g, np.asarray(dense_q[:HEAD], dtype=np.int64))
     seeds = np.asarray(dense_q[:SEEDS], dtype=np.int64)
-    reached, cut = B.bfs_dist(seeds, fams1, fams2, HOPS_REACH, buf)
+    reached, cut = B.bfs_dist(seeds, fams1, fams2, hops, buf)
     try:
         dist = buf[g].astype(np.int64)
     finally:
@@ -222,9 +223,9 @@ def reach_row(q, golds, dense_q, fams1, fams2, buf):
     return row
 
 
-def reach_range(d, lo, hi, fams1, fams2, buf):
+def reach_range(d, lo, hi, fams1, fams2, buf, hops=HOPS_REACH):
     dense = np.asarray(d.dense[lo:hi], dtype=np.int64)
-    return np.asarray([reach_row(lo + j, d.golds[lo + j], dense[j], fams1, fams2, buf) for j in range(hi - lo)])
+    return np.asarray([reach_row(lo + j, d.golds[lo + j], dense[j], fams1, fams2, buf, hops) for j in range(hi - lo)])
 
 
 def cmd_reach(a):
@@ -244,8 +245,8 @@ def cmd_reach(a):
             continue
         lo, hi = crange(c, src.nq)
         t1 = time.time()
-        R = reach_range(d, lo, hi, fams1, fams2, buf)
-        atomic_savez(path, rows=R, cols=np.asarray(RCOLS), pos=np.asarray(pos), chunk=np.asarray(c))
+        R = reach_range(d, lo, hi, fams1, fams2, buf, int(a.hops))
+        atomic_savez(path, rows=R, cols=np.asarray(RCOLS), pos=np.asarray(pos), chunk=np.asarray(c), maxhop=np.asarray(int(a.hops)))
         log(f"{name}: reach chunk {c} (position {pos}): {R.shape[0]} questions, {time.time() - t1:.0f} s, cut {int(R[:, -1].sum())}")
     return 0
 
@@ -287,27 +288,30 @@ def cmd_read(a):
         rec["variants"][v] = {"dev": summarize(data[v], lambda x: x < DEV), "heldout": summarize(data[v], lambda x: x >= DEV), "all": summarize(data[v], lambda x: x >= 0)}
     rch = sorted((OUT / name).glob("rch_c*.npz"))
     if rch:
-        R = []
-        pos = []
+        R, P, M = [], [], []
         for p in rch:
             z = np.load(p, allow_pickle=False)
             try:
                 R.append(z["rows"])
-                pos.append(np.full(z["rows"].shape[0], int(z["pos"])))
+                P.append(np.full(z["rows"].shape[0], int(z["pos"])))
+                M.append(np.full(z["rows"].shape[0], int(z["maxhop"]) if "maxhop" in z.files else HOPS_REACH))
             finally:
                 z.close()
-        R, P = np.concatenate(R), np.concatenate(pos)
+        R, P, M = np.concatenate(R), np.concatenate(P), np.concatenate(M)
 
         def reach(sel):
-            x = R[sel(P)]
+            m = sel(P)
+            x = R[m]
             if x.shape[0] == 0:
                 return None
+            hr = int(M[m].min())                  # the depth every selected chunk was searched to
             ng = x[:, 1].sum()
-            out = {"questions": int(x.shape[0]), "golds": int(ng), "head": float(x[:, 2].sum() / ng), "cut_questions": int(x[:, -1].sum()), "not_reached_in_5": float(x[:, 3 + HOPS_REACH + 1].sum() / ng)}
-            for H in range(0, HOPS_REACH + 1):
+            out = {"questions": int(x.shape[0]), "golds": int(ng), "searched_hops": hr, "head": float(x[:, 2].sum() / ng), "cut_questions": int(x[:, -1].sum())}
+            for H in range(0, hr + 1):
                 cov = x[:, 2] + x[:, 3:4 + H].sum(axis=1)
                 out[f"golds_within_{H}"] = float(cov.sum() / ng)
                 out[f"complete_within_{H}"] = float((cov == x[:, 1]).mean())
+            out["not_reached"] = 1.0 - out[f"golds_within_{hr}"]
             return out
         rec["reach"] = {"dev": reach(lambda x: x < DEV), "all": reach(lambda x: x >= 0)}
     wjson(OUT / f"read_{name}.json", rec)
@@ -405,6 +409,11 @@ def cmd_selftest(_a):
     # head = first HEAD of dense_q = [0,5,6,7,8] -> golds 0, 7, 8 in head; 3 not: seeds 0,5,6,7,8; node 3 is at distance 3 from node 0, 2 from node 5
     check(row[2] == 3 and row[3 + 2] == 1 and row[3 + HOPS_REACH + 1] == 0, "reach: head count and hop of a non-head gold")
     check(bool((buf == 255).all()), "reach: the buffer is reset")
+    row1 = reach_row(7, np.array([0, 3, 7, 8]), np.array([0, 5, 6, 7, 8]), [fam], [fam], buf, 1)
+    check(row1[2] == 3 and row1[9] == 1 and row1[5] == 0, "reach: a one-hop search leaves the gold at distance 2 not reached")
+    row1b = reach_row(7, np.array([0, 4]), np.array([0, 5, 6, 7, 8]), [fam], [fam], buf, 1)
+    check(row1b[2] == 1 and row1b[4] == 1 and row1b[9] == 0, "reach: a one-hop search places the gold at distance 1")
+    check(bool((buf == 255).all()), "reach: the buffer is reset after a shallow search")
     row2 = reach_row(1, np.array([4, 8]), np.array([0, 8, 8, 8, 8]), [fam], [fam], buf)
     check(row2[2] == 1 and row2[3 + 4] == 1, "reach: a gold four hops from a seed is placed at hop 4")
     # choose rule on a synthetic table
@@ -433,6 +442,8 @@ def main():
         if c != "read":
             p.add_argument("--chunks", type=int, default=3)
             p.add_argument("--shard", default=None)
+        if c == "reach":
+            p.add_argument("--hops", type=int, default=REACH_DEFAULT, choices=range(1, HOPS_REACH + 1))
         if c == "screen":
             p.add_argument("--only", default=None)
             p.add_argument("--smoke", type=int, default=0)
