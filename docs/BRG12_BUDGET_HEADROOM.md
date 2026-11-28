@@ -109,3 +109,53 @@ Priors (written before any row of this amendment).
 - **Y7.** No variant brings ALL to 95 or above on any of the three sets.
 
 Rows: three streams on the host (CPU only, two threads each), `zbrg12.py screen --ds webqsp | --kb prime | --kb mag --chunks 0 --host`, started with the resumable wrapper (three streams stopped when the laptop's connection to the relay broke on 28 Nov at 23:33; the screen's per-chunk files let a stream continue where it stopped).
+
+## 9. Results of Amendment 1 (29 Nov 2026 03:37 IST)
+
+`zbrg12.py screen --chunks 0` on the whole split of WebQSP (12 chunks, 1,503 questions), Prime (22 chunks, 2,801) and MAG (21 chunks, 2,665), then `read`; module sha256 prefix `3cd07fb2e8ffb652`, unchanged. G-S0: 0 differences on every chunk of the three sets; G-S1: 0 on the three screen chunks of each; G-S4: the whole-split `eng` ALL is 86.6, 85.0 and 91.7 (DRP1 section 17: 86.6, 85.0, 91.7) on the filed question counts.
+
+These are whole-split reads of a budget on the per-dataset cells of BRG1 (`eng` is each set's own cell of DRP1 section 17), so under the ruling of 29 Nov they are development numbers: they say what the headroom below the line is worth on these cells and do not count toward the 95 target.
+
+Whole split, per set: ALL of `eng` at its mean pool, then the four budgets: ALL, in brackets the paired difference to `eng` in points and its call (A above, L level, B below at the 1.0-point line, 2,000 bootstrap resamples, seed 20261128).
+
+| set | questions | `eng` (2,000) | v22 | v23 | v24 | v25 |
+| --- | --- | --- | --- | --- | --- | --- |
+| WebQSP | 1,503 | 86.6 @ 2,099 | 87.0 (+0.40 L) | 87.4 (+0.73 L) | 87.8 (+1.20 L) | 88.2 (+1.53 L) |
+| Prime | 2,801 | 85.0 @ 2,073 | 85.5 (+0.57 L) | 85.9 (+0.96 L) | 86.1 (+1.14 L) | 86.5 (+1.50 A) |
+| MAG | 2,665 | 91.7 @ 2,043 | 92.3 (+0.56 L) | 92.5 (+0.71 L) | 92.6 (+0.83 L) | 92.8 (+1.01 L) |
+
+Mean pool of each (the visited budget plus the seeds and the overshoot of the last hop):
+
+| set | `eng` | v22 | v23 | v24 | v25 |
+| --- | --- | --- | --- | --- | --- |
+| WebQSP | 2,099 | 2,299 | 2,398 | 2,498 | 2,598 |
+| Prime | 2,073 | 2,271 | 2,370 | 2,470 | 2,569 |
+| MAG | 2,043 | 2,242 | 2,342 | 2,441 | 2,541 |
+
+The interval of each difference, and the questions that gain (+) and lose (-) all their golds against `eng`:
+
+| set | v22 | v23 | v24 | v25 |
+| --- | --- | --- | --- | --- |
+| WebQSP | [+0.13, +0.73] +6/-0 | [+0.33, +1.20] +11/-0 | [+0.67, +1.73] +18/-0 | [+0.93, +2.20] +23/-0 |
+| Prime | [+0.29, +0.86] +16/-0 | [+0.61, +1.32] +27/-0 | [+0.75, +1.54] +32/-0 | [+1.07, +1.96] +42/-0 |
+| MAG | [+0.30, +0.86] +15/-0 | [+0.41, +1.05] +19/-0 | [+0.49, +1.20] +22/-0 | [+0.68, +1.43] +27/-0 |
+
+The unseen part (every chunk outside the three screen chunks): the difference to `eng` and its call, in brackets the calls on its even and odd halves:
+
+| set | unseen questions | v22 | v23 | v24 | v25 |
+| --- | --- | --- | --- | --- | --- |
+| WebQSP | 1,119 | +0.36 L (LL) | +0.45 L (LL) | +0.98 L (LL) | +1.43 L (LL) |
+| Prime | 2,432 | +0.58 L (LL) | +0.95 L (LL) | +1.15 L (LL) | +1.52 A (LL) |
+| MAG | 2,281 | +0.57 L (LL) | +0.70 L (LL) | +0.83 L (LL) | +1.05 L (LL) |
+
+**Calls on the priors.**
+
+- **Y1 HELD.** G-S0 and G-S4 hold on the three sets.
+- **Y2 HELD.** `v24`'s mean pool is 2,498, 2,470 and 2,441 on WebQSP, Prime and MAG (2,430 to 2,530 was expected).
+- **Y3 HELD.** `v24`'s whole-split difference is +1.20, +1.14 and +0.83 against the screen's +1.82, +1.08 and +0.78 (within 1.0 point on each; the screen's WebQSP gain shrinks by 0.62).
+- **Y4 NOT HELD.** On the unseen part `v24` is LEVEL on WebQSP (+0.98), LEVEL on Prime (+1.15) and LEVEL on MAG (+0.83); ABOVE was expected on WebQSP. Of the twelve calls on the whole split 1 is ABOVE (Prime v25); on the unseen part 1 (Prime v25).
+- **Y5 HELD.** The questions lost under `v24` are 0, 0 and 0 against 18, 32 and 22 gained (at most a quarter was expected).
+- **Y6 HELD.** `v25` over `v24`: +0.33, +0.36 and +0.19 points (at most +0.5 was expected).
+- **Y7 HELD.** No variant brings ALL to 95: the best are 88.2 (WebQSP), 86.5 (Prime) and 92.8 (MAG), 6.8, 8.5 and 2.2 points short.
+
+**What it says.** The budget between 2,000 and 2,500 is free on the whole split too: no question that `eng` completes is lost under any budget on any set (0 lost over the twelve cells) and `v24`, the budget that ends under the 2,500 line, gains 18, 32 and 22 questions (+1.20, +1.14, +0.83 points, pools 2,498, 2,470, 2,441). The gain is small and the 1.0-point rule calls it LEVEL on all three sets at `v24` (the interval's lower end is positive on each: +0.67, +0.75, +0.49). The slope continues to the line and past the rule's threshold only at `v25`, which is over the line by design and ABOVE on Prime alone. The headroom is worth about one point of ALL and leaves the three sets 6.8 to 2.2 points short of 95: the gap is not the budget. Whether one configuration carries to all ten sets is the question of UNI1.

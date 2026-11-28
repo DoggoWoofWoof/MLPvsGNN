@@ -74,18 +74,117 @@
     "first": []
    },
    "seconds": 616.2
+  },
+  "4": {
+   "position": 3,
+   "questions": 128,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": null,
+   "seconds": 563.5
+  },
+  "1": {
+   "position": 4,
+   "questions": 128,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": null,
+   "seconds": 619.0
+  },
+  "6": {
+   "position": 5,
+   "questions": 128,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": null,
+   "seconds": 524.3
+  },
+  "8": {
+   "position": 6,
+   "questions": 128,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": null,
+   "seconds": 492.3
+  },
+  "5": {
+   "position": 7,
+   "questions": 128,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": null,
+   "seconds": 512.0
+  },
+  "9": {
+   "position": 8,
+   "questions": 128,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": null,
+   "seconds": 503.3
+  },
+  "11": {
+   "position": 9,
+   "questions": 95,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": null,
+   "seconds": 378.5
+  },
+  "0": {
+   "position": 10,
+   "questions": 128,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": null,
+   "seconds": 506.1
+  },
+  "10": {
+   "position": 11,
+   "questions": 128,
+   "G-S0": {
+    "mismatches": 0,
+    "first": []
+   },
+   "G-S1": null,
+   "seconds": 528.2
   }
  },
  "order": [
   7,
   2,
-  3
+  3,
+  4,
+  1,
+  6,
+  8,
+  5,
+  9,
+  11,
+  0,
+  10
  ],
- "questions_expected": 384,
- "questions_read": 384,
+ "questions_expected": 1503,
+ "questions_read": 1503,
  "G-S3": {
   "complete": true
  },
  "verdict": "PASS",
- "utc": "2026-11-28T18:46:47Z"
+ "utc": "2026-11-28T20:08:11Z"
 }
