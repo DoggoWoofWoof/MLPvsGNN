@@ -52,3 +52,9 @@ The length rule is `zbrg9.Rule(L, H)` (imported, as in UNI1). Per chunk of 128 q
 ## 7. Results
 
 None yet.
+
+## 8. Amendment 1: the choice command's tie-break
+
+Declared 29 Nov 2026 04:30 IST, after the development screens and the `read` of all ten sets (their per-variant development figures were printed by `read` and seen) and before any `choose` ran to the end. `zuni2.py choose` stopped with an error before it wrote `choice.json`: it calls `zuni1.choose_rule`, whose last tie-break takes the variant's place from UNI1's own variant tuple (`zuni1.VN`, sixteen names, no `base`), so the first UNI2 variant not in it raised `ValueError: tuple.index(x): x not in tuple`. No choice was computed. The rule of section 4 is not changed. `zuni2.py` gets its own `choose_rule(table, names)` that applies section 4 exactly (eligible = mean pool at most 2,500 nodes on every set; the largest macro mean of ALL over the ten sets; ties to the smaller macro mean pool, then to the earlier variant of the table in section 2); `cmd_choose` calls it; the self-test gets three checks (a tie on ALL and pool goes to the earlier variant; a set over 2,500 makes a variant ineligible however high its ALL; none eligible gives no choice). Nothing else in the module changes: `rowstats`, `screen` and `read` are byte-for-byte the code that produced the files already read (the sha below differs from section 1's only through these lines). Module sha256 prefix `3498d5a073b56db5` (self-test PASS on the laptop and on the host, shas equal).
+
+UNI1's `choose` is not affected (its names are UNI1's own tuple).

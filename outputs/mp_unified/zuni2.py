@@ -203,6 +203,25 @@ def cmd_read(a):
     return 0
 
 
+def choose_rule(table, names):
+    """Section 4 of docs/UNI2_GRAPH_RELATIVE_ROW_RULE.md: eligible = mean pool at most POOL_MAX on every set; the largest macro mean of ALL over the ten sets; ties to the smaller macro mean pool, then to the earlier variant of `names`.
+    (Amendment 1: zuni1.choose_rule takes its last tie-break from UNI1's own tuple and fails on `base`.)"""
+    best, rows = None, {}
+    for v in names:
+        if not all(table.get(s, {}).get(v) for s in SETS):
+            continue
+        x = [table[s][v] for s in SETS]
+        ok = all(t["mean_nodes"] <= U1.POOL_MAX for t in x)
+        mall = float(np.mean([t["ALL"] for t in x]))
+        mn = float(np.mean([t["mean_nodes"] for t in x]))
+        rows[v] = {"eligible": ok, "macro_ALL": mall, "macro_nodes": mn, "min_ALL": float(min(t["ALL"] for t in x)), "at_floor": int(sum(t["ALL"] >= U1.FLOOR for t in x)), "max_nodes": float(max(t["mean_nodes"] for t in x))}
+        if ok:
+            key = (mall, -mn, -names.index(v))
+            if best is None or key > best[0]:
+                best = (key, v)
+    return (best[1] if best else None), rows
+
+
 def cmd_choose(_a):
     table = {}
     for s in SETS:
@@ -210,7 +229,7 @@ def cmd_choose(_a):
         if not p.is_file():
             stop(f"{s}: no read file")
         table[s] = {v: r["dev"] for v, r in rjson(p)["variants"].items() if r.get("dev")}
-    v, rows = U1.choose_rule(table, VN)
+    v, rows = choose_rule(table, VN)
     wjson(OUT / "choice.json", {"stage": "UNI2 choice", "declared_in": DOC, "utc": utc(), "choice": v, "variants": rows, "dev": table})
     for k, r in rows.items():
         log(f"{k}: eligible {r['eligible']}, macro ALL {100 * r['macro_ALL']:.2f}, macro nodes {r['macro_nodes']:.0f}, max nodes {r['max_nodes']:.0f}, min ALL {100 * r['min_ALL']:.1f}, at 0.95 on {r['at_floor']}")
@@ -244,6 +263,16 @@ def cmd_selftest(_a):
         pass
     check(Z9.Z4.capped_parts is o4 and Z9.Z5.capped_parts5 is o5, "the length rule is restored after a block")
     check(not any(s in " ".join((CELL,) + VN) for s in SETS), "no variant or cell names a set")
+
+    def tab(spec):
+        return {s: {v: {"ALL": a, "mean_nodes": n} for v, (a, n) in spec.items()} for s in SETS}
+    c1, _ = choose_rule(tab({VN[0]: (0.8, 2000.0), VN[1]: (0.9, 1900.0), VN[2]: (0.9, 1900.0), VN[3]: (0.9, 1950.0)}), VN)
+    check(c1 == VN[1], "choice: a tie on ALL and on the pool goes to the earlier variant, a larger pool loses the tie")
+    t2 = tab({VN[0]: (0.8, 2000.0), VN[1]: (0.99, 2000.0)})
+    t2[SETS[0]][VN[1]]["mean_nodes"] = 2600.0
+    c2, r2 = choose_rule(t2, VN)
+    check(c2 == VN[0] and not r2[VN[1]]["eligible"] and r2[VN[0]]["eligible"], "choice: a set over 2,500 nodes makes a variant ineligible however high its ALL")
+    check(choose_rule(tab({VN[0]: (0.8, 3000.0)}), VN)[0] is None, "choice: none eligible gives no choice")
     print("SELFTEST " + ("PASS" if ok else "FAIL"))
     return 0 if ok else 1
 
