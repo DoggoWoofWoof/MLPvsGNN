@@ -501,8 +501,20 @@ def cluster_view(names, F, feats):
     X = np.asarray([[F[s][k] for k in ok] for s in names], dtype=float)
     Z, keep = standardise(X)
     use = [k for k, kp in zip(ok, keep) if kp]
-    cuts, hts = ward_cuts(Z[:, keep])
-    return {"features_used": use, "dropped": [k for k in feats if k not in use], "cuts": {str(k): dict(zip(names, v)) for k, v in cuts.items()}, "merge_heights": hts}
+    dup = {}                                  # a column equal to an earlier one on every set carries the same information twice: the first (by name order) is kept
+    for k in sorted(use):
+        for j in dup.get("_kept", []):
+            if np.allclose(X[:, ok.index(k)], X[:, ok.index(j)], rtol=0, atol=1e-9):
+                dup[k] = j
+                break
+        else:
+            dup.setdefault("_kept", []).append(k)
+    use = [k for k in use if k not in dup]
+    Zu = Z[:, [ok.index(k) for k in use]]
+    cuts, hts = ward_cuts(Zu)
+    dup.pop("_kept", None)
+    return {"features_used": use, "dropped": [k for k in feats if k not in use and k not in dup], "duplicates": dup,
+            "cuts": {str(k): dict(zip(names, v)) for k, v in cuts.items()}, "merge_heights": hts}
 
 
 def spearman(x, y):
@@ -531,8 +543,20 @@ def cmd_buckets(_a):
         F[s] = f
     if miss:
         stop("G-G0 failed: " + "; ".join(miss))
+    gates = {"G-G2": {}, "G-G4": {}}
+    for s in names:
+        st, u2 = rjson(OUT / f"stats_{s}.json"), OUT.parent / "uni2" / f"rowstats_{s}.json"
+        if u2.is_file():
+            fam = rjson(u2)["families"]
+            gates["G-G2"][s] = all(fam[f]["rows"] == st["stores"][f]["rows"] and fam[f]["entries"] == st["stores"][f]["entries"] and fam[f]["percentile_len"] == st["stores"][f]["percentile_len"] for f in ("structural", "ner"))
+        else:
+            gates["G-G2"][s] = None
+        gates["G-G4"][s] = abs(F[s]["D_rank200"] - F[s]["R_head"]) <= 0.03
+    for g, v in gates.items():
+        bad = [s for s, ok in v.items() if ok is False]
+        log(f"{g}: " + ("PASS on all read sets" if not bad else "FAIL on " + ", ".join(bad)) + (f" (no UNI2 rowstats file: {', '.join(s for s, ok in v.items() if ok is None)})" if any(ok is None for ok in v.values()) else ""))
     allk = sorted(set.intersection(*[set(F[s]) for s in names]))
-    rec = {"stage": "GST1 buckets", "declared_in": DOC, "utc": utc(), "sets": names, "features": allk, "values": F,
+    rec = {"stage": "GST1 buckets", "declared_in": DOC, "utc": utc(), "sets": names, "gates": gates, "features": allk, "values": F,
            "core": cluster_view(names, F, list(CORE)), "graph_only": cluster_view(names, F, graph_only(allk)), "all": cluster_view(names, F, allk)}
     ch = U1.OUT / "choice.json"
     if ch.is_file():
@@ -623,6 +647,10 @@ def cmd_selftest(_a):
     check(keep.tolist() == [True, True, False] and abs(Z[:, 0].mean()) < 1e-12, "standardise: a feature without spread is dropped")
     cuts, h = ward_cuts(Z[:, keep], ks=(2,))
     check(cuts[2] == [1, 1, 2, 2], "ward: two clear groups, labels by first appearance")
+    Fd = {s: {"x": v, "y": v, "z": w, "c": 1.0, "n": float("nan")} for s, v, w in zip("abcd", (1.0, 1.1, 8.0, 8.2), (0.0, 0.2, 7.0, 7.1))}
+    cv = cluster_view(list("abcd"), Fd, ["x", "y", "z", "c", "n"])
+    check(cv["features_used"] == ["x", "z"] and cv["duplicates"] == {"y": "x"} and sorted(cv["dropped"]) == ["c", "n"] and cv["cuts"]["2"] == {"a": 1, "b": 1, "c": 2, "d": 2},
+          "cluster view: a duplicate column is listed and not counted twice, a constant and a missing one are dropped")
     r = spearman(list(range(10)), [v * 2 for v in range(10)])
     check(r is not None and abs(r["rho"] - 1.0) < 1e-12 and spearman(list(range(10)), [1] * 10) is None, "spearman: monotone = 1, a constant = none")
     check(len(SETS) == 10 and len(set(CORE)) == 9, "ten sets, nine core features")
