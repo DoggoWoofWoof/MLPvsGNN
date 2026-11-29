@@ -1,0 +1,117 @@
+{
+ "stage": "UNI5 read",
+ "declared_in": "docs/UNI5_FUSED_POOLS.md",
+ "set": "webqsp",
+ "utc": "2026-11-29T00:41:37Z",
+ "G-W1": {
+  "questions": 384,
+  "equal": true
+ },
+ "variants": {
+  "base": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.8697916666666666,
+    "golds_in_pool": 0.6382902298850575,
+    "mean_nodes": 2095.4661458333335
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.8697916666666666,
+    "golds_in_pool": 0.6382902298850575,
+    "mean_nodes": 2095.4661458333335
+   }
+  },
+  "alt": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.8984375,
+    "golds_in_pool": 0.733117816091954,
+    "mean_nodes": 2100.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.8984375,
+    "golds_in_pool": 0.733117816091954,
+    "mean_nodes": 2100.0
+   }
+  },
+  "rr60": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.8958333333333334,
+    "golds_in_pool": 0.728448275862069,
+    "mean_nodes": 2100.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.8958333333333334,
+    "golds_in_pool": 0.728448275862069,
+    "mean_nodes": 2100.0
+   }
+  },
+  "rr600": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.8958333333333334,
+    "golds_in_pool": 0.7270114942528736,
+    "mean_nodes": 2100.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.8958333333333334,
+    "golds_in_pool": 0.7270114942528736,
+    "mean_nodes": 2100.0
+   }
+  },
+  "rr3": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.8958333333333334,
+    "golds_in_pool": 0.7065373563218391,
+    "mean_nodes": 2100.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.8958333333333334,
+    "golds_in_pool": 0.7065373563218391,
+    "mean_nodes": 2100.0
+   }
+  },
+  "altx": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.9114583333333334,
+    "golds_in_pool": 0.7482040229885057,
+    "mean_nodes": 2500.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.9114583333333334,
+    "golds_in_pool": 0.7482040229885057,
+    "mean_nodes": 2500.0
+   }
+  },
+  "rr60x": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.9140625,
+    "golds_in_pool": 0.7474856321839081,
+    "mean_nodes": 2500.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.9140625,
+    "golds_in_pool": 0.7474856321839081,
+    "mean_nodes": 2500.0
+   }
+  }
+ }
+}
