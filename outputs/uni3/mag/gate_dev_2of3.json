@@ -1,0 +1,34 @@
+{
+ "stage": "UNI3 gates",
+ "declared_in": "docs/UNI3_PPR_POOLS.md",
+ "set": "mag",
+ "variants": [
+  "pprA",
+  "dA",
+  "dB",
+  "dC",
+  "dD"
+ ],
+ "n_pool": 2100,
+ "seeds": 5,
+ "head": 200,
+ "shard": [
+  2,
+  3
+ ],
+ "chunks": {
+  "17": {
+   "position": 2,
+   "questions": 128,
+   "G-U0": [],
+   "G-V1": [],
+   "cut_questions": 1,
+   "seconds": 2573.0
+  }
+ },
+ "positions": [
+  2
+ ],
+ "verdict": "PASS",
+ "utc": "2026-11-29T00:20:56Z"
+}

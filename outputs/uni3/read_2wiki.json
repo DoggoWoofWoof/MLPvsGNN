@@ -1,0 +1,83 @@
+{
+ "stage": "UNI3 read",
+ "declared_in": "docs/UNI3_PPR_POOLS.md",
+ "set": "2wiki",
+ "utc": "2026-11-28T23:41:49Z",
+ "variants": {
+  "pprA": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.921875,
+    "golds_in_pool": 0.9623655913978495,
+    "mean_nodes": 2100.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.921875,
+    "golds_in_pool": 0.9623655913978495,
+    "mean_nodes": 2100.0
+   }
+  },
+  "dA": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.96875,
+    "golds_in_pool": 0.9870967741935484,
+    "mean_nodes": 2100.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.96875,
+    "golds_in_pool": 0.9870967741935484,
+    "mean_nodes": 2100.0
+   }
+  },
+  "dB": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.9661458333333334,
+    "golds_in_pool": 0.986021505376344,
+    "mean_nodes": 2082.5
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.9661458333333334,
+    "golds_in_pool": 0.986021505376344,
+    "mean_nodes": 2082.5
+   }
+  },
+  "dC": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.96875,
+    "golds_in_pool": 0.9870967741935484,
+    "mean_nodes": 2100.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.96875,
+    "golds_in_pool": 0.9870967741935484,
+    "mean_nodes": 2100.0
+   }
+  },
+  "dD": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.96875,
+    "golds_in_pool": 0.9870967741935484,
+    "mean_nodes": 2100.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.96875,
+    "golds_in_pool": 0.9870967741935484,
+    "mean_nodes": 2100.0
+   }
+  }
+ }
+}

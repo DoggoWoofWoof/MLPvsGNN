@@ -1,0 +1,52 @@
+{
+ "stage": "UNI3 gates",
+ "declared_in": "docs/UNI3_PPR_POOLS.md",
+ "set": "metaqa",
+ "variants": [
+  "pprA",
+  "dA",
+  "dB",
+  "dC",
+  "dD"
+ ],
+ "n_pool": 2100,
+ "seeds": 5,
+ "head": 200,
+ "shard": [
+  0,
+  1
+ ],
+ "chunks": {
+  "70": {
+   "position": 0,
+   "questions": 128,
+   "G-U0": [],
+   "G-V1": [],
+   "cut_questions": 0,
+   "seconds": 2.5
+  },
+  "4": {
+   "position": 1,
+   "questions": 128,
+   "G-U0": [],
+   "G-V1": [],
+   "cut_questions": 0,
+   "seconds": 2.3
+  },
+  "43": {
+   "position": 2,
+   "questions": 128,
+   "G-U0": [],
+   "G-V1": [],
+   "cut_questions": 0,
+   "seconds": 1.3
+  }
+ },
+ "positions": [
+  0,
+  1,
+  2
+ ],
+ "verdict": "PASS",
+ "utc": "2026-11-28T23:21:22Z"
+}

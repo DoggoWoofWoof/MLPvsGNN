@@ -54,4 +54,83 @@ The user's ruling of 29 Nov is that parameter-free work is exhausted before the 
 
 ## 7. Results
 
-None yet.
+Read 29 Nov 2026 05:52 IST, after the development screens on all ten sets, `read` per set and `choose` (`outputs/uni3/choice.json`, module sha256 prefix `9cc79bdb1bc5483d`). The held-out run was not made (7.5). Development = three chunks of 128 questions per set (384; Prime 369).
+
+### 7.1 Gates
+
+- **G-U0** and **G-V1** hold on all ten sets: the three development chunks (positions 0, 1, 2) are in the gate files, every pool non-empty, every count of golds in a pool between 0 and the question's golds, and every head variant holds every gold of the dense top 200 on every question. On MAG a gate file of a shard that was started beside two others (a stream that would have run the same positions again) still says RUNNING; its chunks are in the union and all verdicts are PASS or RUNNING.
+- **G-D1** holds on all ten sets: `zuni3.py screen` stops before its first chunk when an identity of `arm_fails` fails, and no gate file carries the verdict FAIL.
+- **G-V3** holds on all ten sets: the development question ids of UNI3 and of UNI1 are equal (`choice.json` records it per set); `base` has UNI1's `bfh3fu` development ALL to the stored digits on every set (macro 89.76).
+- **G-V4** holds: outside its docstrings the module has no string and no name that is a dataset's (the generator parses the module and checks).
+- Questions whose PPR search stopped at the 40-million-entry cap (cut): 2Wiki 0, HotpotQA 0, MetaQA 0, MultiHop-RAG 0, MuSiQue 0, SQuAD 0, WebQSP 0, Prime 0, MAG 2, Amazon 0.
+
+### 7.2 Development: ALL and pool per variant (three development chunks of every set)
+
+ALL in percent for `base` (UNI1's `bfh3fu`), the change in points against `base` for the five variants; the last row is the macro mean over the ten sets.
+
+| set | base | pprA | dA | dB | dC | dD |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2Wiki | 97.1 | -4.9 | -0.3 | -0.5 | -0.3 | -0.3 |
+| HotpotQA | 97.9 | -2.9 | -1.0 | -0.8 | -1.0 | -1.0 |
+| MetaQA | 81.5 | +12.5 | +12.0 | -11.2 | +9.6 | +12.2 |
+| MultiHop-RAG | 100.0 | +0.0 | +0.0 | +0.0 | +0.0 | +0.0 |
+| MuSiQue | 78.6 | -27.9 | -7.6 | -6.8 | -7.8 | -7.6 |
+| SQuAD | 99.5 | -9.1 | -0.3 | -0.3 | -0.3 | -0.3 |
+| WebQSP | 87.0 | +3.4 | +2.9 | +1.8 | +2.6 | +2.6 |
+| Prime | 85.6 | +0.8 | +2.7 | +3.3 | +3.5 | +2.7 |
+| MAG | 90.9 | -1.3 | +2.1 | +2.3 | +2.3 | +1.8 |
+| Amazon | 79.4 | -12.5 | -2.6 | -1.6 | -2.3 | -2.6 |
+| **macro** | 89.76 | -4.19 | +0.79 | -1.37 | +0.64 | +0.77 |
+
+Mean pool per question (nodes), same chunks:
+
+| set | base | pprA | dA | dB | dC | dD |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2Wiki | 2,126 | 2,100 | 2,100 | 2,082 | 2,100 | 2,100 |
+| HotpotQA | 2,122 | 2,100 | 2,100 | 2,072 | 2,100 | 2,100 |
+| MetaQA | 2,124 | 2,100 | 2,100 | 1,761 | 2,100 | 2,100 |
+| MultiHop-RAG | 608 | 608 | 608 | 608 | 608 | 608 |
+| MuSiQue | 2,042 | 2,100 | 2,100 | 2,100 | 2,100 | 2,100 |
+| SQuAD | 2,036 | 2,100 | 2,100 | 2,091 | 2,100 | 2,100 |
+| WebQSP | 2,095 | 2,100 | 2,100 | 2,080 | 2,100 | 2,100 |
+| Prime | 2,070 | 2,100 | 2,100 | 1,955 | 2,100 | 2,100 |
+| MAG | 2,042 | 2,100 | 2,100 | 2,097 | 2,100 | 2,100 |
+| Amazon | 2,065 | 2,095 | 2,095 | 2,064 | 2,095 | 2,095 |
+
+The pool of `dA` is 2,100 nodes except where the scored nodes run out first (MultiHop-RAG 608, Amazon 2,095); `base`'s mean pool is 1,933 over the ten sets and `dA`'s 1,950, so `dA` holds 17 nodes more on average.
+
+### 7.3 The choice
+
+| variant | eligible | macro ALL | macro nodes | largest set mean pool | lowest set ALL | sets at 0.95 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `base` | yes | 89.76 | 1,933 | 2,126 | 78.6 | 4 |
+| `pprA` | yes | 85.57 | 1,950 | 2,100 | 50.8 | 2 |
+| `dA` | yes | 90.55 | 1,950 | 2,100 | 71.1 | 4 |
+| `dB` | yes | 88.39 | 1,891 | 2,100 | 70.3 | 4 |
+| `dC` | yes | 90.40 | 1,950 | 2,100 | 70.8 | 4 |
+| `dD` | yes | 90.53 | 1,950 | 2,100 | 71.1 | 4 |
+
+All six variants are eligible (every set's mean pool is at most 2,500). The declared choice is `dA`: macro development ALL 90.55 against 89.76 for `base` (+0.79 points), at 1,950 nodes on average against 1,933; sets at 0.95: 4 (`base`: 4). `dD` and `dC` follow within 0.03 and 0.15 points; `dB` (two steps) and `pprA` (no dense head) are 2.16 and 4.98 points below.
+
+### 7.4 Priors
+
+| prior | called | the number |
+| --- | --- | --- |
+| P1 gates hold on all ten sets | held | section 7.1 |
+| P2 the best of the five (`dA`) lifts WebQSP by at least 3 points | not held | +2.9 points (87.0 to 89.8) |
+| P3 the best of the five lifts MetaQA by at least 3 points | held | +12.0 points (81.5 to 93.5) |
+| P4 on at least two of 2Wiki, HotpotQA, SQuAD the best is at least 1 point below `base` | not held | 2Wiki -0.3, HotpotQA -1.0, SQuAD -0.3 |
+| P5 `dA` has a higher macro ALL than `pprA` | held | 90.55 against 85.57 |
+| P6 `dB` and `dC` are each below `dA` | held | `dB` 88.39, `dC` 90.40, `dA` 90.55 |
+| P7 the choice is not `base` and its macro ALL is at least 1.0 point above `base`'s | not held | +0.79 points |
+| P8 the chosen variant reaches 95 on at most five of ten sets held-out | not read | the held-out run was not made (7.5) |
+
+Of the seven priors that can be read here (P1 to P7), 4 held and 3 did not.
+
+### 7.5 Reading
+
+`dA` is above `base` on 4 sets (MetaQA, WebQSP, Prime, MAG), below on 5 (2Wiki, HotpotQA, MuSiQue, SQuAD, Amazon) and level on 1 (MultiHop-RAG). The largest gains are MetaQA +12.0, WebQSP +2.9, Prime +2.7 points and the largest losses MuSiQue -7.6, Amazon -2.6, HotpotQA -1.0 points.
+
+As one configuration the PPR pool of 2,100 nodes is +0.79 points of macro ALL above the walk's pool, which is under the 1.0-point line of P7: it does not carry on its own. It is a different pool, not a better one: the walk's pool holds more golds on 2Wiki, HotpotQA, MuSiQue, SQuAD, Amazon and the PPR pool on MetaQA, WebQSP, Prime, MAG. UNI4 (the walk's pool with PPR extras) and UNI5 (one budget spent on both orders) read that complementarity on the same chunks; the held-out run of `dA` is not made on this page, since those pages put pools built from the same PPR order beside `dA` and `base` and carry the comparison.
+
+Nothing is adopted. No held-out number of a PPR pool is claimed on this page.

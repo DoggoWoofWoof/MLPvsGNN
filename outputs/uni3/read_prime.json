@@ -1,0 +1,83 @@
+{
+ "stage": "UNI3 read",
+ "declared_in": "docs/UNI3_PPR_POOLS.md",
+ "set": "prime",
+ "utc": "2026-11-28T23:30:50Z",
+ "variants": {
+  "pprA": {
+   "dev": {
+    "questions": 369,
+    "ALL": 0.8644986449864499,
+    "golds_in_pool": 0.8850432632880099,
+    "mean_nodes": 2100.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 369,
+    "ALL": 0.8644986449864499,
+    "golds_in_pool": 0.8850432632880099,
+    "mean_nodes": 2100.0
+   }
+  },
+  "dA": {
+   "dev": {
+    "questions": 369,
+    "ALL": 0.8834688346883469,
+    "golds_in_pool": 0.9011124845488258,
+    "mean_nodes": 2100.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 369,
+    "ALL": 0.8834688346883469,
+    "golds_in_pool": 0.9011124845488258,
+    "mean_nodes": 2100.0
+   }
+  },
+  "dB": {
+   "dev": {
+    "questions": 369,
+    "ALL": 0.8888888888888888,
+    "golds_in_pool": 0.9023485784919654,
+    "mean_nodes": 1955.070460704607
+   },
+   "heldout": null,
+   "all": {
+    "questions": 369,
+    "ALL": 0.8888888888888888,
+    "golds_in_pool": 0.9023485784919654,
+    "mean_nodes": 1955.070460704607
+   }
+  },
+  "dC": {
+   "dev": {
+    "questions": 369,
+    "ALL": 0.8915989159891599,
+    "golds_in_pool": 0.907292954264524,
+    "mean_nodes": 2100.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 369,
+    "ALL": 0.8915989159891599,
+    "golds_in_pool": 0.907292954264524,
+    "mean_nodes": 2100.0
+   }
+  },
+  "dD": {
+   "dev": {
+    "questions": 369,
+    "ALL": 0.8834688346883469,
+    "golds_in_pool": 0.9011124845488258,
+    "mean_nodes": 2100.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 369,
+    "ALL": 0.8834688346883469,
+    "golds_in_pool": 0.9011124845488258,
+    "mean_nodes": 2100.0
+   }
+  }
+ }
+}
