@@ -50,14 +50,20 @@ Shares are of the missed golds (outputs/lnk1/read_<set>.json, `class_golds`). Th
 
 "instead of having fixed pools we have one module that actually ingests the graphs the same learns the walk depending on the question constructs better pools and ranks accordingly in one single system for mlp and another for gnn".
 
-One model per family; each family walks, pools and ranks; each family's pool is graded on its own.
+**One model per family, and one score that does both jobs** (the user, 1 Dec: the models trained here "should do two things refine the pool and rank it at the same one").
+- The score that picks a question's 2,500 nodes out of the candidate set is the score that orders them: one pass per question gives the pool and its ranking together. There is no separate ranker and no fixed pool under it.
+- **Training uses one loss with two terms on that score:**
+  - a pool term, listwise over the whole candidate set, that pulls golds inside the first 2,500;
+  - a rank term, listwise over the head of the order, that pulls golds to the top 5 and 20.
+
+  Their weights are fixed in the family's declaration, chosen on the select carves.
+- Each family's pool and ranking are graded on their own.
 
 | | MLP (no message passing at read time) | GNN (its own encoder, message passing) |
 | --- | --- | --- |
-| walk | learned and question-gated: an MLP scores each entry of a row on its own, from the question vector, the frozen vectors of the source and target, the relation name's vector, the link label and the relation features (below). A beam keeps the best entries per hop inside the node budget, and a path's score is the sum of its edges' log scores | learned and question-gated: a weight on each entry of a row from the question and the nodes' hidden states, a top-k beam per hop inside the node budget |
-| pool | an MLP score per visited candidate from the question vector, its frozen vector, its compiled path features (mass by link label S, R, K and by relation type; each list's rank; row lengths) and its best path's edge scores; the first 2,500 nodes per question | the walk's visited nodes by the readout; the first 2,500 |
-| rank | the same score | the GNN's readout |
-| inputs | the question, e3v vectors (frozen), the graph's fixed structure, relation features (below) | the same, plus hidden states passed over the edges |
+| walk (which candidates enter) | learned and question-gated: an MLP scores each entry of a row on its own, from the question vector, the frozen vectors of the source and target, the relation name's vector, the link label and the relation features (below). A beam keeps the best entries per hop inside the node budget, and a path's score is the sum of its edges' log scores | learned and question-gated: a weight on each entry of a row from the question and the nodes' hidden states, a top-k beam per hop inside the node budget |
+| score (pool and rank at once) | an MLP score per candidate from the question vector, its frozen vector, its compiled path features (mass by link label S, R, K and by relation type; each list's rank; row lengths) and its best path's edge scores. The first 2,500 nodes are the pool, in this order | the GNN's readout over the candidates; the first 2,500 are the pool, in this order |
+| inputs | the question, e3v vectors (frozen), the graph's fixed structure, relation features (below), the vector arms (below) | the same, plus hidden states passed over the edges |
 
 **What separates the two families is message passing, and nothing else** (the user, 1 Dec: the MLP "should still be able to use the questions like the gnn", "only message passing is not allowed").
 - **Both read the question at every step**, of the walk and of the score.
@@ -87,6 +93,26 @@ One model per family; each family walks, pools and ranks; each family's pool is 
 These values come from outputs/exh1/taxonomy.json. It stores the type count as log10(1 + types); the entropy is zgst1's `entropy_bits`. MultiHop-RAG has no structural store, so its two values are EXH1's fills.
 
 **Never as an input:** a dataset id or name, a statistic that uses golds (EXH1's T view), or a switch per set.
+
+**Vector arms: improving the vectors and the graph in semantic space inside the model** (the user, 1 Dec: these may be tried here).
+- **The rules carried in:**
+  - the encoder stays e3v and frozen;
+  - learned weights on the vectors are fair (the user, 20 Nov);
+  - the user's choice of e3v came with "then improve the vectors itself in semantic space" (21 Nov, ENC section 19.9).
+- **The arms:**
+  - **V0, base:** the frozen e3v vectors as they are.
+  - **V1, learned vector maps:** the model's own trained maps of the question vector and of the node vectors over frozen e3v, starting from the identity and trained with the joint loss.
+    - Before: E2S's map of the question vector alone, fitted apart from any retrieval model, read NO for mpnet (ENC section 14.8).
+    - Here the map is trained on the pool and rank loss itself.
+  - **V2, relation operators (SEM2, edges as operators):** each link label and relation type gets an operator on the vectors (SEM2 R1's form, a block rotation with extra dimensions), and an edge's inputs gain the operator-moved source's cosine with the target and with the question.
+    - Starting point: R1's trained operators where they exist (seven sets, e3v), then trained with the joint loss.
+    - Before: R1 LEARNS on all seven sets (link recovery against cosine). Used as a parameter-free first stage it added little (R2a PARTIAL; R8 Part B NOT_CARRIED, where the flat question cosine chose as well). So the operators here are inputs to a trained score, not a stage of their own.
+    - For the MLP an operator acts on one edge's own vectors, which is not message passing. For the GNN the messages are operator-moved states.
+  - **V3, graph-smoothed node vectors (SEM1, the database-side augmentation form):** for each node, a fixed mean of its neighbours' vectors per link label, computed once per graph before any question.
+    - It is a static graph-derived input (the user, 9 Nov: not message passing), and has no weights and no question.
+    - Before: SEM1 closed it as a first-stage channel (NOT_HELD); here it is only an extra input.
+  - **V4, text windows (E6):** the question's best window cosine per node. It enters only once E6's windows exist on all ten sets, because an input present on some sets only would mark them. It is not in L1's first declaration.
+- **How an arm enters:** V1 to V3 are read on development one at a time, each against the family's V0 model. An arm joins the family's model only if it carries by section 4's calls. The family's final model is V0 plus the arms that carried, read once more together.
 
 **The caveat at ten graphs.** Each graph's vector is distinct, so in-domain a graph-level input could stand in for the set's name. Three reads keep it honest:
 1. **Left one graph out.** The held-out graph's vector is never seen in training.
@@ -125,11 +151,11 @@ These values come from outputs/exh1/taxonomy.json. It stores the type count as l
 - **Leakage gates:**
   - train question ids are disjoint from every screening chunk's;
   - no gold enters a feature at read time;
-  - the vectors are the frozen e3v ones;
+  - the encoder's vectors are the frozen e3v ones, and any learned map acts on them inside the model (V1);
   - no input names a set;
   - graph-level inputs come from the graph's nodes and edges alone, never from its questions or golds.
 
-## 5. Stages, in the user's order: walks, then pools, then ranking
+## 5. Stages: one model per family, read three ways
 
 - **L0, measure (no training; host CPU).**
   - **(a) EXH1 Part D, the census under `u7n`.**
@@ -144,12 +170,12 @@ These values come from outputs/exh1/taxonomy.json. It stores the type count as l
     - No helper yet splits a candidate's mass by link label or relation type. The nearest are `zlnk1.Walker.best`, `zuni13.rlayers` and `zjnt1.feats`, so L0 measures that cost on new code.
 
   L0 says how much of the gap is generation (in no list) and how much is ordering (in some list), under the current configuration.
-- **L1, the learned walk.**
-  - GNN family: question-gated row weights, trained to put gold mass high within three steps (a listwise loss on the visited nodes; the label-shuffled arm beside it).
-  - MLP family: the question-gated edge scorer driving the same beam, with no node state, trained on the same labels.
-  - Read: gold coverage of the visited or scored set at 5,000 and 2,500 nodes per question, against `u7n`'s lists.
-- **L2, the learned pool.** The model's first 2,500 nodes per question. Read: development ALL against `u7n`, per set, with the calls of section 4. The held-out run follows only a carry.
-- **L3, ranking.** The same model's order within its pool, read as R@5, R@20 and the paper line's metrics, against the MLP and GNN of record on their fixed pools.
+- **L1, the joint model of each family on V0.** The family's walk and its one score (section 3), trained with the joint loss, beside its label-shuffled arm. The user's order (walks, then pools, then ranking) becomes the order of the reads of this one model:
+  - **(i) Walk:** gold coverage of the visited or scored set at 5,000 nodes per question, against `u7n`'s lists.
+  - **(ii) Pool:** development ALL at 2,500 per set against `u7n`, with section 4's calls. This read decides the carry.
+  - **(iii) Rank:** R@5, R@20 and the paper line's metrics of the same order, against the MLP and GNN of record (`zrckpn`, GNX) on their fixed pools.
+- **L2, the vector arms.** V1, V2 and V3 (section 3) on each family's L1 model, one at a time, then together, with the same three reads.
+- **L3, held-out and generalisation.** The family's final model on the held-out chunks (once), then the left-one-graph-out and stress reads (section 4).
 
 ## 6. Compute
 
@@ -171,10 +197,13 @@ These values come from outputs/exh1/taxonomy.json. It stores the type count as l
 - Link work continues beside the stage.
 - The parameter-free reference stays `u7n`, or UNI14's choice if it carries.
 
-## 8. The user's decisions before L1 is declared
+## 8. The order of work (the user, 1 Dec)
 
-- **Which family goes first.**
-  - The GNN is the user's stated priority (31 Oct), but it needs the GPU.
-  - The MLP family can start on CPU.
-  - L0 serves both.
-- **Whether the stress fold {MetaQA, WebQSP} is read** beside the left-one-out reads.
+- **The order.**
+  1. File UNI14 and `u7n`'s held-out read.
+  2. Wait until no row runs.
+  3. Restart the host.
+  4. Declare and run L0.
+  5. Declare L1.
+- **The families run side by side.** The GNN family (the user's stated priority, 31 Oct) trains on the GPU when the card is free; the MLP family trains on the CPU beside it. If the card is held, the MLP family goes first.
+- **The stress fold {MetaQA, WebQSP}** is read beside the left-one-graph-out reads.
