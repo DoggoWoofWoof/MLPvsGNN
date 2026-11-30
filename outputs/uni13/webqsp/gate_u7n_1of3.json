@@ -1,0 +1,113 @@
+{
+ "stage": "UNI13 gates",
+ "declared_in": "docs/UNI13_RELATION_NAME_SPLIT.md",
+ "set": "webqsp",
+ "variants": [
+  "base",
+  "u7n"
+ ],
+ "cell": "dense_top200+FULL:h3_bf_v2000~cs-fu",
+ "list_b": 5000,
+ "steps": 3,
+ "alpha": 0.15,
+ "alpha_d": 0.05,
+ "seeds": 5,
+ "feed": 50,
+ "k_rrf": 60,
+ "n_pool": 2500,
+ "stores": [
+  "knn",
+  "ner",
+  "structural"
+ ],
+ "shard": [
+  1,
+  3
+ ],
+ "chunks": {
+  "1": {
+   "position": 4,
+   "questions": 128,
+   "G-U0": [],
+   "G-F1": [],
+   "G-F0_questions_differing": 0,
+   "G-Q0_checked": 4,
+   "G-Q0_differing": 0,
+   "G-Q1": "PASS",
+   "cut_questions": 0,
+   "e_cut_questions": 0,
+   "questions_Bn_not_B": 128,
+   "questions_Bnq_not_Br": 0,
+   "seconds": 902.6,
+   "seconds_node_scores": 61.4,
+   "seconds_lists": {
+    "rank": 0.0,
+    "rel": 170.5,
+    "relq": 231.7,
+    "E": 211.8
+   }
+  },
+  "5": {
+   "position": 7,
+   "questions": 128,
+   "G-U0": [],
+   "G-F1": [],
+   "G-F0_questions_differing": 0,
+   "G-Q0_checked": 4,
+   "G-Q0_differing": 0,
+   "G-Q1": "PASS",
+   "cut_questions": 0,
+   "e_cut_questions": 0,
+   "questions_Bn_not_B": 128,
+   "questions_Bnq_not_Br": 0,
+   "seconds": 886.8,
+   "seconds_node_scores": 62.1,
+   "seconds_lists": {
+    "rank": 0.0,
+    "rel": 182.3,
+    "relq": 249.4,
+    "E": 169.8
+   }
+  },
+  "0": {
+   "position": 10,
+   "questions": 128,
+   "G-U0": [],
+   "G-F1": [],
+   "G-F0_questions_differing": 0,
+   "G-Q0_checked": 4,
+   "G-Q0_differing": 0,
+   "G-Q1": "PASS",
+   "cut_questions": 0,
+   "e_cut_questions": 0,
+   "questions_Bn_not_B": 128,
+   "questions_Bnq_not_Br": 0,
+   "seconds": 810.1,
+   "seconds_node_scores": 58.0,
+   "seconds_lists": {
+    "rank": 0.0,
+    "rel": 166.5,
+    "relq": 230.7,
+    "E": 148.8
+   }
+  }
+ },
+ "positions": [
+  4,
+  7,
+  10
+ ],
+ "relations": [
+  {
+   "utc": "2026-11-30T22:18:42Z",
+   "built_here": false,
+   "names_sha256": "be19d262ceec7a47cd53c3b0e72a0a2ecb5182d65a07d278fc541d631d090d53",
+   "rels_sha256": "0213d28a54b448feb999f6eddd7b5de03a2f6e13a742748ded6e34bed2df2843",
+   "G-L0": "PASS",
+   "types": 7058,
+   "rows_with_several_types": 1610324
+  }
+ ],
+ "verdict": "PASS",
+ "utc": "2026-11-30T23:02:01Z"
+}

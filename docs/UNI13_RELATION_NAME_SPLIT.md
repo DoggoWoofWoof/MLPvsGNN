@@ -282,3 +282,58 @@ Of the eight priors, 6 held and 2 did not.
 - **MAG and Amazon gain little.** MAG's four names separate authors, papers, institutions and fields; a row mostly holds one or two of them, so the split changes little (`pBn` - `pB` +0.0). Amazon's five names (also buy, also view, has brand, has category, has color) move the order on every question, yet the walk alone falls 1.3 points. These records do not show why. One possible reason is that Amazon's questions describe a product's attributes, not how it is linked to the products the question names.
 - **The sets this lever cannot reach.** MuSiQue (83.1) has one relation type, so its order is `u7`'s. Amazon (85.7) is the other set below 0.90. Both remain the lowest sets of the line.
 - **Seconds.** The two relation split walks together cost about as much as the rank walk and E (Prime's largest same-chunk ratio is 1.00, against the 1.5 of P8). The held-out run of `u7n` is Amendment 2. Nothing is adopted.
+
+## 10. Results of Amendment 2 (read 01 Dec 2026, 05:27 IST)
+
+Every held-out chunk of the five typed sets was run with `u7n` and the walk beside it (module sha256 prefix `58898468871c7796`, through `zfastx.py run`), then `read` per typed set. Held-out = every chunk at a position after 0, 1, 2. `u7` on the same questions is UNI10 Amendment 1's held-out record; on the five one-type sets `u7n` is `u7` (G-L1). The interval is the paired bootstrap over held-out questions of section 8 (the resampling of `zpl2g.paired`, 2,000 resamples, a generator seeded 20261201 for each set and each comparison); the call is the 1.0-point line of `zdrp2.gain_call`.
+
+### 10.1 Gates
+
+- **G-L0** holds at every load (MetaQA 1, WebQSP 3, Prime 2, MAG 6, Amazon 1 loads). **G-U0**, **G-F0**, **G-F1**, **G-Q0** and **G-Q1** hold on every held-out chunk of the five typed sets: every held-out position is in the gate files (MetaQA 74, WebQSP 9, Prime 19, MAG 18, Amazon 10 chunks), every gate file says PASS, and no chunk entry carries a failure. G-Q0 checked MetaQA 296, WebQSP 36, Prime 76, MAG 72, Amazon 40 questions.
+- **G-W1** holds on every question of the typed sets: the walk-alone column equals UNI1's recorded `bfh3fu`; on the held-out questions it also equals the walk column of UNI10 Amendment 1's held-out records question by question. **G-R1** and **G-R2** still hold on every typed set.
+
+### 10.2 Held-out and whole split per set
+
+ALL in percent; differences in points on the held-out questions, with the 95 percent interval and the call.
+
+| set | held-out questions | `base` | `u7` | `u7n` | `u7n` - `u7` [interval] | call | `u7n` - `base` [interval] | call | `u7n` development | whole split `u7` | whole split `u7n` |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2Wiki | 12,192 | 96.0 | 97.4 | 97.4 | equal to `u7` (G-L1) | | |  | 97.7 | 97.4 | 97.4 |
+| HotpotQA | 7,021 | 98.5 | 99.0 | 99.0 | equal to `u7` (G-L1) | | |  | 99.0 | 99.0 | 99.0 |
+| MetaQA | 9,401 | 81.6 | 92.7 | 95.9 | +3.3 [+2.9, +3.7] | ABOVE | +14.4 [+13.7, +15.1] | ABOVE | 95.6 | 92.6 | 95.9 |
+| MultiHop-RAG | 746 | 100.0 | 100.0 | 100.0 | equal to `u7` (G-L1) | | |  | 100.0 | 100.0 | 100.0 |
+| MuSiQue | 2,033 | 83.1 | 86.3 | 86.3 | equal to `u7` (G-L1) | | |  | 83.1 | 85.8 | 85.8 |
+| SQuAD | 11,489 | 99.5 | 99.5 | 99.5 | equal to `u7` (G-L1) | | |  | 99.5 | 99.5 | 99.5 |
+| WebQSP | 1,119 | 85.8 | 91.7 | 94.0 | +2.3 [+1.3, +3.4] | ABOVE | +8.2 [+6.6, +9.9] | ABOVE | 97.4 | 92.1 | 94.9 |
+| Prime | 2,432 | 83.7 | 89.2 | 93.3 | +4.1 [+3.1, +5.1] | ABOVE | +9.6 [+8.3, +10.9] | ABOVE | 94.6 | 89.5 | 93.5 |
+| MAG | 2,281 | 90.2 | 96.3 | 96.7 | +0.4 [+0.1, +0.7] | LEVEL | +6.5 [+5.4, +7.5] | ABOVE | 96.4 | 96.2 | 96.6 |
+| Amazon | 1,258 | 75.6 | 82.9 | 82.2 | -0.7 [-1.4, -0.1] | LEVEL | +6.6 [+5.2, +8.1] | ABOVE | 85.7 | 83.5 | 83.0 |
+| **macro** | | 89.38 | 93.50 | **94.43** | +0.94 | | +5.05 | | 94.87 | 93.57 | 94.56 |
+
+Sets at 0.95 on the whole split: `u7` 5 (2Wiki, HotpotQA, MultiHop-RAG, SQuAD, MAG); `u7n` 6 (2Wiki, HotpotQA, MetaQA, MultiHop-RAG, SQuAD, MAG).
+
+### 10.3 Priors
+
+| prior | called | the number |
+| --- | --- | --- |
+| H1 gates hold on every held-out chunk of the five typed sets | held | section 10.1 |
+| H2 held-out macro of `u7n` above `u7`'s (93.50) | held | 94.43 (+0.94 points) |
+| H3 against `u7` ABOVE on at least two of MetaQA, WebQSP and Prime | held | MetaQA ABOVE +3.3; WebQSP ABOVE +2.3; Prime ABOVE +4.1 |
+| H4 against `u7` BELOW on no set | held | BELOW on none |
+| H5 held-out macro of `u7n` within 1.0 point of its development macro (94.87) | held | 94.43 (-0.44 points) |
+| H6 on the whole split `u7n` reaches 0.95 on at least seven sets | not held | 6 sets |
+
+Of the six priors, 5 held and 1 did not.
+
+### 10.4 Reading
+
+The words below were chosen after the figures above were read. Nothing here is adopted.
+
+1. **The development choice holds on the held-out questions.** `u7n` reads 94.43 held-out, 0.44 below its development macro (94.87) and 0.94 above `u7` (93.50). It is the highest held-out macro of the UNI line. On the whole split it reads 94.56 against `u7`'s 93.57. The five one-type sets are `u7` by construction, so the whole difference sits on the five typed sets.
+2. **The gain is on three sets, and two are level.**
+   - **ABOVE `u7` by the 1.0-point line:** MetaQA +3.3 [+2.9, +3.7], WebQSP +2.3 [+1.3, +3.4] and Prime +4.1 [+3.1, +5.1].
+   - **LEVEL:** MAG +0.4 [+0.1, +0.7]. On Amazon the point is -0.7 [-1.4, -0.1]: the whole interval lies below zero, so it is a small measured loss that does not cross the 1.0-point line, not a tie. Neither is read as zero here.
+   - Against the walk alone every typed set is ABOVE (+6.5 to +14.4), as on development.
+3. **Which sets gain follows how many relation types the graph has.** The three ABOVE sets carry 9 (MetaQA), 7,058 (WebQSP) and 18 (Prime) relation names; MAG (4) and Amazon (5) carry fewer, and the one-type sets none to split. This is five points read after the figures, so it is an observation and not a test; the split is applied to every set by one function and no set is chosen by it. It is the same direction as EXH1's one significant link between a graph property and what the graph needs (the relation family, Mantel +0.72, exact p 0.0007).
+4. **WebQSP is the development-to-held-out gap.** It reads 97.4 on development and 94.0 on the held-out questions (-3.4), the largest gap of the five, as under `u7` (93.5 against 91.7). Its whole split is 94.9, so it is the seventh set of development that does not reach 0.95 here. That is why H6 did not hold: 6 sets reach 0.95 on the whole split, not 7.
+5. **Where the line stands on the target.** Held-out, four sets are below 0.95: WebQSP 94.0, Prime 93.3, MuSiQue 86.3 and Amazon 82.2. The distance to the target is 0.57 points of held-out macro. Together with UNI14 (no change from a better fed-back list) and EXH1 (no set-level or question-level switch among recorded pools reaches it), `u7n` is the parameter-free line's reference for the learned stage.
