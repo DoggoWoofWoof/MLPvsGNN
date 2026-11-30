@@ -54,10 +54,18 @@ One model per family; each family walks, pools and ranks; each family's pool is 
 
 | | MLP (no message passing at read time) | GNN (its own encoder, message passing) |
 | --- | --- | --- |
-| walk | compiled: for each candidate, path evidence from the seeds within three steps, fixed before scoring (mass by link label S, R, K and by relation type; each list's rank; the best path's relation-name and target cosines; row lengths) | learned: a question-gated weight on each entry of a row (question, target, relation name, link label), a top-k beam per hop inside the node budget |
-| pool | the model's score over the candidate set; the first 2,500 nodes per question | the walk's visited nodes by the readout; the first 2,500 |
+| walk | learned and question-gated: an MLP scores each entry of a row on its own, from the question vector, the frozen vectors of the source and target, the relation name's vector, the link label and the relation features (below). A beam keeps the best entries per hop inside the node budget, and a path's score is the sum of its edges' log scores | learned and question-gated: a weight on each entry of a row from the question and the nodes' hidden states, a top-k beam per hop inside the node budget |
+| pool | an MLP score per visited candidate from the question vector, its frozen vector, its compiled path features (mass by link label S, R, K and by relation type; each list's rank; row lengths) and its best path's edge scores; the first 2,500 nodes per question | the walk's visited nodes by the readout; the first 2,500 |
 | rank | the same score | the GNN's readout |
-| inputs | e3v vectors (frozen), the graph's fixed structure, relation features (below), the question; nothing from another row's score | the same, plus hidden states passed over the edges |
+| inputs | the question, e3v vectors (frozen), the graph's fixed structure, relation features (below) | the same, plus hidden states passed over the edges |
+
+**What separates the two families is message passing, and nothing else** (the user, 1 Dec: the MLP "should still be able to use the questions like the gnn", "only message passing is not allowed").
+- **Both read the question at every step**, of the walk and of the score.
+- **The GNN** updates each node's hidden state from its neighbours' states, hop after hop, and its scores read those states.
+- **The MLP** keeps no node state:
+  - each edge and each candidate is scored from the question and frozen inputs fixed before scoring;
+  - the beam only selects which entries to follow. A beam over frozen vectors is not message passing (the user, 2 Nov).
+  - At read time no score is normalised over the other candidates' scores (z-score, softmax or rank as an input; the user, 14 Oct). A listwise loss in training is allowed.
 
 - **The candidate set** a model scores may hold more than 2,500 nodes: the union of the 13 lists' first 5,000 and the nodes a capped three-step expansion reaches. The pool it outputs holds at most 2,500 per question (30 Nov).
 
@@ -138,7 +146,7 @@ These values come from outputs/exh1/taxonomy.json. It stores the type count as l
   L0 says how much of the gap is generation (in no list) and how much is ordering (in some list), under the current configuration.
 - **L1, the learned walk.**
   - GNN family: question-gated row weights, trained to put gold mass high within three steps (a listwise loss on the visited nodes; the label-shuffled arm beside it).
-  - MLP family: the compiled-walk scorer, with the same candidates and labels.
+  - MLP family: the question-gated edge scorer driving the same beam, with no node state, trained on the same labels.
   - Read: gold coverage of the visited or scored set at 5,000 and 2,500 nodes per question, against `u7n`'s lists.
 - **L2, the learned pool.** The model's first 2,500 nodes per question. Read: development ALL against `u7n`, per set, with the calls of section 4. The held-out run follows only a carry.
 - **L3, ranking.** The same model's order within its pool, read as R@5, R@20 and the paper line's metrics, against the MLP and GNN of record on their fixed pools.
