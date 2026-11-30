@@ -76,6 +76,15 @@ The development chunks are three of each set's chunks; UNI1 section 10 found tha
 
 `screen --chunks 3` on the three development chunks of the ten sets (MAG three shards by chunk position, every other host set one; MultiHop-RAG on the laptop), beside UNI6 Amendment 1's held-out streams; then `read` per set and `choose`. All variants share one walk, one first PPR search and four E searches per question. PL8 stays undeclared; no link is changed here.
 
+**Amendment 1 (30 Nov 2026 11:16 IST, implementation only; written before any row runs it).** Chunks not yet written are computed with `outputs/mp_unified/zfastx.py` (5811c36c), which swaps `zuni3.expand` and `zuni3.scores` for versions that give the same result bit for bit. The PPR search took 84 percent of a question (90.3 of 107.8 s on four MuSiQue questions on the host), most of it in a sort of the frontier (`np.unique`). The fast version adds the same entries in the same order into an array indexed by node id, so every mass is the same float and the node list is the same sorted array. Checks:
+- the self-test (60 random graphs, cut and uncut);
+- MuSiQue, 6 questions with 5, 10, 20 and 50 seeds: 24 searches and 48 re-weightings equal, 16.3 times faster;
+- WebQSP on the host (2.6 million nodes), 3 questions: 12 searches and 24 re-weightings equal, 3.8 times faster;
+- in every stream, the first 24 calls also run `zuni3`'s own functions, and the stream stops on any difference;
+- the declared gates still check the end result: G-C1 and G-F0 on every chunk, and at the read G-R1 and G-R2, which compare the rows with UNI6's records question by question.
+
+Nothing in the rule, the gates or the module (`zuni7.py` 817bc1ccd4863ee4) changes. Chunks already written stay as they are. The streams still running at 11:10 are stopped and started again under the fast version, which loses the work on their unfinished chunk.
+
 ## 7. Results
 
 None yet.

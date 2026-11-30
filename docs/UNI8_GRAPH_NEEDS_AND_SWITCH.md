@@ -173,6 +173,14 @@ Development (three chunks per set; MultiHop-RAG on the laptop, the others on the
 
 Held-out, after `choose` (the same streams with `--chunks 0`, the chunk files already there skipped), then `read` per set and `heldout`.
 
+**Amendment 1 (30 Nov 2026 11:16 IST, implementation only).** Streams started after this commit run `zuni8.py` through `outputs/mp_unified/zfastx.py run` (5811c36c). It swaps `zuni3.expand` and `zuni3.scores` for versions that give the same result bit for bit: the same additions in the same order, into an array indexed by node id instead of after a sort. UNI7's Amendment 1 lists the checks:
+- the self-test;
+- MuSiQue: 24 searches equal, 16.3 times faster;
+- WebQSP: 12 searches equal, 3.8 times faster;
+- in every stream, the first 24 calls are compared with `zuni3`'s own.
+
+The development streams already running finish under `zuni3`'s own functions. The gates G-W1, G-R1 and G-R3 compare every chunk's rows with UNI1, UNI6 and UNI7 question by question, whichever version wrote them. Nothing in the rule, the gates or `zuni8.py` (ec5d26b41ec3882a) changes.
+
 ## 8. Results
 
 None yet.
