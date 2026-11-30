@@ -173,3 +173,21 @@ Sets below 0.95 at the choice: MetaQA 91.4 at 2,500 nodes, MuSiQue 82.3 at 2,500
 Section 4 puts the held-out run of the chosen variant (`r4d`, with the walk beside it, on every chunk outside the development ones) in an amendment declared after this choice; until it is read the numbers above are development numbers.
 
 Nothing is adopted. No held-out number of a fused pool is claimed on this page.
+
+## 8. Amendment 1 (30 Nov 2026 09:07 IST, declared after the choice of section 7 and before any held-out chunk): the held-out run of `r4d`
+
+Section 4 puts the held-out run of the chosen variant in an amendment declared after the choice; this is it. The module is unchanged (sha256 prefix `7f5d82501aca7ab5`), and so are the variant, the lists, the constants and the gates.
+
+**Rows.** `zuni6.py screen --only r4d --chunks 0` on every set: every chunk outside the development positions 0, 1, 2, the walk alone (`base`) beside `r4d`, sharded by chunk position (on the host: 2Wiki six shards, HotpotQA three, MAG three, SQuAD two, MetaQA, MuSiQue, WebQSP, Prime and Amazon one each; MultiHop-RAG on the laptop). The chunk files go to `outputs/uni6/<set>/scr_r4d_c*.npz`, the gate files to `gate_r4d_*.json`.
+
+**Gates.** G-U0, G-F0 and G-F1 on every held-out chunk (the screen stops at the first failure); G-W1 on every held-out question (the walk-alone column against UNI1's recorded whole-split `bfh3fu`).
+
+**Read.** Per set: ALL and mean pool of `base` and `r4d` on the held-out questions and on the whole split (development + held-out), and the paired difference `r4d` minus `base` on the held-out questions with its interval (paired bootstrap over questions, the formula of `zpl2g.paired`, 2,000 resamples, seed 20261128) and the call of the 1.0-point line (`zdrp2.gain_call`: ABOVE when the lower end is above +1.0 point, BELOW when the upper end is below -1.0 point, else LEVEL). Over the ten sets: the macro held-out ALL of both, the number of sets at 0.95 on the whole split. Nothing is adopted.
+
+**Priors (written before any held-out row of `r4d`).**
+
+- **B1.** G-U0, G-F0, G-F1 and G-W1 hold on every held-out chunk of the ten sets.
+- **B2.** The held-out macro ALL of `r4d` is at least 2.5 points above `base`'s held-out macro ALL (development: +3.37).
+- **B3.** The held-out macro ALL of `r4d` is within 1.0 point of its development macro ALL (93.14).
+- **B4.** On the whole split `r4d` reaches 0.95 on at least five of the ten sets (development: five).
+- **B5.** The call is ABOVE on at least four sets and BELOW on none.
