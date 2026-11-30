@@ -1,0 +1,80 @@
+{
+ "stage": "UNI12 read",
+ "declared_in": "docs/UNI12_UNION_WITH_LINK_PRECISION.md",
+ "set": "amazon",
+ "utc": "2026-11-30T22:02:56Z",
+ "G-W1": {
+  "questions": 384,
+  "equal": true
+ },
+ "G-R1": {
+  "questions": 384,
+  "equal": true
+ },
+ "G-R2": {
+  "questions": 384,
+  "equal": true
+ },
+ "variants": {
+  "base": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.7942708333333334,
+    "golds_in_pool": 0.8932038834951457,
+    "mean_nodes": 2065.2239583333335
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.7942708333333334,
+    "golds_in_pool": 0.8932038834951457,
+    "mean_nodes": 2065.2239583333335
+   }
+  },
+  "u7": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.8541666666666666,
+    "golds_in_pool": 0.9330608073582013,
+    "mean_nodes": 2500.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.8541666666666666,
+    "golds_in_pool": 0.9330608073582013,
+    "mean_nodes": 2500.0
+   }
+  },
+  "pqrank": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.875,
+    "golds_in_pool": 0.9453244762391415,
+    "mean_nodes": 2496.2578125
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.875,
+    "golds_in_pool": 0.9453244762391415,
+    "mean_nodes": 2496.2578125
+   }
+  },
+  "u9": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.8385416666666666,
+    "golds_in_pool": 0.9289729177312213,
+    "mean_nodes": 2500.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.8385416666666666,
+    "golds_in_pool": 0.9289729177312213,
+    "mean_nodes": 2500.0
+   }
+  }
+ }
+}

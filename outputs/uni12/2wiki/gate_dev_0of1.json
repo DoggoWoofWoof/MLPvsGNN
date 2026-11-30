@@ -1,0 +1,122 @@
+{
+ "stage": "UNI12 gates",
+ "declared_in": "docs/UNI12_UNION_WITH_LINK_PRECISION.md",
+ "set": "2wiki",
+ "variants": [
+  "base",
+  "u7",
+  "pqrank",
+  "u9"
+ ],
+ "cell": "dense_top200+FULL:h3_bf_v2000~cs-fu",
+ "list_b": 5000,
+ "steps": 3,
+ "alpha": 0.15,
+ "alpha_d": 0.05,
+ "seeds": 5,
+ "feed": 50,
+ "k_rrf": 60,
+ "n_pool": 2500,
+ "stores": [
+  "knn",
+  "ner",
+  "structural"
+ ],
+ "shard": [
+  0,
+  1
+ ],
+ "chunks": {
+  "47": {
+   "position": 0,
+   "questions": 128,
+   "G-U0": [],
+   "G-F1": [],
+   "G-F0_questions_differing": 0,
+   "G-Q0_checked": 4,
+   "G-Q0_differing": 0,
+   "G-Q1": "PASS",
+   "G-P0": "PASS",
+   "cut_questions": 0,
+   "e_cut_questions": 33,
+   "seconds": 1089.3,
+   "seconds_node_scores": 133.3,
+   "seconds_lists": {
+    "rank": 194.7,
+    "pqrank": 198.9,
+    "E": 311.7
+   }
+  },
+  "1": {
+   "position": 1,
+   "questions": 128,
+   "G-U0": [],
+   "G-F1": [],
+   "G-F0_questions_differing": 0,
+   "G-Q0_checked": 4,
+   "G-Q0_differing": 0,
+   "G-Q1": "PASS",
+   "G-P0": "PASS",
+   "cut_questions": 0,
+   "e_cut_questions": 31,
+   "seconds": 1068.2,
+   "seconds_node_scores": 121.9,
+   "seconds_lists": {
+    "rank": 201.6,
+    "pqrank": 201.1,
+    "E": 283.1
+   }
+  },
+  "83": {
+   "position": 2,
+   "questions": 128,
+   "G-U0": [],
+   "G-F1": [],
+   "G-F0_questions_differing": 0,
+   "G-Q0_checked": 4,
+   "G-Q0_differing": 0,
+   "G-Q1": "PASS",
+   "G-P0": "PASS",
+   "cut_questions": 0,
+   "e_cut_questions": 34,
+   "seconds": 1006.8,
+   "seconds_node_scores": 123.2,
+   "seconds_lists": {
+    "rank": 192.0,
+    "pqrank": 192.2,
+    "E": 258.6
+   }
+  }
+ },
+ "positions": [
+  0,
+  1,
+  2
+ ],
+ "pairs": [
+  {
+   "utc": "2026-11-30T20:34:47Z",
+   "record_seconds": 655.3,
+   "seconds_load": 2.1,
+   "G-P0_load": {
+    "ner": {
+     "checked": 1024,
+     "bad": 0,
+     "max_abs_diff": 2.9658821176781203e-08
+    },
+    "structural": {
+     "checked": 1024,
+     "bad": 0,
+     "max_abs_diff": 2.9786406230414286e-08
+    }
+   },
+   "files": {
+    "knn": null,
+    "ner": "2e3dc480078fce81a88d71c0030d06d7be58cbca607bbbf2cf74f44b5375c68c",
+    "structural": "e7ce8ba15b0876401ed3cea821c2bde50e2540b52bf4a7cf0c7cb478be201279"
+   }
+  }
+ ],
+ "verdict": "PASS",
+ "utc": "2026-11-30T21:27:32Z"
+}
