@@ -729,7 +729,10 @@ def run_taxonomy(keys, comp, qids):
     Ns = N - N.mean(1, keepdims=True)
     Nsw = Ns * need_weights(nfams)
     lk = {s: rjson(ROOT / "outputs" / "lnk1" / f"read_{s}.json")["census"] for s in SETS}
-    M = np.array([[float(lk[s]["class_golds"].get(c, 0.0)) for c in MISS] for s in SETS])
+    for s in SETS:   # Amendment 1: a set where r4d misses no gold has no class block; its shares are all zero (nothing missed)
+        if "class_golds" not in lk[s] and int(lk[s]["missed_golds"]) != 0:
+            stop(f"LNK1 {s}: no class block but {lk[s]['missed_golds']} missed golds")
+    M = np.array([[float(lk[s].get("class_golds", {}).get(c, 0.0)) for c in MISS] for s in SETS])
     views = {}
     Dm = {}
     for name, Xw, fn in (("G", Gw, boot_cols(G, gfams)), ("T", Tw, boot_cols(T, tfams)), ("N", Nw, boot_need(comp, keys, ncols, nfams)),

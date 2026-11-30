@@ -155,3 +155,12 @@ python -E -P -B outputs/mp_unified/zexh1.py run
 ```
 
 It writes `outputs/exh1/bounds.json`, `gates.json` and `taxonomy.json`. The results are section 10.
+
+## 9.1 Amendment 1: a set with no missed gold in M
+
+Declared 1 Dec 2026 04:39 IST, after the first `run`.
+
+- **What happened.** The first `run` (module `ce7c0c85691294b7`) wrote `bounds.json` and `gates.json`, then stopped while building the M view. LNK1's census for MultiHop-RAG has no class block because `r4d` misses no gold there: 0 of 1,010 golds missed, ALL 1.0.
+- **The fix.** A set whose census records no missed gold takes M shares of zero (nothing missed). A set with missed golds but no class block still stops the run. Nothing else changes.
+- **The module** is now sha256 prefix `60880b07fd0f4e23`; its self-test passes (10 checks).
+- **The rerun.** `run` runs once more on the same inputs. The first run's `bounds.json` and `gates.json` are kept in `outputs/exh1/run1/`. The rerun's files must equal them in every field except the time stamp and the module sha; section 10 says whether they do.
