@@ -1,0 +1,63 @@
+{
+ "stage": "UNI11 pair cosines",
+ "declared_in": "docs/UNI11_LINK_PRECISION_SPLIT.md",
+ "set": "squad",
+ "n": 20233,
+ "emax": 131072,
+ "dim": 1152,
+ "definition": "p(u,t) = sum of float64 products of the e3v rows of u and t (four partial sums), stored as float32",
+ "stores": {
+  "knn": {
+   "entries": 0,
+   "col_dtype": "int32",
+   "indptr_sha256": "cb02dab4664c7f814ed17ceecc5745433aea4a25e1ff006a2981e79279f1cc20",
+   "col_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "file": null
+  },
+  "ner": {
+   "entries": 312260,
+   "col_dtype": "int32",
+   "indptr_sha256": "ce3ce9da29199d81d002e41e517d35ba0eb05e66790489278f44a5719929ff97",
+   "col_sha256": "4391cc07513b3a68701bdd3c83f11808948a38ed3f92bdb724f5882dad853301",
+   "file": "pair_ner.npy",
+   "seconds": 2.3,
+   "G-P0": {
+    "checked": 4096,
+    "bad": 0,
+    "max_abs_diff": 2.979300006700214e-08
+   },
+   "sha256": "294cd9da8ad2fe0f913c0f4938857b02569e61851b37030edc60422cecd5ecfb",
+   "quantiles": [
+    0.4585573375225067,
+    0.5930584967136383,
+    0.682132750749588,
+    0.777926927804947,
+    1.0000485181808472
+   ]
+  },
+  "structural": {
+   "entries": 1489468,
+   "col_dtype": "int32",
+   "indptr_sha256": "8e1afb2db36675dc44e799fae2c9db79cd61788ee5e508dfe86caaa7466363c0",
+   "col_sha256": "f816016b8c581e8275163e2d63151f00701cb96f15cb920af8892623326eda6a",
+   "file": "pair_structural.npy",
+   "seconds": 5.5,
+   "G-P0": {
+    "checked": 4096,
+    "bad": 0,
+    "max_abs_diff": 2.9800332868035184e-08
+   },
+   "sha256": "34bcbe16f75296b245a83d069ce9890ac9d408b6179490fa569fe436c51b6a0f",
+   "quantiles": [
+    0.4459385275840759,
+    0.5643870234489441,
+    0.6400802433490753,
+    0.727207601070404,
+    1.0000485181808472
+   ]
+  }
+ },
+ "seconds": 8.3,
+ "peak_gb": 0.46,
+ "utc": "2026-11-30T15:45:52Z"
+}

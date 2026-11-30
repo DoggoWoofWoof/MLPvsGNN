@@ -1,0 +1,119 @@
+{
+ "stage": "UNI11 gates",
+ "declared_in": "docs/UNI11_LINK_PRECISION_SPLIT.md",
+ "set": "musique",
+ "variants": [
+  "base",
+  "r4d",
+  "qrank",
+  "prank",
+  "pqrank",
+  "pB",
+  "pBrank",
+  "pBp",
+  "pBpq"
+ ],
+ "cell": "dense_top200+FULL:h3_bf_v2000~cs-fu",
+ "list_b": 5000,
+ "steps": 3,
+ "alpha": 0.15,
+ "alpha_d": 0.05,
+ "seeds": 5,
+ "k_rrf": 60,
+ "n_pool": 2500,
+ "stores": [
+  "knn",
+  "ner",
+  "structural"
+ ],
+ "shard": [
+  0,
+  1
+ ],
+ "chunks": {
+  "12": {
+   "position": 0,
+   "questions": 128,
+   "G-U0": [],
+   "G-F1": [],
+   "G-F0_questions_differing": 0,
+   "G-Q0_checked": 4,
+   "G-Q0_differing": 0,
+   "G-Q1": "PASS",
+   "G-P0": "PASS",
+   "cut_questions": 0,
+   "seconds": 361.8,
+   "seconds_node_scores": 4.1,
+   "seconds_split_walks": {
+    "rank": 57.6,
+    "prank": 51.6,
+    "pqrank": 56.7
+   }
+  },
+  "15": {
+   "position": 1,
+   "questions": 128,
+   "G-U0": [],
+   "G-F1": [],
+   "G-F0_questions_differing": 0,
+   "G-Q0_checked": 4,
+   "G-Q0_differing": 0,
+   "G-Q1": "PASS",
+   "G-P0": "PASS",
+   "cut_questions": 0,
+   "seconds": 294.6,
+   "seconds_node_scores": 3.4,
+   "seconds_split_walks": {
+    "rank": 51.7,
+    "prank": 47.6,
+    "pqrank": 51.7
+   }
+  },
+  "11": {
+   "position": 2,
+   "questions": 128,
+   "G-U0": [],
+   "G-F1": [],
+   "G-F0_questions_differing": 0,
+   "G-Q0_checked": 4,
+   "G-Q0_differing": 0,
+   "G-Q1": "PASS",
+   "G-P0": "PASS",
+   "cut_questions": 0,
+   "seconds": 215.9,
+   "seconds_node_scores": 2.7,
+   "seconds_split_walks": {
+    "rank": 37.9,
+    "prank": 36.7,
+    "pqrank": 38.3
+   }
+  }
+ },
+ "positions": [
+  0,
+  1,
+  2
+ ],
+ "pairs": [
+  {
+   "utc": "2026-11-30T15:43:34Z",
+   "computed_here": true,
+   "seconds_in_job": 43.9,
+   "record_seconds": 43.7,
+   "G-P0_load": {
+    "ner": {
+     "checked": 1024,
+     "bad": 0,
+     "max_abs_diff": 2.97704332297144e-08
+    },
+    "structural": {
+     "checked": 1024,
+     "bad": 0,
+     "max_abs_diff": 2.9777083909721114e-08
+    }
+   }
+  }
+ ],
+ "verdict": "PASS",
+ "utc": "2026-11-30T15:58:06Z"
+}

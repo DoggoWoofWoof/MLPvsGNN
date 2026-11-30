@@ -97,3 +97,98 @@ The result is written to `outputs/uni11/choice.json`. If the choice is `r4d` or 
 - MultiHop-RAG: on the laptop.
 
 The host jobs queue behind UNI10's development stream. Then `read` runs per set, then `choose`. All variants share one walk, one even PPR search, the question node scores and three split searches per question. No link is added, removed or changed here.
+
+## 7. Results (read 30 Nov 2026 22:15 IST)
+
+The three development chunks of all ten sets ran through `zfastx.py run` (module sha256 prefix `eed0ae487eaa38b5`; MAG in three shards, MultiHop-RAG on the laptop); then `read` per set and `choose`. The 2Wiki row failed once before its first chunk: renaming its finished `pair_ner.npy.part` to `pair_ner.npy` raised a Windows sharing violation (another process held the new file). It ran again unchanged, with a 15 GB memory ask instead of 9, and finished. No number of that attempt exists.
+
+### 7.1 Gates
+
+- **G-U0**, **G-F0**, **G-F1**, **G-Q0**, **G-Q1** and **G-P0** hold on all 30 development chunks; every gate file says PASS. **G-P0** also holds where the pair cosines were computed: every recomputed entry is within the tolerance on every store of every set. **G-D1** holds on every set (the screen stops at a failure).
+- **G-W1**, **G-R1** and **G-R3** hold on every development question of the ten sets: this page's `r4d` and `qrank` equal the recorded pools of UNI6 and UNI9, and its even and rank-split walk-alone reads equal UNI9's `pB` and `pBrank`. **G-V3** holds.
+
+### 7.2 The choice
+
+| variant | eligible | macro ALL | macro nodes | min ALL | sets at 0.95 |
+| --- | --- | --- | --- | --- | --- |
+| `r4d` | True | 93.14 | 2311 | 82.3 | 5 |
+| **`qrank`** | True | **93.46** | 2311 | 84.1 | 4 |
+| `prank` | True | 92.43 | 2311 | 84.9 | 4 |
+| `pqrank` | True | 93.06 | 2311 | 85.7 | 4 |
+| `pB` (walk alone, not a candidate) | True | 86.72 | 2310 | 53.6 | 3 |
+| `pBrank` (walk alone, not a candidate) | True | 91.24 | 2310 | 74.2 | 4 |
+| `pBp` (walk alone, not a candidate) | True | 85.34 | 2310 | 57.6 | 2 |
+| `pBpq` (walk alone, not a candidate) | True | 88.55 | 2310 | 64.3 | 2 |
+
+The choice is **`qrank`**, UNI9's variant: `prank` reads 92.43 (-0.71 against `r4d`) and `pqrank` 93.06 (-0.40 against `qrank`). Section 4 runs nothing more: `qrank`'s held-out read is UNI9 section 9.
+
+### 7.3 Per set (development ALL in percent)
+
+| set | `base` | `r4d` | `qrank` | `prank` | `prank` - `r4d` | `pqrank` | `pqrank` - `r4d` | `pqrank` - `qrank` | `pqrank` - `prank` |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2Wiki | 97.1 | 97.4 | 97.4 | 97.4 | +0.0 | 97.7 | +0.3 | +0.3 | +0.3 |
+| HotpotQA | 97.9 | 98.7 | 99.2 | 98.7 | +0.0 | 98.7 | +0.0 | -0.5 | +0.0 |
+| MetaQA | 81.5 | 91.4 | 88.0 | 86.5 | -4.9 | 87.0 | -4.4 | -1.0 | +0.5 |
+| MultiHop-RAG | 100.0 | 100.0 | 100.0 | 100.0 | +0.0 | 100.0 | +0.0 | +0.0 | +0.0 |
+| MuSiQue | 78.6 | 82.3 | 84.1 | 84.9 | +2.6 | 85.7 | +3.4 | +1.6 | +0.8 |
+| SQuAD | 99.5 | 99.5 | 99.7 | 99.5 | +0.0 | 99.5 | +0.0 | -0.3 | +0.0 |
+| WebQSP | 87.0 | 91.1 | 91.7 | 89.8 | -1.3 | 91.1 | +0.0 | -0.5 | +1.3 |
+| Prime | 85.6 | 89.4 | 91.3 | 87.8 | -1.6 | 89.2 | -0.3 | -2.2 | +1.4 |
+| MAG | 90.9 | 95.1 | 94.5 | 93.5 | -1.6 | 94.3 | -0.8 | -0.3 | +0.8 |
+| Amazon | 79.4 | 86.5 | 88.5 | 86.2 | -0.3 | 87.5 | +1.0 | -1.0 | +1.3 |
+| **macro** | 89.76 | **93.14** | **93.46** | **92.43** | -0.71 | **93.06** | -0.08 | -0.40 | +0.63 |
+
+### 7.4 The walk alone (the PPR order B at 2,500, development ALL in percent)
+
+| set | `pB` (even) | `pBrank` (question rank) | `pBp` (pair rank) | `pBp` - `pB` | `pBpq` (pair + question) | `pBpq` - `pB` | `pBpq` - `pBrank` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2Wiki | 92.4 | 93.8 | 92.2 | -0.3 | 93.2 | +0.8 | -0.5 |
+| HotpotQA | 95.3 | 97.9 | 95.6 | +0.3 | 96.9 | +1.6 | -1.0 |
+| MetaQA | 95.1 | 91.1 | 88.5 | -6.5 | 89.6 | -5.5 | -1.6 |
+| MultiHop-RAG | 100.0 | 100.0 | 100.0 | +0.0 | 100.0 | +0.0 | +0.0 |
+| MuSiQue | 53.6 | 74.2 | 57.6 | +3.9 | 64.3 | +10.7 | -9.9 |
+| SQuAD | 90.6 | 95.3 | 91.1 | +0.5 | 94.8 | +4.2 | -0.5 |
+| WebQSP | 91.7 | 93.0 | 87.8 | -3.9 | 89.3 | -2.3 | -3.6 |
+| Prime | 87.8 | 91.1 | 86.2 | -1.6 | 88.1 | +0.3 | -3.0 |
+| MAG | 91.1 | 95.3 | 88.0 | -3.1 | 92.7 | +1.6 | -2.6 |
+| Amazon | 69.5 | 80.7 | 66.4 | -3.1 | 76.6 | +7.0 | -4.2 |
+| **macro** | 86.72 | 91.24 | 85.34 | -1.39 | 88.55 | +1.82 | -2.69 |
+
+### 7.5 The pair cosines and the seconds
+
+| set | entries | pair seconds | median pair cosine per store | peak GB | UNI9 s / chunk | UNI11 s / chunk | node scores | rank / prank / pqrank walks | ratio |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2Wiki | 124,552,196 | 655 | ner 0.70, structural 0.70 | 14.1 | 1412 | 631 | 85 | 130 / 126 / 131 | 0.45 |
+| HotpotQA | 70,928,722 | 740 | ner 0.71, structural 0.72 | 12.2 | 904 | 508 | 94 | 97 / 94 / 98 | 0.56 |
+| MetaQA | 261,247 | 2 | ner 0.83, structural 0.66 | 0.5 | 37 | 44 | 1 | 2 / 2 / 2 | 1.19 |
+| MultiHop-RAG | 50,164 | 1 | ner 0.64, structural 0.80 | 0.3 | 13 | 8 | 0 | 1 / 1 / 1 | 0.62 |
+| MuSiQue | 6,903,116 | 44 | ner 0.66, structural 0.62 | 0.6 | 223 | 291 | 3 | 49 / 45 / 49 | 1.31 |
+| SQuAD | 1,801,728 | 8 | ner 0.68, structural 0.64 | 0.5 | 93 | 120 | 1 | 12 / 12 / 12 | 1.28 |
+| WebQSP | 17,806,180 | 178 | ner 0.82, structural 0.70 | 6.1 | 998 | 674 | 54 | 147 / 139 / 146 | 0.67 |
+| Prime | 8,472,398 | 27 | ner 0.76, structural 0.65 | 0.7 | 210 | 291 | 3 | 58 / 57 / 59 | 1.38 |
+| MAG | 52,049,848 | 342 | ner 0.77, structural 0.67 | 5.2 | 2888 | 1489 | 32 | 354 / 315 / 352 | 0.52 |
+| Amazon | 22,855,780 | 182 | ner 0.80, structural 0.76 | 3.0 | 377 | 303 | 22 | 62 / 59 / 62 | 0.80 |
+
+### 7.6 Priors
+
+| prior | called | the number |
+| --- | --- | --- |
+| P1 gates hold on all ten sets, G-P0 included | held | section 7.1 |
+| P2 `pBp` above `pB` on at least seven sets | not held | 3 sets |
+| P3 `prank`'s macro above `qrank`'s | not held | 92.43 against 93.46 |
+| P4 on MetaQA `prank` below `r4d` | held | -4.9 points |
+| P5 the choice's macro at least 93.6 | not held | `qrank` 93.46 |
+| P6 the choice at least 0.5 above `r4d` on three of MuSiQue, WebQSP, Prime, Amazon | held | MuSiQue +1.8; WebQSP +0.5; Prime +1.9; Amazon +2.1 |
+| P7 the pair cosines take at most one hour per set | held | largest 740 s (HotpotQA) |
+| P8 a chunk at most 1.5 times UNI9's on every host set | held | largest ratio 1.38 (Prime) |
+
+Of the eight priors, 5 held and 3 did not.
+
+### 7.7 Reading
+
+- **Link precision measured as the pair cosine is not a universal walk weight.** On its own, the pair split lowers the walk: `pBp` is 1.39 points below the even walk, above it on three sets only (MuSiQue +3.9, SQuAD +0.5, HotpotQA +0.3), and below it on WebQSP (-3.9), MAG and Amazon (-3.1 each) and MetaQA (-6.5). Combined with the question (`pBpq`), it is 1.82 above the even walk but 2.69 below the question's rank alone (`pBrank`), on every set but MultiHop-RAG. Adding the pair score dilutes the question signal rather than sharpening it.
+- **In the fusion the same holds.** `prank` is 0.71 below `r4d` and `pqrank` 0.40 below `qrank`, so the choice stays `qrank`, and nothing more runs on this page. P2, P3 and P5 did not hold.
+- **MuSiQue is the one set where link precision helps,** and it helps a lot: `prank` +2.6 and `pqrank` +3.4 against `r4d` (85.7, above every fusion of UNI9 and UNI10: `qrank` and `qf50` 84.1, `u7` 83.1; UNI7's ceiling under F is 88.0). MuSiQue's links join passages (structural and NER stores); a likely reading is that there a semantically close neighbour is often the next hop.
+- **On the knowledge graphs and MetaQA the pair cosine points the wrong way.** WebQSP (-1.3), Prime (-1.6), MAG (-1.6) and MetaQA (-4.9) fall with `prank`. A likely reading, not measured here: a typed relation joins nodes of different kinds (a film and its director, a paper and its venue), so the gold hop's two ends are often less alike than the near-duplicate neighbours the pair rank favours. GP1's finding that needed links sit in the top 30 of their source's links by pair dot does not make the dot a good weight: within those 30 the 1/rank weights still favour the most similar neighbours.
+- **The answer to "better precise links" from this page:** the precision of a link cannot be read off its two ends' embeddings in a way that helps every set. The question's own ranking (`qrank`) remains the weighting that carries, and UNI10's `u7` keeps the even orders beside it for MetaQA. MuSiQue's gain is one set's development signal on 384 questions. Folding the pair orders into the full fusion would test whether it carries without the losses elsewhere; that is not declared here.
+- **Cost:** the pair cosines took at most 740 s per set (HotpotQA; 71 million entries), and a development chunk took 0.45 to 1.38 times UNI9's. P7 and P8 held. Host load differed between the two pages' runs, so the ratios are indicative.
