@@ -191,3 +191,11 @@ Section 4 puts the held-out run of the chosen variant in an amendment declared a
 - **B3.** The held-out macro ALL of `r4d` is within 1.0 point of its development macro ALL (93.14).
 - **B4.** On the whole split `r4d` reaches 0.95 on at least five of the ten sets (development: five).
 - **B5.** The call is ABOVE on at least four sets and BELOW on none.
+
+## 9. Amendment 2 (30 Nov 2026 11:27 IST, implementation only, before the held-out streams restarted after the relay breaks)
+
+Relay breaks at 10:51 and 11:19 ended the `rx exec` streams. Some host processes ran on and others stopped, and the wrapper's retries started second copies beside the survivors. At 11:25 the second copies were stopped (each pid checked against its command line), along with every UNI7 process.
+
+The held-out streams that stopped are started again as detached jobs (`rx run`) through `outputs/mp_unified/zfastx.py run` (5811c36c). It swaps `zuni3.expand` and `zuni3.scores` for versions that give the same result bit for bit; UNI7's Amendment 1 lists the checks. The first 24 calls of every stream are compared with `zuni3`'s own and stop on a difference. Chunks already written are skipped, and the module, the variant, the gates and the read are unchanged. The streams still running under `zuni3`'s own functions finish as they are.
+
+Before the read, every set's gate files are checked against its chunk files: one gate entry for every chunk file, and every position done. Two processes wrote some of these files at once, so a chunk whose entry is missing is computed again.
