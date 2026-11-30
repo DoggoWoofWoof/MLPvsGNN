@@ -1,0 +1,24 @@
+{
+ "stage": "LNK1 read",
+ "declared_in": "docs/LNK1_MISSED_GOLD_CENSUS.md",
+ "set": "multihoprag",
+ "utc": "2026-11-30T06:39:12Z",
+ "tau": 0.0004,
+ "steps": 3,
+ "G-N0": {
+  "questions": 384,
+  "equal": true
+ },
+ "G-N3": {
+  "questions": 384,
+  "equal": true
+ },
+ "census": {
+  "questions": 384,
+  "ALL_r4d": 1.0,
+  "incomplete": 0,
+  "missed_golds": 0,
+  "golds": 1010,
+  "cut_questions": 0
+ }
+}

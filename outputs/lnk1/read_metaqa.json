@@ -1,0 +1,83 @@
+{
+ "stage": "LNK1 read",
+ "declared_in": "docs/LNK1_MISSED_GOLD_CENSUS.md",
+ "set": "metaqa",
+ "utc": "2026-11-30T06:38:48Z",
+ "tau": 0.0004,
+ "steps": 3,
+ "G-N0": {
+  "questions": 384,
+  "equal": true
+ },
+ "G-N3": {
+  "questions": 384,
+  "equal": true
+ },
+ "census": {
+  "questions": 384,
+  "ALL_r4d": 0.9140625,
+  "incomplete": 33,
+  "missed_golds": 482,
+  "golds": 2901,
+  "cut_questions": 0,
+  "class_golds": {
+   "ORDER": 0.5871369294605809,
+   "CROWDED": 0.41286307053941906,
+   "NO_PATH": 0.0,
+   "CUT": 0.0
+  },
+  "class_weighted": {
+   "ORDER": 0.7188765545357382,
+   "CROWDED": 0.2811234454642617,
+   "NO_PATH": 0.0,
+   "CUT": 0.0
+  },
+  "class_questions": {
+   "ORDER": 0.45454545454545453,
+   "CROWDED": 0.5454545454545454,
+   "NO_PATH": 0.0,
+   "CUT": 0.0
+  },
+  "questions_of_class_share_of_all": {
+   "ORDER": 0.0390625,
+   "CROWDED": 0.046875,
+   "NO_PATH": 0.0,
+   "CUT": 0.0
+  },
+  "d_seed": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.0,
+   "3": 1.0,
+   "none": 0.0
+  },
+  "d_gold": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.44190871369294604,
+   "3": 0.03319502074688797,
+   "none": 0.524896265560166
+  },
+  "log10_p_quantiles_by_class": {
+   "ORDER": [
+    -3.285194084351745,
+    -3.0546130545568877,
+    -2.546542663478131,
+    -2.230448921378274,
+    -1.8819490188591295
+   ],
+   "CROWDED": [
+    -3.9853587341156596,
+    -3.7866094726486597,
+    -3.6497241859295224,
+    -3.509200440951221,
+    -3.439963935920905
+   ],
+   "NO_PATH": null,
+   "CUT": null
+  },
+  "from_pool_golds_better": 0.45435684647302904,
+  "missed_in_no_list": 0.12240663900414937,
+  "missed_in_F_beyond_pool": 0.8775933609958506
+ }
+}

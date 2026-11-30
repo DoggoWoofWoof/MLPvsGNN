@@ -75,4 +75,57 @@ The development chunks are three of each set's chunks; UNI1 section 10 found the
 
 ## 7. Results
 
-None yet.
+Read 12:55, after `census` on the three development chunks of every set (MAG in three shards; MultiHop-RAG on the laptop) and `table` (`outputs/lnk1/table.json`, module sha256 prefix `de74156e319c5e46`). Every class is read over the walk stores of UNI6's `r4d` (dense-only arm, no K), three steps at most, the third over in-edges.
+
+### 7.1 Classes of the missed golds
+
+Development chunks (three per set). Shares are percent. Missed golds are counted, then weighted (each incomplete question splits one unit over its missed golds). The last group is the share of ALL development questions whose class is CROWDED or NO_PATH.
+
+| set | questions | ALL r4d | missed golds | ORDER | CROWDED | NO_PATH | CUT | questions CROWDED (of all) | questions NO_PATH (of all) | d_gold <= 2 | better from pool golds | in no list |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2Wiki | 384 | 97.4 | 10 | 40.0 | 50.0 | 10.0 | 0.0 | 1.3 | 0.3 | 40.0 | 40.0 | 70.0 |
+| HotpotQA | 384 | 98.7 | 5 | 100.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 100.0 | 100.0 | 80.0 |
+| MetaQA | 384 | 91.4 | 482 | 71.9 | 28.1 | 0.0 | 0.0 | 4.7 | 0.0 | 44.2 | 45.4 | 12.2 |
+| MultiHop-RAG | 384 | 100.0 | 0 | - | - | - | - | - | - | - | - | - |
+| MuSiQue | 384 | 82.3 | 81 | 38.2 | 61.8 | 0.0 | 0.0 | 11.2 | 0.0 | 51.9 | 56.8 | 70.4 |
+| SQuAD | 384 | 99.5 | 2 | 0.0 | 100.0 | 0.0 | 0.0 | 0.5 | 0.0 | 0.0 | 0.0 | 50.0 |
+| WebQSP | 384 | 91.1 | 699 | 30.0 | 66.3 | 3.7 | 0.0 | 5.5 | 1.3 | 92.1 | 92.7 | 92.3 |
+| Prime | 369 | 89.4 | 70 | 17.4 | 80.0 | 2.6 | 0.0 | 8.7 | 0.3 | 47.1 | 35.7 | 68.6 |
+| MAG | 384 | 95.1 | 37 | 50.9 | 49.1 | 0.0 | 0.0 | 2.6 | 0.0 | 62.2 | 43.2 | 62.2 |
+| Amazon | 384 | 86.5 | 125 | 16.5 | 77.3 | 6.2 | 0.0 | 10.9 | 1.3 | 73.6 | 64.0 | 68.0 |
+
+Quantiles (5, 25, 50, 75, 95 percent) of log10 of the best single-path product, CROWDED golds (TAU = 1/2,500 is -3.40):
+
+- 2Wiki: -6.32, -4.68, -4.53, -4.00, -3.88
+- MetaQA: -3.99, -3.79, -3.65, -3.51, -3.44
+- MuSiQue: -6.76, -5.90, -5.73, -4.35, -3.60
+- SQuAD: -6.01, -5.87, -5.63, -5.39, -5.24
+- WebQSP: -5.67, -4.99, -4.08, -3.94, -3.61
+- Prime: -5.73, -5.19, -4.56, -4.14, -3.75
+- MAG: -5.78, -5.51, -5.40, -4.45, -4.23
+- Amazon: -5.84, -5.10, -4.67, -4.27, -3.91
+
+### 7.2 Gates
+
+ G-F0 and G-N2: every chunk PASS on 2Wiki (PASS), HotpotQA (PASS), MetaQA (PASS), MultiHop-RAG (PASS), MuSiQue (PASS), SQuAD (PASS), WebQSP (PASS), Prime (PASS), MAG (PASS/PASS/PASS), Amazon (PASS).
+G-N0: 2wiki True (384), hotpotqa True (384), metaqa True (384), multihoprag True (384), musique True (384), squad True (384), webqsp True (384), prime True (369), mag True (384), amazon True (384).
+G-N3 (questions both hold): 2wiki True (384), hotpotqa True (384), metaqa True (384), multihoprag True (384), musique True (384), squad True (384), webqsp True (384), prime True (369), mag True (384), amazon True (384).
+
+### 7.3 Priors
+
+- **K1 held.** gates hold on all ten.
+- **K2 did not hold.** NO_PATH + CUT under 10 percent weighted outside MuSiQue and Amazon; fails on 2Wiki.
+- **K3 held.** MuSiQue NO_PATH + CROWDED 61.8 (>= 60).
+- **K4 did not hold.** largest class: Prime CROWDED, MAG ORDER (ORDER on both).
+- **K5 did not hold.** largest class: MetaQA ORDER, WebQSP CROWDED (CROWDED on both).
+- **K6 did not hold.** Amazon NO_PATH 6.2 (>= 25).
+- **K7 held.** MuSiQue d_gold <= 2 51.9 (>= 50).
+- **K8 did not hold.** at least one in four missed golds better from pool golds on every set with missed golds; fails on SQuAD.
+
+### 7.4 Reading
+
+- **Few golds lack a path.** CUT is zero on every set, and NO_PATH is at most 6.2 percent of the weighted missed golds outside 2Wiki (one gold of ten there). As a share of all development questions, NO_PATH is at most 1.3 percent (WebQSP, Amazon). So a rule that only adds paths to golds with none can raise ALL by at most 1.3 points on any set; the relaxed mention family of LNK2 is not triggered.
+- **The weakest sets are crowded.** CROWDED holds 61.8 percent of MuSiQue's weighted missed golds, 66.3 of WebQSP's, 80.0 of Prime's and 77.3 of Amazon's (11.2, 5.5, 8.7 and 10.9 percent of all their questions). There is a path of at most three steps, but its best single path keeps a median of 10^-5.7 (MuSiQue) to 10^-4.1 (WebQSP) of a walk's mass, about 5 to 200 times below the line of one 2,500th.
+- **MetaQA is order.** 71.9 percent of its weighted missed golds are ORDER, and its CROWDED golds sit just under the line (median 10^-3.65, within a factor of two). 87.8 percent of its missed golds are in some list. Its loss is the budget and the ranking, not links.
+- **So link work must concentrate mass, not add reach.** On the sets below 0.95, what a link rule can change is how much of a walk's mass reaches golds already within three steps. Shortcut edges over existing paths do that, and LNK2 screens them on all ten sets.
+

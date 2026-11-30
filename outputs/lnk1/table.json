@@ -1,0 +1,440 @@
+{
+ "stage": "LNK1 table",
+ "declared_in": "docs/LNK1_MISSED_GOLD_CENSUS.md",
+ "utc": "2026-11-30T07:12:11Z",
+ "sets": {
+  "2wiki": {
+   "G-N0": {
+    "questions": 384,
+    "equal": true
+   },
+   "G-N3": {
+    "questions": 384,
+    "equal": true
+   },
+   "questions": 384,
+   "ALL_r4d": 0.9739583333333334,
+   "missed_golds": 10,
+   "class_weighted": {
+    "ORDER": 0.4,
+    "CROWDED": 0.5,
+    "NO_PATH": 0.1,
+    "CUT": 0.0
+   },
+   "class_questions": {
+    "ORDER": 0.4,
+    "CROWDED": 0.5,
+    "NO_PATH": 0.1,
+    "CUT": 0.0
+   },
+   "questions_of_class_share_of_all": {
+    "ORDER": 0.010416666666666666,
+    "CROWDED": 0.013020833333333334,
+    "NO_PATH": 0.0026041666666666665,
+    "CUT": 0.0
+   },
+   "d_gold": {
+    "0": 0.0,
+    "1": 0.3,
+    "2": 0.1,
+    "3": 0.5,
+    "none": 0.1
+   },
+   "d_seed": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.1,
+    "3": 0.7,
+    "none": 0.2
+   },
+   "missed_in_no_list": 0.7
+  },
+  "hotpotqa": {
+   "G-N0": {
+    "questions": 384,
+    "equal": true
+   },
+   "G-N3": {
+    "questions": 384,
+    "equal": true
+   },
+   "questions": 384,
+   "ALL_r4d": 0.9869791666666666,
+   "missed_golds": 5,
+   "class_weighted": {
+    "ORDER": 1.0,
+    "CROWDED": 0.0,
+    "NO_PATH": 0.0,
+    "CUT": 0.0
+   },
+   "class_questions": {
+    "ORDER": 1.0,
+    "CROWDED": 0.0,
+    "NO_PATH": 0.0,
+    "CUT": 0.0
+   },
+   "questions_of_class_share_of_all": {
+    "ORDER": 0.013020833333333334,
+    "CROWDED": 0.0,
+    "NO_PATH": 0.0,
+    "CUT": 0.0
+   },
+   "d_gold": {
+    "0": 0.0,
+    "1": 1.0,
+    "2": 0.0,
+    "3": 0.0,
+    "none": 0.0
+   },
+   "d_seed": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.2,
+    "3": 0.6,
+    "none": 0.2
+   },
+   "missed_in_no_list": 0.8
+  },
+  "metaqa": {
+   "G-N0": {
+    "questions": 384,
+    "equal": true
+   },
+   "G-N3": {
+    "questions": 384,
+    "equal": true
+   },
+   "questions": 384,
+   "ALL_r4d": 0.9140625,
+   "missed_golds": 482,
+   "class_weighted": {
+    "ORDER": 0.7188765545357382,
+    "CROWDED": 0.2811234454642617,
+    "NO_PATH": 0.0,
+    "CUT": 0.0
+   },
+   "class_questions": {
+    "ORDER": 0.45454545454545453,
+    "CROWDED": 0.5454545454545454,
+    "NO_PATH": 0.0,
+    "CUT": 0.0
+   },
+   "questions_of_class_share_of_all": {
+    "ORDER": 0.0390625,
+    "CROWDED": 0.046875,
+    "NO_PATH": 0.0,
+    "CUT": 0.0
+   },
+   "d_gold": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.44190871369294604,
+    "3": 0.03319502074688797,
+    "none": 0.524896265560166
+   },
+   "d_seed": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0,
+    "3": 1.0,
+    "none": 0.0
+   },
+   "missed_in_no_list": 0.12240663900414937
+  },
+  "multihoprag": {
+   "G-N0": {
+    "questions": 384,
+    "equal": true
+   },
+   "G-N3": {
+    "questions": 384,
+    "equal": true
+   },
+   "questions": 384,
+   "ALL_r4d": 1.0,
+   "missed_golds": 0,
+   "class_weighted": null,
+   "class_questions": null,
+   "questions_of_class_share_of_all": null,
+   "d_gold": null,
+   "d_seed": null,
+   "missed_in_no_list": null
+  },
+  "musique": {
+   "G-N0": {
+    "questions": 384,
+    "equal": true
+   },
+   "G-N3": {
+    "questions": 384,
+    "equal": true
+   },
+   "questions": 384,
+   "ALL_r4d": 0.8229166666666666,
+   "missed_golds": 81,
+   "class_weighted": {
+    "ORDER": 0.38235294117647056,
+    "CROWDED": 0.6176470588235294,
+    "NO_PATH": 0.0,
+    "CUT": 0.0
+   },
+   "class_questions": {
+    "ORDER": 0.36764705882352944,
+    "CROWDED": 0.6323529411764706,
+    "NO_PATH": 0.0,
+    "CUT": 0.0
+   },
+   "questions_of_class_share_of_all": {
+    "ORDER": 0.06510416666666667,
+    "CROWDED": 0.11197916666666667,
+    "NO_PATH": 0.0,
+    "CUT": 0.0
+   },
+   "d_gold": {
+    "0": 0.0,
+    "1": 0.2839506172839506,
+    "2": 0.2345679012345679,
+    "3": 0.41975308641975306,
+    "none": 0.06172839506172839
+   },
+   "d_seed": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.4567901234567901,
+    "3": 0.5308641975308642,
+    "none": 0.012345679012345678
+   },
+   "missed_in_no_list": 0.7037037037037037
+  },
+  "squad": {
+   "G-N0": {
+    "questions": 384,
+    "equal": true
+   },
+   "G-N3": {
+    "questions": 384,
+    "equal": true
+   },
+   "questions": 384,
+   "ALL_r4d": 0.9947916666666666,
+   "missed_golds": 2,
+   "class_weighted": {
+    "ORDER": 0.0,
+    "CROWDED": 1.0,
+    "NO_PATH": 0.0,
+    "CUT": 0.0
+   },
+   "class_questions": {
+    "ORDER": 0.0,
+    "CROWDED": 1.0,
+    "NO_PATH": 0.0,
+    "CUT": 0.0
+   },
+   "questions_of_class_share_of_all": {
+    "ORDER": 0.0,
+    "CROWDED": 0.005208333333333333,
+    "NO_PATH": 0.0,
+    "CUT": 0.0
+   },
+   "d_gold": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "none": 1.0
+   },
+   "d_seed": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0,
+    "3": 1.0,
+    "none": 0.0
+   },
+   "missed_in_no_list": 0.5
+  },
+  "webqsp": {
+   "G-N0": {
+    "questions": 384,
+    "equal": true
+   },
+   "G-N3": {
+    "questions": 384,
+    "equal": true
+   },
+   "questions": 384,
+   "ALL_r4d": 0.9114583333333334,
+   "missed_golds": 699,
+   "class_weighted": {
+    "ORDER": 0.3003696993151327,
+    "CROWDED": 0.6627311783877269,
+    "NO_PATH": 0.03689912229714019,
+    "CUT": 0.0
+   },
+   "class_questions": {
+    "ORDER": 0.23529411764705882,
+    "CROWDED": 0.6176470588235294,
+    "NO_PATH": 0.14705882352941177,
+    "CUT": 0.0
+   },
+   "questions_of_class_share_of_all": {
+    "ORDER": 0.020833333333333332,
+    "CROWDED": 0.0546875,
+    "NO_PATH": 0.013020833333333334,
+    "CUT": 0.0
+   },
+   "d_gold": {
+    "0": 0.0,
+    "1": 0.002861230329041488,
+    "2": 0.9184549356223176,
+    "3": 0.05007153075822604,
+    "none": 0.02861230329041488
+   },
+   "d_seed": {
+    "0": 0.0,
+    "1": 0.01859799713876967,
+    "2": 0.7396280400572246,
+    "3": 0.2145922746781116,
+    "none": 0.027181688125894134
+   },
+   "missed_in_no_list": 0.9227467811158798
+  },
+  "prime": {
+   "G-N0": {
+    "questions": 369,
+    "equal": true
+   },
+   "G-N3": {
+    "questions": 369,
+    "equal": true
+   },
+   "questions": 369,
+   "ALL_r4d": 0.8943089430894309,
+   "missed_golds": 70,
+   "class_weighted": {
+    "ORDER": 0.1743589743589743,
+    "CROWDED": 0.7999999999999998,
+    "NO_PATH": 0.025641025641025637,
+    "CUT": 0.0
+   },
+   "class_questions": {
+    "ORDER": 0.15384615384615385,
+    "CROWDED": 0.8205128205128205,
+    "NO_PATH": 0.02564102564102564,
+    "CUT": 0.0
+   },
+   "questions_of_class_share_of_all": {
+    "ORDER": 0.016260162601626018,
+    "CROWDED": 0.08672086720867209,
+    "NO_PATH": 0.0027100271002710027,
+    "CUT": 0.0
+   },
+   "d_gold": {
+    "0": 0.0,
+    "1": 0.17142857142857143,
+    "2": 0.3,
+    "3": 0.0,
+    "none": 0.5285714285714286
+   },
+   "d_seed": {
+    "0": 0.0,
+    "1": 0.02857142857142857,
+    "2": 0.4714285714285714,
+    "3": 0.34285714285714286,
+    "none": 0.15714285714285714
+   },
+   "missed_in_no_list": 0.6857142857142857
+  },
+  "mag": {
+   "G-N0": {
+    "questions": 384,
+    "equal": true
+   },
+   "G-N3": {
+    "questions": 384,
+    "equal": true
+   },
+   "questions": 384,
+   "ALL_r4d": 0.9505208333333334,
+   "missed_golds": 37,
+   "class_weighted": {
+    "ORDER": 0.5087719298245613,
+    "CROWDED": 0.4912280701754385,
+    "NO_PATH": 0.0,
+    "CUT": 0.0
+   },
+   "class_questions": {
+    "ORDER": 0.47368421052631576,
+    "CROWDED": 0.5263157894736842,
+    "NO_PATH": 0.0,
+    "CUT": 0.0
+   },
+   "questions_of_class_share_of_all": {
+    "ORDER": 0.0234375,
+    "CROWDED": 0.026041666666666668,
+    "NO_PATH": 0.0,
+    "CUT": 0.0
+   },
+   "d_gold": {
+    "0": 0.0,
+    "1": 0.05405405405405406,
+    "2": 0.5675675675675675,
+    "3": 0.0,
+    "none": 0.3783783783783784
+   },
+   "d_seed": {
+    "0": 0.0,
+    "1": 0.16216216216216217,
+    "2": 0.8108108108108109,
+    "3": 0.02702702702702703,
+    "none": 0.0
+   },
+   "missed_in_no_list": 0.6216216216216216
+  },
+  "amazon": {
+   "G-N0": {
+    "questions": 384,
+    "equal": true
+   },
+   "G-N3": {
+    "questions": 384,
+    "equal": true
+   },
+   "questions": 384,
+   "ALL_r4d": 0.8645833333333334,
+   "missed_golds": 125,
+   "class_weighted": {
+    "ORDER": 0.16538461538461535,
+    "CROWDED": 0.773076923076923,
+    "NO_PATH": 0.061538461538461535,
+    "CUT": 0.0
+   },
+   "class_questions": {
+    "ORDER": 0.09615384615384616,
+    "CROWDED": 0.8076923076923077,
+    "NO_PATH": 0.09615384615384616,
+    "CUT": 0.0
+   },
+   "questions_of_class_share_of_all": {
+    "ORDER": 0.013020833333333334,
+    "CROWDED": 0.109375,
+    "NO_PATH": 0.013020833333333334,
+    "CUT": 0.0
+   },
+   "d_gold": {
+    "0": 0.0,
+    "1": 0.096,
+    "2": 0.64,
+    "3": 0.144,
+    "none": 0.12
+   },
+   "d_seed": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.624,
+    "3": 0.232,
+    "none": 0.144
+   },
+   "missed_in_no_list": 0.68
+  }
+ }
+}
