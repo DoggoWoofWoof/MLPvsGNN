@@ -60,7 +60,7 @@ The 3,500 and 5,000 pools are the cost curve's upper end and are never eligible 
 
 ## 7. Results
 
-Read 09:06, after the development screens on all ten sets (MultiHop-RAG on the laptop), `read` per set and `choose` (`outputs/uni6/choice.json`, module sha256 prefix `7f5d82501aca7ab5`). Development = three chunks of 128 questions per set (384; Prime 369). The held-out run was not made (7.6).
+Read 30 Nov 2026 09:06 IST, after the development screens on all ten sets (MultiHop-RAG on the laptop), `read` per set and `choose` (`outputs/uni6/choice.json`, module sha256 prefix `7f5d82501aca7ab5`). Development = three chunks of 128 questions per set (384; Prime 369). The held-out run was not made (7.6).
 
 ### 7.1 Gates
 
