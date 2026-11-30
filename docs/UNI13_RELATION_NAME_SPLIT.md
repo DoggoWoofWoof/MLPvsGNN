@@ -202,3 +202,83 @@ Nothing is adopted here: the read is the held-out figure of the development choi
 - **H4.** Against `u7` the call is BELOW on no set (development: no typed set below `u7`).
 - **H5.** The held-out macro ALL of `u7n` is within 1.0 point of its development macro (94.87).
 - **H6.** On the whole split `u7n` reaches 0.95 on at least seven of the ten sets (development: seven).
+
+## 9. Development results (read 1 Dec 2026 03:51 IST)
+
+The three development chunks of the five typed sets ran through `zfastx.py run` (module sha256 prefix `58898468871c7796`, Amendment 1; MAG in three shards); then `read` per typed set and `choose`. MetaQA's and WebQSP's rows ran under the declared module and stand (section 7); Prime's, Amazon's and MAG's ran after Amendment 1, under new names. The five one-type sets enter with UNI10's filed development record (G-L1). The choice and its records were committed with Amendment 2 (section 8), before this section was written.
+
+### 9.1 Gates
+
+- **G-L0** (as amended) holds at every load on the five typed sets: every gate file records PASS for each relation-array load, and every relation record says PASS. MetaQA: 249,349 entries, 0 without a relation, 0 self entries dropped; WebQSP: 11,816,576 entries, 0 without a relation, 0 self entries dropped; Prime: 8,153,684 entries, 54,400 without a relation, 0 self entries dropped; MAG: 45,941,766 entries, 6,139,650 without a relation, 0 self entries dropped; Amazon: 11,698,656 entries, 2,255,068 without a relation, 214 self entries dropped.
+- **G-L1**: 2Wiki 1, HotpotQA 1, MultiHop-RAG 0, MuSiQue 1, SQuAD 1 relation name(s); no row runs there. **G-L2**: the cleaned names are distinct on every set (MetaQA 9, WebQSP 7,058, Prime 18, MAG 4, Amazon 5 names).
+- **G-U0**, **G-F0**, **G-F1**, **G-Q0** and **G-Q1** hold on all 15 development chunks of the typed sets; every gate file says PASS. **G-D1** holds on every typed set (the screen stops at a failure).
+- **G-W1**, **G-R1** and **G-R2** hold on every development question of the typed sets: the walk-alone column equals UNI1's `bfh3fu`, `r4d`, `qrank` and `u7` equal UNI10's recorded pools, and `pB` and `pBrank` equal UNI9's. **G-V3** holds on all ten sets.
+
+### 9.2 The choice
+
+| variant | eligible | macro ALL | macro nodes | largest set mean pool | min ALL | sets at 0.95 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `u7` | True | 93.77 | 2311 | 2,500 | 83.1 | 5 |
+| **`u7n`** | True | **94.87** | 2311 | 2,500 | 83.1 | 7 |
+
+The choice is **`u7n`**: +1.11 points of macro development ALL against `u7`. At 0.95: `u7` on 2Wiki, HotpotQA, MultiHop-RAG, SQuAD, MAG; `u7n` on 2Wiki, HotpotQA, MetaQA, MultiHop-RAG, SQuAD, WebQSP, MAG. Its held-out run is Amendment 2.
+
+### 9.3 Per typed set (development ALL in percent)
+
+| set | relation names | `base` | `r4d` | `nr4` | `nr4` - `r4d` | `qrank` | `nqrank` | `nqrank` - `qrank` | `u7` | `u7n` | `u7n` - `u7` |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MetaQA | 9 | 81.5 | 91.4 | 95.6 | +4.2 | 88.0 | 91.1 | +3.1 | 92.2 | **95.6** | +3.4 |
+| WebQSP | 7,058 | 87.0 | 91.1 | 96.4 | +5.2 | 91.7 | 94.5 | +2.9 | 93.5 | **97.4** | +3.9 |
+| Prime | 18 | 85.6 | 89.4 | 93.5 | +4.1 | 91.3 | 93.8 | +2.4 | 91.6 | **94.6** | +3.0 |
+| MAG | 4 | 90.9 | 95.1 | 95.6 | +0.5 | 94.5 | 96.1 | +1.6 | 95.8 | **96.4** | +0.5 |
+| Amazon | 5 | 79.4 | 86.5 | 86.2 | -0.3 | 88.5 | 88.5 | +0.0 | 85.4 | **85.7** | +0.3 |
+| one-type sets (2Wiki, HotpotQA, MultiHop-RAG, MuSiQue, SQuAD) | 0 or 1 | | | equal to `r4d` | +0.0 | | equal to `qrank` | +0.0 | | equal to `u7` | +0.0 |
+| **macro over ten** | | | 93.14 | 94.51 | +1.37 | 93.46 | 94.45 | +1.00 | 93.77 | **94.87** | +1.11 |
+
+Mean pools: every fused variant holds 2,500 nodes per question on every typed set except Amazon's `r4d`, `qrank`, `nr4` and `nqrank` (2,496, 2,496, 2,496, 2,496).
+
+### 9.4 The walk alone (the PPR order B at 2,500, development ALL in percent)
+
+| set | `pB` (even) | `pBn` (relation split) | `pBn` - `pB` | `pBrank` (question rank) | `pBnq` (relation split of the rank walk) | `pBnq` - `pBrank` |
+| --- | --- | --- | --- | --- | --- | --- |
+| MetaQA | 95.1 | 97.1 | +2.1 | 91.1 | 95.3 | +4.2 |
+| WebQSP | 91.7 | 96.9 | +5.2 | 93.0 | 95.6 | +2.6 |
+| Prime | 87.8 | 91.1 | +3.3 | 91.1 | 93.8 | +2.7 |
+| MAG | 91.1 | 91.1 | +0.0 | 95.3 | 96.1 | +0.8 |
+| Amazon | 69.5 | 68.2 | -1.3 | 80.7 | 79.7 | -1.0 |
+
+Questions whose relation-split order differs from its base order: MetaQA Bn 384 and Bnq 384 of 384; WebQSP Bn 384 and Bnq 384 of 384; Prime Bn 369 and Bnq 369 of 369; MAG Bn 384 and Bnq 384 of 384; Amazon Bn 384 and Bnq 384 of 384.
+
+### 9.5 Seconds per development chunk
+
+| set | UNI10 s / chunk | UNI13 s / chunk | node scores | rank walk | relation split walk | relation split of the rank walk | E | largest same-chunk ratio |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MetaQA | 53 | 35 | 1 | 3 | 2 | 2 | 2 | 0.83 |
+| WebQSP | 1087 | 770 | 50 | 135 | 124 | 172 | 125 | 0.77 |
+| Prime | 269 | 240 | 2 | 49 | 29 | 74 | 10 | 1.00 |
+| MAG | 2101 | 1662 | 34 | 352 | 258 | 469 | 217 | 0.80 |
+| Amazon | 483 | 314 | 21 | 52 | 36 | 58 | 64 | 0.70 |
+
+### 9.6 Priors
+
+| prior | called | the number |
+| --- | --- | --- |
+| P1 the gates hold on every set, G-L0 on the STaRK stores included | not held | the declared G-L0 failed on Prime, MAG and Amazon (section 7); every gate holds as amended (section 9.1) |
+| P2 on Amazon `u7n` at least 1.0 above `u7` | not held | +0.3 points |
+| P3 on MetaQA `u7n` at least `u7` | held | +3.4 points |
+| P4 `u7n`'s macro above `u7`'s (the choice is `u7n`) | held | 94.87 against 93.77 |
+| P5 `u7n` at most 0.5 below `u7` on every typed set | held | lowest +0.3 (Amazon) |
+| P6 `pBn` at least `pB` on four or more typed sets | held | 4 sets |
+| P7 on MetaQA `nqrank` at least 1.0 above `qrank` | held | +3.1 points |
+| P8 a chunk at most 1.5 times UNI10's same chunk on every typed set | held | largest ratio 1.00 (Prime) |
+
+Of the eight priors, 6 held and 2 did not.
+
+### 9.7 Reading
+
+- **The relation-name split is the largest gain of the UNI line on the typed sets.** Against `u7`, `u7n` gains on MetaQA (+3.4), WebQSP (+3.9) and Prime (+3.0), with smaller gains on MAG (+0.5) and Amazon (+0.3). The macro over the ten sets rises by 1.11 to 94.87. MetaQA (95.6) and WebQSP (97.4) cross 0.95 on development; Prime (94.6) is 0.4 short.
+- **It works on the even walk as much as on the fusion.** `nr4` gains 4.2, 5.2 and 4.1 points over `r4d` on MetaQA, WebQSP and Prime. The walk alone gains as well: `pBn` - `pB` is +2.1, +5.2 and +3.3. On these sets LNK1 found the missed golds reachable but CROWDED: a node split its mass evenly over a long row. Letting the question choose among the row's relation types moves mass to the targets of the relation it names, without adding or removing a link.
+- **MetaQA: the relation split gives back what the question rank lost.** `nqrank` is 3.1 above `qrank`. The walk alone with the relation split (`pBn`, 97.1) is above every fusion on MetaQA, `u7n` (95.6) included. On MetaQA the fusion costs 1.5 points against that walk; this page does not test a fusion that keeps it.
+- **MAG and Amazon gain little.** MAG's four names separate authors, papers, institutions and fields; a row mostly holds one or two of them, so the split changes little (`pBn` - `pB` +0.0). Amazon's five names (also buy, also view, has brand, has category, has color) move the order on every question, yet the walk alone falls 1.3 points. These records do not show why. One possible reason is that Amazon's questions describe a product's attributes, not how it is linked to the products the question names.
+- **The sets this lever cannot reach.** MuSiQue (83.1) has one relation type, so its order is `u7`'s. Amazon (85.7) is the other set below 0.90. Both remain the lowest sets of the line.
+- **Seconds.** The two relation split walks together cost about as much as the rank walk and E (Prime's largest same-chunk ratio is 1.00, against the 1.5 of P8). The held-out run of `u7n` is Amendment 2. Nothing is adopted.
