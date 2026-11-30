@@ -60,4 +60,116 @@ The 3,500 and 5,000 pools are the cost curve's upper end and are never eligible 
 
 ## 7. Results
 
-None yet.
+Read 09:06, after the development screens on all ten sets (MultiHop-RAG on the laptop), `read` per set and `choose` (`outputs/uni6/choice.json`, module sha256 prefix `7f5d82501aca7ab5`). Development = three chunks of 128 questions per set (384; Prime 369). The held-out run was not made (7.6).
+
+### 7.1 Gates
+
+- **G-U0**, **G-F0** and **G-F1** hold on all ten sets: the three development chunks (positions 0, 1, 2) are in the gate files; every pool is non-empty; every count of golds in a pool is between 0 and the question's golds; A (the walk's order) has exactly the walk's pool in size and in golds, with no node twice, on every question; a fused pool has at most N nodes and at least min(N, the walk's nodes). On every question.
+- **G-W1** holds on all ten sets: the walk-alone column recomputed here equals UNI1's recorded `bfh3fu` (golds and nodes) on every development question; `base` is UNI1's macro 89.76 (and UNI5's `base` column, to the stored digits, on every set).
+- **G-D1** holds on all ten sets: `zuni6.py screen` stops before its first chunk when an identity of `arm_fails` fails, and no gate file carries the verdict FAIL.
+- **G-V3** holds on all ten sets: the development question ids of UNI6 and of UNI1 are equal (`choice.json`).
+- **G-V4** holds: outside its docstrings the module has no string and no name that is a dataset's (the generator parses the module and checks).
+- Questions whose PPR search stopped at the 40-million-entry cap (cut): 2Wiki 0, HotpotQA 0, MetaQA 0, MultiHop-RAG 0, MuSiQue 0, SQuAD 0, WebQSP 0, Prime 0, MAG 2, Amazon 0.
+
+### 7.2 Development: ALL and pool per variant (three development chunks of every set)
+
+ALL in percent for `base` (the walk alone, recomputed), the change in points against `base` for the nine fused variants; the last row is the macro mean over the ten sets.
+
+| set | base | r3x | r3k20 | r3k600 | r4c | r4d | r3n1000 | r3n1500 | r3n3500 | r3n5000 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2Wiki | 97.1 | +0.3 | +0.3 | +0.3 | +0.5 | +0.3 | +0.3 | +0.3 | +0.5 | +1.0 |
+| HotpotQA | 97.9 | +0.8 | +0.8 | +0.8 | +0.8 | +0.8 | +0.3 | +0.5 | +1.0 | +1.0 |
+| MetaQA | 81.5 | +8.1 | +8.1 | +7.8 | +8.1 | +9.9 | +0.0 | +4.7 | +11.7 | +15.4 |
+| MultiHop-RAG | 100.0 | +0.0 | +0.0 | +0.0 | +0.0 | +0.0 | +0.0 | +0.0 | +0.0 | +0.0 |
+| MuSiQue | 78.6 | +3.9 | +3.9 | +3.9 | +3.9 | +3.6 | -5.2 | +0.3 | +6.2 | +8.9 |
+| SQuAD | 99.5 | +0.3 | +0.3 | +0.3 | +0.3 | +0.0 | +0.0 | +0.0 | +0.3 | +0.3 |
+| WebQSP | 87.0 | +2.9 | +2.9 | +2.9 | +2.9 | +4.2 | -6.0 | -0.3 | +5.2 | +8.1 |
+| Prime | 85.6 | +3.3 | +3.0 | +3.3 | +2.7 | +3.8 | -3.0 | +0.3 | +5.1 | +6.5 |
+| MAG | 90.9 | +4.2 | +4.2 | +4.2 | +4.2 | +4.2 | -1.0 | +1.8 | +5.2 | +6.0 |
+| Amazon | 79.4 | +8.3 | +8.3 | +8.1 | +8.3 | +7.0 | +0.3 | +4.7 | +8.9 | +9.6 |
+| **macro** | 89.76 | +3.19 | +3.16 | +3.14 | +3.16 | +3.37 | -1.44 | +1.23 | +4.42 | +5.68 |
+
+Mean pool per question (nodes), same chunks:
+
+| set | base | r3x | r3k20 | r3k600 | r4c | r4d | r3n1000 | r3n1500 | r3n3500 | r3n5000 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2Wiki | 2,126 | 2,500 | 2,500 | 2,500 | 2,500 | 2,500 | 1,000 | 1,500 | 3,500 | 5,000 |
+| HotpotQA | 2,122 | 2,500 | 2,500 | 2,500 | 2,500 | 2,500 | 1,000 | 1,500 | 3,500 | 5,000 |
+| MetaQA | 2,124 | 2,500 | 2,500 | 2,500 | 2,500 | 2,500 | 1,000 | 1,500 | 3,500 | 4,997 |
+| MultiHop-RAG | 608 | 609 | 609 | 609 | 609 | 609 | 609 | 609 | 609 | 609 |
+| MuSiQue | 2,042 | 2,500 | 2,500 | 2,500 | 2,500 | 2,500 | 1,000 | 1,500 | 3,500 | 5,000 |
+| SQuAD | 2,036 | 2,500 | 2,500 | 2,500 | 2,500 | 2,500 | 1,000 | 1,500 | 3,500 | 5,000 |
+| WebQSP | 2,095 | 2,500 | 2,500 | 2,500 | 2,500 | 2,500 | 1,000 | 1,500 | 3,500 | 5,000 |
+| Prime | 2,070 | 2,500 | 2,500 | 2,500 | 2,500 | 2,500 | 1,000 | 1,500 | 3,499 | 4,994 |
+| MAG | 2,042 | 2,500 | 2,500 | 2,500 | 2,500 | 2,500 | 1,000 | 1,500 | 3,500 | 5,000 |
+| Amazon | 2,065 | 2,496 | 2,496 | 2,496 | 2,496 | 2,496 | 1,000 | 1,499 | 3,494 | 4,990 |
+
+Macro share of golds in the pool (gold level, beside question-level ALL) and macro mean pool:
+
+| variant | macro ALL | macro share of golds in the pool | macro mean pool |
+| --- | --- | --- | --- |
+| `base` | 89.76 | 88.86 | 1,933 |
+| `r3x` | 92.95 | 92.47 | 2,311 |
+| `r3k20` | 92.92 | 92.46 | 2,311 |
+| `r3k600` | 92.90 | 92.29 | 2,311 |
+| `r4c` | 92.92 | 92.40 | 2,311 |
+| `r4d` | 93.14 | 93.12 | 2,311 |
+| `r3n1000` | 88.32 | 86.95 | 961 |
+| `r3n1500` | 90.99 | 89.86 | 1,411 |
+| `r3n3500` | 94.18 | 93.98 | 3,210 |
+| `r3n5000` | 95.44 | 95.27 | 4,559 |
+
+### 7.3 The cost curve
+
+The three-list fusion (A, B, C; k = 60) at six sizes, with UNI5's `rr3` (2,100 nodes) read from `outputs/uni5` on the same chunks; the last column is the macro gain per 100 extra nodes of macro mean pool against the previous size.
+
+| N | variant | eligible | macro ALL | macro mean pool | points per 100 extra nodes (previous size) |
+| --- | --- | --- | --- | --- | --- |
+| 1,000 | `r3n1000` | yes | 88.32 | 961 |  |
+| 1,500 | `r3n1500` | yes | 90.99 | 1,411 | +0.59 |
+| 2,100 | UNI5 `rr3` | yes | 92.43 | 1,951 | +0.27 |
+| 2,500 | `r3x` | yes | 92.95 | 2,311 | +0.15 |
+| 3,500 | `r3n3500` | no | 94.18 | 3,210 | +0.14 |
+| 5,000 | `r3n5000` | no | 95.44 | 4,559 | +0.09 |
+
+### 7.4 The choice
+
+| variant | eligible | macro ALL | macro nodes | largest set mean pool | lowest set ALL | sets at 0.95 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `base` | yes | 89.76 | 1,933 | 2,126 | 78.6 | 4 |
+| `r3x` | yes | 92.95 | 2,311 | 2,500 | 82.6 | 5 |
+| `r3k20` | yes | 92.92 | 2,311 | 2,500 | 82.6 | 5 |
+| `r3k600` | yes | 92.90 | 2,311 | 2,500 | 82.6 | 5 |
+| `r4c` | yes | 92.92 | 2,311 | 2,500 | 82.6 | 5 |
+| `r4d` | yes | 93.14 | 2,311 | 2,500 | 82.3 | 5 |
+| `r3n1000` | yes | 88.32 | 961 | 1,000 | 73.4 | 4 |
+| `r3n1500` | yes | 90.99 | 1,411 | 1,500 | 78.9 | 4 |
+| `r3n3500` | no | 94.18 | 3,210 | 3,500 | 84.9 | 5 |
+| `r3n5000` | no | 95.44 | 4,559 | 5,000 | 87.5 | 7 |
+
+Eligible (mean pool at most 2,500 nodes on every set): `base`, `r3x`, `r3k20`, `r3k600`, `r4c`, `r4d`, `r3n1000`, `r3n1500`; not eligible: `r3n3500`, `r3n5000`. The declared choice is `r4d`: macro development ALL 93.14 against 89.76 for `base` (+3.37 points), at 2,311 nodes on average against 1,933; sets at 0.95: 5 (`base`: 4). UNI5's `rr3` reads 92.43 at 1,951 nodes on the same chunks.
+
+### 7.5 Priors
+
+| prior | called | the number |
+| --- | --- | --- |
+| K1 gates hold on all ten sets | held | section 7.1 |
+| K2 the choice's macro development ALL is at least 1.0 point above UNI5's `rr3` | not held | `r4d` 93.14 against 92.43 (+0.71 points) |
+| K3 the choice reaches 0.95 on at least five of the ten sets (`base`: four) | held | 5 sets (`base`: 4) |
+| K4 the macro ALL rises with N through `r3n1000` < `r3n1500` < UNI5's `rr3` < `r3x` < `r3n3500` < `r3n5000`, and `r3n5000` is at least 2.0 points above `r3x` | held | 88.32 < 90.99 < 92.43 < 92.95 < 94.18 < 95.44 (monotone: True); `r3n5000` against `r3x` +2.49 points |
+| K5 `r3x` has a higher macro ALL than `r3k20` and than `r3k600` | held | `r3x` 92.95, `r3k20` 92.92, `r3k600` 92.90 |
+| K6 `r4c` has a higher macro ALL than `r3x` | not held | 92.92 against 92.95 (-0.03 points) |
+| K7 `r4d` is within 0.3 points of `r3x` in macro ALL | held | 93.14 against 92.95 (+0.18 points) |
+| K8 at the choice MetaQA gains at least 10 points and WebQSP at least 4 | not held | MetaQA +9.9, WebQSP +4.2 points |
+
+Of the eight priors, 5 held and 3 did not.
+
+### 7.6 Reading
+
+At the choice (`r4d`) 8 sets gain over the walk's pool (MetaQA +9.9, Amazon +7.0, WebQSP +4.2, MAG +4.2, Prime +3.8, MuSiQue +3.6, HotpotQA +0.8, 2Wiki +0.3), 0 are below it and 2 are level (MultiHop-RAG, SQuAD).
+
+Sets below 0.95 at the choice: MetaQA 91.4 at 2,500 nodes, MuSiQue 82.3 at 2,500 nodes, WebQSP 91.1 at 2,500 nodes, Prime 89.4 at 2,500 nodes, Amazon 86.5 at 2,496 nodes.
+
+Section 4 puts the held-out run of the chosen variant (`r4d`, with the walk beside it, on every chunk outside the development ones) in an amendment declared after this choice; until it is read the numbers above are development numbers.
+
+Nothing is adopted. No held-out number of a fused pool is claimed on this page.

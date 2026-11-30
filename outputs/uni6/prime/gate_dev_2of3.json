@@ -1,0 +1,42 @@
+{
+ "stage": "UNI6 gates",
+ "declared_in": "docs/UNI6_FUSION_COST_CURVE.md",
+ "set": "prime",
+ "variants": [
+  "base",
+  "r3x",
+  "r3k20",
+  "r3k600",
+  "r4c",
+  "r4d",
+  "r3n1000",
+  "r3n1500",
+  "r3n3500",
+  "r3n5000"
+ ],
+ "cell": "dense_top200+FULL:h3_bf_v2000~cs-fu",
+ "list_b": 5000,
+ "steps": 3,
+ "alpha": 0.15,
+ "seeds": 5,
+ "shard": [
+  2,
+  3
+ ],
+ "chunks": {
+  "21": {
+   "position": 2,
+   "questions": 113,
+   "G-U0": [],
+   "G-F1": [],
+   "G-F0_questions_differing": 0,
+   "cut_questions": 0,
+   "seconds": 500.4
+  }
+ },
+ "positions": [
+  2
+ ],
+ "verdict": "PASS",
+ "utc": "2026-11-29T00:29:37Z"
+}
