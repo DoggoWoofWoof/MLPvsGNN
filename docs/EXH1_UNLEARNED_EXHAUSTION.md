@@ -164,3 +164,18 @@ Declared 1 Dec 2026 04:39 IST, after the first `run`.
 - **The fix.** A set whose census records no missed gold takes M shares of zero (nothing missed). A set with missed golds but no class block still stops the run. Nothing else changes.
 - **The module** is now sha256 prefix `60880b07fd0f4e23`; its self-test passes (10 checks).
 - **The rerun.** `run` runs once more on the same inputs. The first run's `bounds.json` and `gates.json` are kept in `outputs/exh1/run1/`. The rerun's files must equal them in every field except the time stamp and the module sha; section 10 says whether they do.
+
+## 9.2 Amendment 2: kinds at every cut, and a fold rule that leaves something to train on
+
+Declared 1 Dec 2026 04:44 IST, after `run`'s results were read, so this is a choice made after the result. It changes no number of `run`.
+
+- **What happened.** In G the silhouette chooses k = 2: MultiHop-RAG alone against the other nine, stable in the bootstrap. Section 3's fold rule then gives one fold of nine sets, which would leave a single set to train on. As written, the rule is unusable.
+- **The new command, `kinds`.** For G, T and N at every k from 2 to 5 it records:
+  - the Ward groups;
+  - 1,000 bootstrap replicates at that k (seed 20261201 + k; columns resampled within families for G and T, questions within sets for N);
+  - each group's smallest within-group co-assignment.
+
+  A group is **stable** when that smallest value is at least 0.8; a group of one set is stable.
+- **The fold rule, replacing section 3's.** The folds are the G groups at the largest k at which every G group is stable. If no k qualifies, the folds are leave one graph out. The silhouette still picks the single description of section 10; the folds use the deepest cut the bootstrap supports.
+- **The module** is now sha256 prefix `3790fb583d5c10f9`; its self-test passes (10 checks). `run`'s outputs do not change, since `kinds` is a separate command. It writes `outputs/exh1/kinds.json`.
+

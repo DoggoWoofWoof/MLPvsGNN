@@ -831,6 +831,40 @@ def cmd_run(_a):
     return 0
 
 
+def cmd_kinds(_a):
+    """Amendment 2: every Ward cut k = 2..5 of G, T and N with its own 1,000 bootstrap replicates (seed SEED + k), each group's smallest
+    within-group co-assignment, and the folds: the largest k at which every G group of two or more sets has a smallest within-group
+    co-assignment of at least STABLE (a singleton is its own fold)."""
+    qids, ng, keys, comp, pool, gate = load_configs()
+    elig, alias, inel = dedupe_eligible(keys, comp, pool)
+    G, gcols, gfams = view_g()
+    T, tcols, tfams, tdrop = view_t()
+    N, ncols, nfams = need_view(comp, elig)
+    Gw = weighted(G, gfams)[0]
+    Tw = weighted(T, tfams)[0]
+    Nw = N * need_weights(nfams)
+    out = {}
+    for name, Xw, fn in (("G", Gw, boot_cols(G, gfams)), ("T", Tw, boot_cols(T, tfams)), ("N", Nw, boot_need(comp, elig, ncols, nfams))):
+        out[name] = {}
+        for k in KS:
+            rng = np.random.default_rng(SEED + k)
+            lab = ward(Xw, k)
+            co = coassign([fn(rng, k) for _ in range(BOOT)])
+            grp = []
+            for c in sorted(set(lab.tolist())):
+                mem = [i for i in range(len(SETS)) if lab[i] == c]
+                mn = 1.0 if len(mem) == 1 else float(min(co[i, j] for i in mem for j in mem if i < j))
+                grp.append({"sets": [SETS[i] for i in mem], "min_within": mn, "stable": bool(len(mem) == 1 or mn >= STABLE - EPS)})
+            out[name][str(k)] = {"groups": grp, "all_stable": all(g["stable"] for g in grp), "silhouette": silhouette(squareform(pdist(Xw)), lab)}
+            log(f"{name} k {k}: " + "; ".join(f"{'+'.join(s[:5] for s in g['sets'])} {g['min_within']:.2f}" for g in grp))
+    ks = [k for k in KS if out["G"][str(k)]["all_stable"]]
+    fk = max(ks) if ks else None
+    folds = [g["sets"] for g in out["G"][str(fk)]["groups"]] if fk else [[s] for s in SETS]
+    log(f"folds from G: k {fk}: {folds}")
+    wjson(OUT / "kinds.json", {"stage": "EXH1 Amendment 2", "declared_in": DOC, "utc": utc(), "module_sha256_16": sha(), "views": out, "fold_k": fk, "folds": folds})
+    return 0
+
+
 def cmd_check(_a):
     """the input gates only (G-E0 to G-E4) and the shape of each view; prints no result."""
     qids, ng, keys, comp, pool, gate = load_configs()
@@ -934,8 +968,9 @@ def main():
     sp.add_parser("selftest")
     sp.add_parser("check")
     sp.add_parser("run")
+    sp.add_parser("kinds")
     a = ap.parse_args()
-    return {"selftest": cmd_selftest, "check": cmd_check, "run": cmd_run}[a.cmd](a)
+    return {"selftest": cmd_selftest, "check": cmd_check, "run": cmd_run, "kinds": cmd_kinds}[a.cmd](a)
 
 
 if __name__ == "__main__":
