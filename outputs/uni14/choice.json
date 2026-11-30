@@ -1,0 +1,459 @@
+{
+ "stage": "UNI14 choice",
+ "declared_in": "docs/UNI14_RELATION_SPLIT_IN_FEEDBACK.md",
+ "utc": "2026-11-30T23:51:33Z",
+ "choice": "u7n",
+ "variants": {
+  "u7n": {
+   "eligible": true,
+   "macro_ALL": 0.9487466124661246,
+   "macro_nodes": 2310.9,
+   "min_ALL": 0.8307291666666666,
+   "at_floor": 7,
+   "max_nodes": 2500.0
+  },
+  "u7nf": {
+   "eligible": true,
+   "macro_ALL": 0.9487466124661246,
+   "macro_nodes": 2310.9,
+   "min_ALL": 0.8307291666666666,
+   "at_floor": 7,
+   "max_nodes": 2500.0
+  },
+  "u7nE": {
+   "eligible": true,
+   "macro_ALL": 0.9482151930894309,
+   "macro_nodes": 2310.9,
+   "min_ALL": 0.8307291666666666,
+   "at_floor": 7,
+   "max_nodes": 2500.0
+  }
+ },
+ "differences_points": {
+  "u7nf-u7n": {
+   "2wiki": 0.0,
+   "hotpotqa": 0.0,
+   "metaqa": 0.0,
+   "multihoprag": 0.0,
+   "musique": 0.0,
+   "squad": 0.0,
+   "webqsp": 0.0,
+   "prime": 0.0,
+   "mag": 0.0,
+   "amazon": 0.0
+  },
+  "u7nE-u7n": {
+   "2wiki": 0.0,
+   "hotpotqa": 0.0,
+   "metaqa": 0.26,
+   "multihoprag": 0.0,
+   "musique": 0.0,
+   "squad": 0.0,
+   "webqsp": 0.0,
+   "prime": -0.27,
+   "mag": -0.26,
+   "amazon": -0.26
+  },
+  "u7nE-u7nf": {
+   "2wiki": 0.0,
+   "hotpotqa": 0.0,
+   "metaqa": 0.26,
+   "multihoprag": 0.0,
+   "musique": 0.0,
+   "squad": 0.0,
+   "webqsp": 0.0,
+   "prime": -0.27,
+   "mag": -0.26,
+   "amazon": -0.26
+  }
+ },
+ "dev": {
+  "2wiki": {
+   "u7n": {
+    "questions": 384,
+    "ALL": 0.9765625,
+    "golds_in_pool": 0.9903225806451613,
+    "mean_nodes": 2500.0
+   },
+   "u7nf": {
+    "questions": 384,
+    "ALL": 0.9765625,
+    "golds_in_pool": 0.9903225806451613,
+    "mean_nodes": 2500.0
+   },
+   "u7nE": {
+    "questions": 384,
+    "ALL": 0.9765625,
+    "golds_in_pool": 0.9903225806451613,
+    "mean_nodes": 2500.0
+   }
+  },
+  "hotpotqa": {
+   "u7n": {
+    "questions": 384,
+    "ALL": 0.9895833333333334,
+    "golds_in_pool": 0.9934895833333334,
+    "mean_nodes": 2500.0
+   },
+   "u7nf": {
+    "questions": 384,
+    "ALL": 0.9895833333333334,
+    "golds_in_pool": 0.9934895833333334,
+    "mean_nodes": 2500.0
+   },
+   "u7nE": {
+    "questions": 384,
+    "ALL": 0.9895833333333334,
+    "golds_in_pool": 0.9934895833333334,
+    "mean_nodes": 2500.0
+   }
+  },
+  "metaqa": {
+   "base": {
+    "questions": 384,
+    "ALL": 0.8151041666666666,
+    "golds_in_pool": 0.6594277835229231,
+    "mean_nodes": 2124.1380208333335
+   },
+   "u7n": {
+    "questions": 384,
+    "ALL": 0.9557291666666666,
+    "golds_in_pool": 0.9396759738021372,
+    "mean_nodes": 2500.0
+   },
+   "u7nf": {
+    "questions": 384,
+    "ALL": 0.9557291666666666,
+    "golds_in_pool": 0.9448466046190969,
+    "mean_nodes": 2500.0
+   },
+   "u7nE": {
+    "questions": 384,
+    "ALL": 0.9583333333333334,
+    "golds_in_pool": 0.9458807307824888,
+    "mean_nodes": 2500.0
+   },
+   "pE": {
+    "questions": 384,
+    "ALL": 0.8984375,
+    "golds_in_pool": 0.7842123405722164,
+    "mean_nodes": 2500.0
+   },
+   "pEf": {
+    "questions": 384,
+    "ALL": 0.9114583333333334,
+    "golds_in_pool": 0.8162702516373664,
+    "mean_nodes": 2500.0
+   },
+   "pEn": {
+    "questions": 384,
+    "ALL": 0.9192708333333334,
+    "golds_in_pool": 0.8827990348155809,
+    "mean_nodes": 2500.0
+   }
+  },
+  "multihoprag": {
+   "u7n": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   },
+   "u7nf": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   },
+   "u7nE": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   }
+  },
+  "musique": {
+   "u7n": {
+    "questions": 384,
+    "ALL": 0.8307291666666666,
+    "golds_in_pool": 0.93671875,
+    "mean_nodes": 2500.0
+   },
+   "u7nf": {
+    "questions": 384,
+    "ALL": 0.8307291666666666,
+    "golds_in_pool": 0.93671875,
+    "mean_nodes": 2500.0
+   },
+   "u7nE": {
+    "questions": 384,
+    "ALL": 0.8307291666666666,
+    "golds_in_pool": 0.93671875,
+    "mean_nodes": 2500.0
+   }
+  },
+  "squad": {
+   "u7n": {
+    "questions": 384,
+    "ALL": 0.9947916666666666,
+    "golds_in_pool": 0.9947916666666666,
+    "mean_nodes": 2500.0
+   },
+   "u7nf": {
+    "questions": 384,
+    "ALL": 0.9947916666666666,
+    "golds_in_pool": 0.9947916666666666,
+    "mean_nodes": 2500.0
+   },
+   "u7nE": {
+    "questions": 384,
+    "ALL": 0.9947916666666666,
+    "golds_in_pool": 0.9947916666666666,
+    "mean_nodes": 2500.0
+   }
+  },
+  "webqsp": {
+   "base": {
+    "questions": 384,
+    "ALL": 0.8697916666666666,
+    "golds_in_pool": 0.6382902298850575,
+    "mean_nodes": 2095.4661458333335
+   },
+   "u7n": {
+    "questions": 384,
+    "ALL": 0.9739583333333334,
+    "golds_in_pool": 0.7130028735632183,
+    "mean_nodes": 2500.0
+   },
+   "u7nf": {
+    "questions": 384,
+    "ALL": 0.9739583333333334,
+    "golds_in_pool": 0.7083333333333334,
+    "mean_nodes": 2500.0
+   },
+   "u7nE": {
+    "questions": 384,
+    "ALL": 0.9739583333333334,
+    "golds_in_pool": 0.7025862068965517,
+    "mean_nodes": 2500.0
+   },
+   "pE": {
+    "questions": 384,
+    "ALL": 0.890625,
+    "golds_in_pool": 0.6961206896551724,
+    "mean_nodes": 2500.0
+   },
+   "pEf": {
+    "questions": 384,
+    "ALL": 0.921875,
+    "golds_in_pool": 0.7076149425287356,
+    "mean_nodes": 2500.0
+   },
+   "pEn": {
+    "questions": 384,
+    "ALL": 0.9635416666666666,
+    "golds_in_pool": 0.6918103448275862,
+    "mean_nodes": 2500.0
+   }
+  },
+  "prime": {
+   "base": {
+    "questions": 369,
+    "ALL": 0.8563685636856369,
+    "golds_in_pool": 0.8838071693448702,
+    "mean_nodes": 2070.4471544715448
+   },
+   "u7n": {
+    "questions": 369,
+    "ALL": 0.94579945799458,
+    "golds_in_pool": 0.9480840543881335,
+    "mean_nodes": 2500.0
+   },
+   "u7nf": {
+    "questions": 369,
+    "ALL": 0.94579945799458,
+    "golds_in_pool": 0.9480840543881335,
+    "mean_nodes": 2500.0
+   },
+   "u7nE": {
+    "questions": 369,
+    "ALL": 0.943089430894309,
+    "golds_in_pool": 0.9468479604449939,
+    "mean_nodes": 2500.0
+   },
+   "pE": {
+    "questions": 369,
+    "ALL": 0.9105691056910569,
+    "golds_in_pool": 0.9159456118665018,
+    "mean_nodes": 2500.0
+   },
+   "pEf": {
+    "questions": 369,
+    "ALL": 0.9186991869918699,
+    "golds_in_pool": 0.92336217552534,
+    "mean_nodes": 2500.0
+   },
+   "pEn": {
+    "questions": 369,
+    "ALL": 0.943089430894309,
+    "golds_in_pool": 0.9357231149567367,
+    "mean_nodes": 2500.0
+   }
+  },
+  "mag": {
+   "base": {
+    "questions": 384,
+    "ALL": 0.9088541666666666,
+    "golds_in_pool": 0.9210526315789473,
+    "mean_nodes": 2041.7916666666667
+   },
+   "u7n": {
+    "questions": 384,
+    "ALL": 0.9635416666666666,
+    "golds_in_pool": 0.974624060150376,
+    "mean_nodes": 2500.0
+   },
+   "u7nf": {
+    "questions": 384,
+    "ALL": 0.9635416666666666,
+    "golds_in_pool": 0.974624060150376,
+    "mean_nodes": 2500.0
+   },
+   "u7nE": {
+    "questions": 384,
+    "ALL": 0.9609375,
+    "golds_in_pool": 0.9727443609022557,
+    "mean_nodes": 2500.0
+   },
+   "pE": {
+    "questions": 384,
+    "ALL": 0.9322916666666666,
+    "golds_in_pool": 0.9426691729323309,
+    "mean_nodes": 2500.0
+   },
+   "pEf": {
+    "questions": 384,
+    "ALL": 0.9453125,
+    "golds_in_pool": 0.9577067669172933,
+    "mean_nodes": 2500.0
+   },
+   "pEn": {
+    "questions": 384,
+    "ALL": 0.9479166666666666,
+    "golds_in_pool": 0.9558270676691729,
+    "mean_nodes": 2500.0
+   }
+  },
+  "amazon": {
+   "base": {
+    "questions": 384,
+    "ALL": 0.7942708333333334,
+    "golds_in_pool": 0.8932038834951457,
+    "mean_nodes": 2065.2239583333335
+   },
+   "u7n": {
+    "questions": 384,
+    "ALL": 0.8567708333333334,
+    "golds_in_pool": 0.9345937659683189,
+    "mean_nodes": 2500.0
+   },
+   "u7nf": {
+    "questions": 384,
+    "ALL": 0.8567708333333334,
+    "golds_in_pool": 0.9340827797649464,
+    "mean_nodes": 2500.0
+   },
+   "u7nE": {
+    "questions": 384,
+    "ALL": 0.8541666666666666,
+    "golds_in_pool": 0.9345937659683189,
+    "mean_nodes": 2500.0
+   },
+   "pE": {
+    "questions": 384,
+    "ALL": 0.7265625,
+    "golds_in_pool": 0.7981604496678589,
+    "mean_nodes": 2500.0
+   },
+   "pEf": {
+    "questions": 384,
+    "ALL": 0.71875,
+    "golds_in_pool": 0.797138477261114,
+    "mean_nodes": 2500.0
+   },
+   "pEn": {
+    "questions": 384,
+    "ALL": 0.7083333333333334,
+    "golds_in_pool": 0.7889626980071538,
+    "mean_nodes": 2500.0
+   }
+  }
+ },
+ "gates": {
+  "2wiki": {
+   "source": "uni13 (uni10)",
+   "types": 1,
+   "G-W1": true,
+   "G-V3": true
+  },
+  "hotpotqa": {
+   "source": "uni13 (uni10)",
+   "types": 1,
+   "G-W1": true,
+   "G-V3": true
+  },
+  "metaqa": {
+   "source": "uni14",
+   "types": 9,
+   "G-W1": true,
+   "G-R1": true,
+   "G-V3": true
+  },
+  "multihoprag": {
+   "source": "uni13 (uni10)",
+   "types": 0,
+   "G-W1": true,
+   "G-V3": true
+  },
+  "musique": {
+   "source": "uni13 (uni10)",
+   "types": 1,
+   "G-W1": true,
+   "G-V3": true
+  },
+  "squad": {
+   "source": "uni13 (uni10)",
+   "types": 1,
+   "G-W1": true,
+   "G-V3": true
+  },
+  "webqsp": {
+   "source": "uni14",
+   "types": 7058,
+   "G-W1": true,
+   "G-R1": true,
+   "G-V3": true
+  },
+  "prime": {
+   "source": "uni14",
+   "types": 18,
+   "G-W1": true,
+   "G-R1": true,
+   "G-V3": true
+  },
+  "mag": {
+   "source": "uni14",
+   "types": 4,
+   "G-W1": true,
+   "G-R1": true,
+   "G-V3": true
+  },
+  "amazon": {
+   "source": "uni14",
+   "types": 5,
+   "G-W1": true,
+   "G-R1": true,
+   "G-V3": true
+  }
+ }
+}

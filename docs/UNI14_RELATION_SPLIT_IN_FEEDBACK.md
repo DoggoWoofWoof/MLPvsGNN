@@ -90,3 +90,85 @@ If the choice is `u7n`, nothing more runs here; `u7n`'s held-out run is UNI13 Am
 - No row on the five one-type sets (G-L1).
 
 The host jobs queue behind UNI13 Amendment 2's held-out stream. Then `read` runs per typed set, then `choose`. All variants share one walk, one even PPR search, the question node scores, two relation split walks, the fed-back search E and the new search from Fn with its relation split walk, per question. No link is added, removed or changed here.
+
+## 7. Development results (read 01 Dec 2026, 05:22 IST)
+
+The three development chunks of the five typed sets ran through `zfastx.py run` (module sha256 prefix `144d67b6a44d8ef9`; MAG in three shards); then `read` per typed set and `choose`. The five one-type sets enter with UNI13's development row, UNI10's `u7` (G-L1).
+
+### 7.1 Gates
+
+- **G-L0** holds at every load on the five typed sets: every gate file records PASS for each load of UNI13's relation arrays and names. **G-L1**: 2Wiki 1, HotpotQA 1, MultiHop-RAG 0, MuSiQue 1, SQuAD 1 relation name(s); no row runs there.
+- **G-U0**, **G-F0**, **G-F1**, **G-Q0** and **G-Q1** hold on all 15 development chunks of the typed sets; every gate file says PASS. **G-D1** holds on every typed set (the screen stops at a failure).
+- **G-W1** and **G-R1** hold on every development question of the typed sets: the walk-alone column equals UNI1's `bfh3fu`, and `u7n` equals UNI13's recorded pools. **G-V3** holds on all ten sets.
+
+### 7.2 The choice
+
+| variant | eligible | macro ALL | macro nodes | largest set mean pool | min ALL | sets at 0.95 |
+| --- | --- | --- | --- | --- | --- | --- |
+| **`u7n`** | True | **94.87** | 2311 | 2,500 | 83.1 | 7 |
+| `u7nf` | True | 94.87 | 2311 | 2,500 | 83.1 | 7 |
+| `u7nE` | True | 94.82 | 2311 | 2,500 | 83.1 | 7 |
+
+The choice is **`u7n`**. At 0.95: `u7n` on 2Wiki, HotpotQA, MetaQA, MultiHop-RAG, SQuAD, WebQSP, MAG; `u7nf` on 2Wiki, HotpotQA, MetaQA, MultiHop-RAG, SQuAD, WebQSP, MAG; `u7nE` on 2Wiki, HotpotQA, MetaQA, MultiHop-RAG, SQuAD, WebQSP, MAG.
+
+### 7.3 Per typed set (development ALL in percent)
+
+| set | `base` | `u7n` | `u7nf` | `u7nf` - `u7n` | `u7nE` | `u7nE` - `u7n` | `u7nE` - `u7nf` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| MetaQA | 81.5 | 95.6 | 95.6 | +0.0 | 95.8 | +0.3 | +0.3 |
+| WebQSP | 87.0 | 97.4 | 97.4 | +0.0 | 97.4 | +0.0 | +0.0 |
+| Prime | 85.6 | 94.6 | 94.6 | +0.0 | 94.3 | -0.3 | -0.3 |
+| MAG | 90.9 | 96.4 | 96.4 | +0.0 | 96.1 | -0.3 | -0.3 |
+| Amazon | 79.4 | 85.7 | 85.7 | +0.0 | 85.4 | -0.3 | -0.3 |
+| one-type sets (2Wiki, HotpotQA, MultiHop-RAG, MuSiQue, SQuAD) | | | equal to `u7n` | +0.0 | equal to `u7n` | +0.0 | +0.0 |
+| **macro over ten** | | 94.87 | 94.87 | +0.00 | 94.82 | -0.05 | -0.05 |
+
+Mean pools: every fused variant holds 2,500 nodes per question on every typed set.
+
+### 7.4 The fed-back list alone (its first 2,500 nodes, development ALL in percent)
+
+| set | `pE` (E) | `pEf` (Ef) | `pEf` - `pE` | `pEn` (En) | `pEn` - `pEf` |
+| --- | --- | --- | --- | --- | --- |
+| MetaQA | 89.8 | 91.1 | +1.3 | 91.9 | +0.8 |
+| WebQSP | 89.1 | 92.2 | +3.1 | 96.4 | +4.2 |
+| Prime | 91.1 | 91.9 | +0.8 | 94.3 | +2.4 |
+| MAG | 93.2 | 94.5 | +1.3 | 94.8 | +0.3 |
+| Amazon | 72.7 | 71.9 | -0.8 | 70.8 | -1.0 |
+
+Questions whose new order differs: MetaQA Ef from E 382, En from Ef 384 of 384; WebQSP Ef from E 382, En from Ef 384 of 384; Prime Ef from E 369, En from Ef 369 of 369; MAG Ef from E 383, En from Ef 384 of 384; Amazon Ef from E 369, En from Ef 384 of 384.
+Questions whose fed-back search was cut (E, Ef): MetaQA 0, 0; WebQSP 0, 0; Prime 0, 0; MAG 376, 371; Amazon 0, 0.
+
+### 7.5 Seconds per development chunk
+
+| set | UNI13 s / chunk | UNI14 s / chunk | node scores | relation split walk | relation split of the rank walk | E | Ef | En | largest same-chunk ratio |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MetaQA | 35 | 45 | 1 | 3 | 2 | 2 | 2 | 4 | 1.45 |
+| WebQSP | 770 | 940 | 48 | 125 | 172 | 116 | 110 | 204 | 1.37 |
+| Prime | 240 | 329 | 3 | 36 | 89 | 13 | 13 | 73 | 1.47 |
+| MAG | 1662 | 2177 | 36 | 340 | 609 | 241 | 223 | 296 | 1.32 |
+| Amazon | 314 | 549 | 25 | 48 | 73 | 85 | 84 | 123 | 1.96 |
+
+### 7.6 Priors
+
+| prior | called | the number |
+| --- | --- | --- |
+| P1 the gates hold on every set | held | every gate holds (section 7.1) |
+| P2 Ef differs from E on at least 90% of the development questions of every typed set | held | lowest 96.1% (Amazon) |
+| P3 `u7nE` within 1.0 point of `u7n` on every typed set | held | from -0.3 (Prime) to +0.3 (MetaQA) |
+| P4 the choice is `u7nE` | not held | the choice is `u7n` |
+| P5 Prime reaches 0.95 under the choice | not held | 94.6 |
+| P6 `pEn` at least `pEf` on MetaQA, WebQSP and Prime | held | MetaQA +0.8, WebQSP +4.2, Prime +2.4 |
+| P7 on Amazon the choice at most 0.5 above `u7n` | held | +0.0 points |
+| P8 a chunk at most 1.3 times UNI13's same chunk on every typed set | not held | largest ratio 1.96 (Amazon) |
+
+Of the eight priors, 5 held and 3 did not.
+
+### 7.7 Reading
+
+The words below were chosen after the figures above were read. Nothing here is adopted.
+
+1. **The choice is `u7n`.** `u7nf` equals it on every set, to the question. `u7nE` differs on four typed sets by exactly one question each (MetaQA +1 of 384, Prime -1 of 369, MAG -1 of 384, Amazon -1 of 384), so its macro is 0.05 points below. The tie goes to the earlier variant under UNI1's rule. Nothing runs under UNI14's held-out step: `u7n`'s held-out read is UNI13 Amendment 2.
+2. **The fed-back list changes on almost every question and the fused pool's coverage does not.** Ef differs from E on 96.1% to 100% of the typed sets' development questions (Amazon 369 of 384, Prime 369 of 369), and En differs from Ef on all of them. Alone, En reads above E on four sets: MetaQA +2.08 points, WebQSP +7.29, Prime +3.25 and MAG +1.56; on Amazon it reads 1.82 points below. In the fused list of seven orders the same questions have all their golds inside the first 2,500 nodes with Ef as with E. That fits the other six lists already holding what a better E adds; the records here do not show it directly.
+3. **This is consistent with EXH1.** The census of the misses under `r4d` (LNK1) puts most of the missed golds of MuSiQue, Amazon, Prime, MAG and WebQSP in no list at all, and EXH1's ceilings show that no choice among recorded pools reaches them. A better order of one more list leaves the pool where it was, and UNI14 reads exactly that: 0.00 macro.
+4. **Three priors did not hold.** P4 (the choice is `u7nE`) and P5 (Prime reaches 0.95; it reads 94.58) follow from point 1. P8 did not hold: a chunk took up to 1.96 times UNI13's seconds on Amazon and 1.32 to 1.47 on the other four. Host load differed between the two runs, so the ratio is indicative; the extra lists cost time and moved the pool by one question at most.
+5. **Consequence.** The fed-back list E stays as UNI10 built it. UNI14 adds no link and no list to the line, and the configuration of record stays `u7n` (94.87 on development, seven sets at 0.95). Ef and En remain recorded lists that a learned stage may read as inputs; no rule uses them.
