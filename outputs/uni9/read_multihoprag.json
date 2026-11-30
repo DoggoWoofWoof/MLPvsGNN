@@ -2,9 +2,9 @@
  "stage": "UNI9 read",
  "declared_in": "docs/UNI9_QUESTION_WEIGHTED_WALK.md",
  "set": "multihoprag",
- "utc": "2026-11-30T10:09:33Z",
+ "utc": "2026-11-30T16:15:29Z",
  "G-W1": {
-  "questions": 384,
+  "questions": 1130,
   "equal": true
  },
  "G-R1": {
@@ -19,12 +19,17 @@
     "golds_in_pool": 1.0,
     "mean_nodes": 608.2083333333334
    },
-   "heldout": null,
-   "all": {
-    "questions": 384,
+   "heldout": {
+    "questions": 746,
     "ALL": 1.0,
     "golds_in_pool": 1.0,
-    "mean_nodes": 608.2083333333334
+    "mean_nodes": 608.2265415549598
+   },
+   "all": {
+    "questions": 1130,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 608.2203539823009
    }
   },
   "r4d": {
@@ -79,9 +84,14 @@
     "golds_in_pool": 1.0,
     "mean_nodes": 609.0
    },
-   "heldout": null,
+   "heldout": {
+    "questions": 746,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   },
    "all": {
-    "questions": 384,
+    "questions": 1130,
     "ALL": 1.0,
     "golds_in_pool": 1.0,
     "mean_nodes": 609.0

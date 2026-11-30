@@ -2,9 +2,9 @@
  "stage": "UNI9 read",
  "declared_in": "docs/UNI9_QUESTION_WEIGHTED_WALK.md",
  "set": "mag",
- "utc": "2026-11-30T10:10:07Z",
+ "utc": "2026-11-30T16:17:06Z",
  "G-W1": {
-  "questions": 384,
+  "questions": 2665,
   "equal": true
  },
  "G-R1": {
@@ -19,12 +19,17 @@
     "golds_in_pool": 0.9210526315789473,
     "mean_nodes": 2041.7916666666667
    },
-   "heldout": null,
+   "heldout": {
+    "questions": 2281,
+    "ALL": 0.9017974572555897,
+    "golds_in_pool": 0.9124324324324324,
+    "mean_nodes": 2040.4436650591845
+   },
    "all": {
-    "questions": 384,
-    "ALL": 0.9088541666666666,
-    "golds_in_pool": 0.9210526315789473,
-    "mean_nodes": 2041.7916666666667
+    "questions": 2665,
+    "ALL": 0.9028142589118199,
+    "golds_in_pool": 0.9136490250696379,
+    "mean_nodes": 2040.6378986866791
    }
   },
   "r4d": {
@@ -79,11 +84,16 @@
     "golds_in_pool": 0.956766917293233,
     "mean_nodes": 2500.0
    },
-   "heldout": null,
+   "heldout": {
+    "questions": 2281,
+    "ALL": 0.9487067075843928,
+    "golds_in_pool": 0.9544401544401544,
+    "mean_nodes": 2500.0
+   },
    "all": {
-    "questions": 384,
-    "ALL": 0.9453125,
-    "golds_in_pool": 0.956766917293233,
+    "questions": 2665,
+    "ALL": 0.9482176360225141,
+    "golds_in_pool": 0.9547685369412389,
     "mean_nodes": 2500.0
    }
   },

@@ -218,3 +218,55 @@ Nothing is adopted here: the read is the held-out figure of the development choi
 - **H4.** Against `r4d` the call is BELOW on MetaQA and on no other set.
 - **H5.** Against `r4d` the call is ABOVE on at least one of MuSiQue, Prime and Amazon.
 - **H6.** On the whole split `qrank` reaches 0.95 on at least four of the ten sets (development: four).
+
+## 9. Results of Amendment 1 (read 30 Nov 2026 21:49 IST)
+
+Every held-out chunk of the ten sets was run with `qrank` and the walk beside it (module sha256 prefix `6bf69591134ce6cf`, through `zfastx.py run`; MultiHop-RAG on the laptop), then `read` per set. Held-out = every chunk at a position after 0, 1, 2. `r4d` on the same questions is UNI6 Amendment 1's held-out record and `fm50` UNI7 Amendment 2's. The interval is the paired bootstrap over held-out questions of section 8 (the resampling of `zpl2g.paired`, 2,000 resamples, a generator seeded 20261130 for each set and each comparison); the call is the 1.0-point line of `zdrp2.gain_call`.
+
+### 9.1 Gates
+
+- **G-U0**, **G-F0**, **G-F1**, **G-Q0** and **G-Q1** hold on every held-out chunk of the ten sets: every held-out position is in the gate files (2Wiki 96, HotpotQA 55, MetaQA 74, MultiHop-RAG 6, MuSiQue 16, SQuAD 90, WebQSP 9, Prime 19, MAG 18, Amazon 10 chunks), every gate file says PASS, and no chunk entry carries a failure. G-Q0 checked 2Wiki 384, HotpotQA 220, MetaQA 296, MultiHop-RAG 24, MuSiQue 64, SQuAD 360, WebQSP 36, Prime 76, MAG 72, Amazon 40 questions.
+- **G-W1** holds on every question of the ten sets: the walk-alone column equals UNI1's recorded `bfh3fu`; on the held-out questions it also equals the walk column of UNI6's and UNI7's held-out records question by question. **G-R1** (the development `r4d` against UNI6's) still holds on every set.
+- Held-out questions whose first PPR search stopped at the cap: 2Wiki 0, HotpotQA 0, MetaQA 0, MultiHop-RAG 0, MuSiQue 0, SQuAD 0, WebQSP 0, Prime 0, MAG 3, Amazon 0.
+
+### 9.2 Held-out and whole split per set
+
+ALL in percent; differences in points on the held-out questions with their 95 percent intervals; mean pools are 2,500 for `r4d`, `fm50` and `qrank` except where a set has fewer nodes.
+
+| set | held-out questions | `base` | `r4d` | `fm50` | `qrank` | `qrank` - `r4d` [interval] | call | `qrank` - `fm50` [interval] | call | `qrank` - `base` [interval] | call | `qrank` development | whole split `qrank` |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2Wiki | 12,192 | 96.0 | 96.1 | 97.4 | 96.3 | +0.2 [+0.1, +0.3] | LEVEL | -1.2 [-1.4, -1.0] | LEVEL | +0.3 [+0.2, +0.4] | LEVEL | 97.4 | 96.3 |
+| HotpotQA | 7,021 | 98.5 | 98.8 | 99.0 | 99.0 | +0.2 [+0.1, +0.4] | LEVEL | -0.0 [-0.2, +0.1] | LEVEL | +0.5 [+0.3, +0.7] | LEVEL | 99.2 | 99.0 |
+| MetaQA | 9,401 | 81.6 | 92.2 | 92.2 | 88.7 | -3.5 [-3.9, -3.1] | BELOW | -3.5 [-3.9, -3.1] | BELOW | +7.1 [+6.6, +7.7] | ABOVE | 88.0 | 88.7 |
+| MultiHop-RAG | 746 | 100.0 | 100.0 | 100.0 | 100.0 | +0.0 [+0.0, +0.0] | LEVEL | +0.0 [+0.0, +0.0] | LEVEL | +0.0 [+0.0, +0.0] | LEVEL | 100.0 | 100.0 |
+| MuSiQue | 2,033 | 83.1 | 85.9 | 85.6 | 87.0 | +1.1 [+0.5, +1.7] | LEVEL | +1.4 [+0.7, +2.0] | LEVEL | +3.9 [+3.1, +4.8] | ABOVE | 84.1 | 86.6 |
+| SQuAD | 11,489 | 99.5 | 99.6 | 99.5 | 99.6 | +0.0 [+0.0, +0.1] | LEVEL | +0.1 [+0.0, +0.2] | LEVEL | +0.2 [+0.1, +0.3] | LEVEL | 99.7 | 99.6 |
+| WebQSP | 1,119 | 85.8 | 89.7 | 90.3 | 90.3 | +0.6 [-0.3, +1.6] | LEVEL | +0.1 [-0.9, +1.1] | LEVEL | +4.6 [+3.2, +5.9] | ABOVE | 91.7 | 90.7 |
+| Prime | 2,432 | 83.7 | 86.8 | 88.0 | 88.6 | +1.9 [+1.2, +2.6] | ABOVE | +0.6 [-0.1, +1.3] | LEVEL | +4.9 [+4.1, +5.9] | ABOVE | 91.3 | 89.0 |
+| MAG | 2,281 | 90.2 | 95.9 | 96.1 | 94.9 | -1.1 [-1.7, -0.4] | LEVEL | -1.3 [-2.0, -0.6] | LEVEL | +4.7 [+3.8, +5.6] | ABOVE | 94.5 | 94.8 |
+| Amazon | 1,258 | 75.6 | 83.3 | 82.8 | 84.0 | +0.7 [+0.1, +1.4] | LEVEL | +1.3 [+0.3, +2.1] | LEVEL | +8.4 [+6.8, +9.9] | ABOVE | 88.5 | 85.1 |
+| **macro** | | 89.38 | 92.83 | 93.11 | 92.85 | +0.02 | | -0.26 | | +3.47 | | 93.46 | 92.97 |
+
+Sets at 0.95 with `qrank` on the whole split: 4 (2Wiki, HotpotQA, MultiHop-RAG, SQuAD).
+
+### 9.3 Priors
+
+| prior | called | the number |
+| --- | --- | --- |
+| H1 gates hold on every held-out chunk of the ten sets | held | section 9.1 |
+| H2 held-out macro of `qrank` above `r4d`'s | held | 92.85 against 92.83 (+0.02 points; development +0.32) |
+| H3 held-out macro of `qrank` within 1.0 point of its development macro (93.46) | held | 92.85 (-0.61 points) |
+| H4 against `r4d` BELOW on MetaQA and on no other set | held | BELOW on MetaQA; MetaQA -3.5 [-3.9, -3.1] |
+| H5 against `r4d` ABOVE on at least one of MuSiQue, Prime and Amazon | held | MuSiQue LEVEL +1.1; Prime ABOVE +1.9; Amazon LEVEL +0.7 |
+| H6 on the whole split `qrank` reaches 0.95 on at least four sets | held | 4 sets |
+
+Of the six priors, 6 held and 0 did not.
+
+### 9.4 Reading
+
+- **The development gain does not carry as a macro.** `qrank` reads 92.85 held-out against `r4d`'s 92.83 on the same questions (+0.02; development +0.32), and 0.26 below UNI7's `fm50` (93.11). It falls 0.61 points from its development macro, more than `r4d` (0.31) or `fm50` (0.37). H2 holds only by 0.02 points.
+- **The crowded sets keep their gains.** Prime is ABOVE `r4d` (+1.9 [+1.2, +2.6]); MuSiQue (+1.1), Amazon (+0.7) and WebQSP (+0.6) are positive but LEVEL. Against `fm50`, `qrank` is ahead on MuSiQue (+1.4) and Amazon (+1.3). This fits LNK1's reading (not measured here): these are the sets where the even split starves the golds on long rows (CROWDED), and the rank split keeps the walk's mass on question-near neighbours.
+- **Two sets pay for it.** MetaQA is BELOW, as predicted (-3.5 [-3.9, -3.1]): as on development, where every weighting lowered it and the even B list alone held 95.1. MAG reads -1.1 [-1.7, -0.4] against `r4d` (LEVEL by the line) and drops to 94.8 on the whole split, so `qrank` reaches 0.95 on four sets where `r4d` and `fm50` reach five.
+- **`qrank` and `fm50` lift different sets.** `fm50` is ahead on 2Wiki (by 1.2; the interval's upper end sits at the line, so the call is LEVEL) and on MAG (by 1.3); `qrank` is ahead on MuSiQue and Amazon. Neither covers the other, which is the case UNI10 tests with one fusion of both kinds of list (`u7`, `qf50`).
+- **All six priors held**, H2 by the narrowest margin.
+- Nothing is adopted. The held-out reads so far, macro ALL over the ten sets on the same 49,972 questions: `fm50` 93.11, UNI8's full switch 93.05, `qrank` 92.85, `r4d` 92.83, the walk alone 89.38.
