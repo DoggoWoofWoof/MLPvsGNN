@@ -1,0 +1,242 @@
+{
+ "stage": "UNI1 gates",
+ "declared_in": "docs/UNI1_UNIVERSAL_CELL_AND_REACH.md",
+ "set": "2wiki",
+ "variants": [
+  "bfh3fu"
+ ],
+ "shard": [
+  0,
+  3
+ ],
+ "chunks": {
+  "10": {
+   "position": 3,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 396.3
+  },
+  "65": {
+   "position": 6,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 399.7
+  },
+  "46": {
+   "position": 9,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 501.1
+  },
+  "15": {
+   "position": 12,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 435.6
+  },
+  "66": {
+   "position": 15,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 589.1
+  },
+  "42": {
+   "position": 18,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 528.4
+  },
+  "30": {
+   "position": 21,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 458.2
+  },
+  "52": {
+   "position": 24,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 445.5
+  },
+  "21": {
+   "position": 27,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 371.1
+  },
+  "77": {
+   "position": 30,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 214.3
+  },
+  "13": {
+   "position": 33,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 121.5
+  },
+  "81": {
+   "position": 36,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 132.3
+  },
+  "85": {
+   "position": 39,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 144.6
+  },
+  "6": {
+   "position": 42,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 150.2
+  },
+  "22": {
+   "position": 45,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 118.0
+  },
+  "0": {
+   "position": 48,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 106.4
+  },
+  "19": {
+   "position": 51,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 101.5
+  },
+  "91": {
+   "position": 54,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 89.7
+  },
+  "8": {
+   "position": 57,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 95.6
+  },
+  "87": {
+   "position": 60,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 101.2
+  },
+  "49": {
+   "position": 63,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 99.9
+  },
+  "27": {
+   "position": 66,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 103.9
+  },
+  "50": {
+   "position": 69,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 99.6
+  },
+  "64": {
+   "position": 72,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 109.9
+  },
+  "59": {
+   "position": 75,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 133.3
+  },
+  "38": {
+   "position": 78,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 134.6
+  },
+  "78": {
+   "position": 81,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 138.1
+  },
+  "63": {
+   "position": 84,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 119.4
+  },
+  "73": {
+   "position": 87,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 120.2
+  },
+  "80": {
+   "position": 90,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 122.7
+  },
+  "14": {
+   "position": 93,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 125.4
+  },
+  "72": {
+   "position": 96,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 131.6
+  }
+ },
+ "positions": [
+  3,
+  6,
+  9,
+  12,
+  15,
+  18,
+  21,
+  24,
+  27,
+  30,
+  33,
+  36,
+  39,
+  42,
+  45,
+  48,
+  51,
+  54,
+  57,
+  60,
+  63,
+  66,
+  69,
+  72,
+  75,
+  78,
+  81,
+  84,
+  87,
+  90,
+  93,
+  96
+ ],
+ "verdict": "PASS",
+ "utc": "2026-11-28T23:38:49Z"
+}

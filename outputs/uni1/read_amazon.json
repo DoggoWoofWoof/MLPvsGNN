@@ -1,0 +1,531 @@
+{
+ "stage": "UNI1 read",
+ "declared_in": "docs/UNI1_UNIVERSAL_CELL_AND_REACH.md",
+ "set": "amazon",
+ "utc": "2026-11-29T00:35:09Z",
+ "variants": {
+  "c25h2": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.6848958333333334,
+    "golds_in_pool": 0.8150229943791517,
+    "mean_nodes": 901.0677083333334
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.6848958333333334,
+    "golds_in_pool": 0.8150229943791517,
+    "mean_nodes": 901.0677083333334
+   }
+  },
+  "c25h3": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.7421875,
+    "golds_in_pool": 0.8722534491568728,
+    "mean_nodes": 2058.4348958333335
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.7421875,
+    "golds_in_pool": 0.8722534491568728,
+    "mean_nodes": 2058.4348958333335
+   }
+  },
+  "c100h2": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.734375,
+    "golds_in_pool": 0.8461931527848748,
+    "mean_nodes": 1605.40625
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.734375,
+    "golds_in_pool": 0.8461931527848748,
+    "mean_nodes": 1605.40625
+   }
+  },
+  "bfh2vr": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.7552083333333334,
+    "golds_in_pool": 0.8661216147164027,
+    "mean_nodes": 2009.7604166666667
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.7552083333333334,
+    "golds_in_pool": 0.8661216147164027,
+    "mean_nodes": 2009.7604166666667
+   }
+  },
+  "bfh2rr": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.7526041666666666,
+    "golds_in_pool": 0.8656106285130302,
+    "mean_nodes": 2009.7604166666667
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.7526041666666666,
+    "golds_in_pool": 0.8656106285130302,
+    "mean_nodes": 2009.7604166666667
+   }
+  },
+  "bfh2fu": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.7526041666666666,
+    "golds_in_pool": 0.8656106285130302,
+    "mean_nodes": 2009.7604166666667
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.7526041666666666,
+    "golds_in_pool": 0.8656106285130302,
+    "mean_nodes": 2009.7604166666667
+   }
+  },
+  "bfh3vr": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.796875,
+    "golds_in_pool": 0.8967807869187532,
+    "mean_nodes": 2066.5208333333335
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.796875,
+    "golds_in_pool": 0.8967807869187532,
+    "mean_nodes": 2066.5208333333335
+   }
+  },
+  "bfh3fu": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.7942708333333334,
+    "golds_in_pool": 0.8932038834951457,
+    "mean_nodes": 2065.2239583333335
+   },
+   "heldout": {
+    "questions": 1258,
+    "ALL": 0.7559618441971383,
+    "golds_in_pool": 0.8725729900762261,
+    "mean_nodes": 2069.8783783783783
+   },
+   "all": {
+    "questions": 1642,
+    "ALL": 0.7649208282582217,
+    "golds_in_pool": 0.877104377104377,
+    "mean_nodes": 2068.789890377588
+   }
+  },
+  "c25h2_rl": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.6640625,
+    "golds_in_pool": 0.8002043944813491,
+    "mean_nodes": 887.2578125
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.6640625,
+    "golds_in_pool": 0.8002043944813491,
+    "mean_nodes": 887.2578125
+   }
+  },
+  "c25h3_rl": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.7135416666666666,
+    "golds_in_pool": 0.8421052631578947,
+    "mean_nodes": 2057.6979166666665
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.7135416666666666,
+    "golds_in_pool": 0.8421052631578947,
+    "mean_nodes": 2057.6979166666665
+   }
+  },
+  "c100h2_rl": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.6640625,
+    "golds_in_pool": 0.8002043944813491,
+    "mean_nodes": 887.2578125
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.6640625,
+    "golds_in_pool": 0.8002043944813491,
+    "mean_nodes": 887.2578125
+   }
+  },
+  "bfh2vr_rl": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.6640625,
+    "golds_in_pool": 0.8002043944813491,
+    "mean_nodes": 887.2578125
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.6640625,
+    "golds_in_pool": 0.8002043944813491,
+    "mean_nodes": 887.2578125
+   }
+  },
+  "bfh2rr_rl": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.6640625,
+    "golds_in_pool": 0.8002043944813491,
+    "mean_nodes": 887.2578125
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.6640625,
+    "golds_in_pool": 0.8002043944813491,
+    "mean_nodes": 887.2578125
+   }
+  },
+  "bfh2fu_rl": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.6640625,
+    "golds_in_pool": 0.8002043944813491,
+    "mean_nodes": 887.2578125
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.6640625,
+    "golds_in_pool": 0.8002043944813491,
+    "mean_nodes": 887.2578125
+   }
+  },
+  "bfh3vr_rl": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.7161458333333334,
+    "golds_in_pool": 0.8451711803781298,
+    "mean_nodes": 2057.6041666666665
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.7161458333333334,
+    "golds_in_pool": 0.8451711803781298,
+    "mean_nodes": 2057.6041666666665
+   }
+  },
+  "bfh3fu_rl": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.7135416666666666,
+    "golds_in_pool": 0.8441492079713848,
+    "mean_nodes": 2057.4505208333335
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.7135416666666666,
+    "golds_in_pool": 0.8441492079713848,
+    "mean_nodes": 2057.4505208333335
+   }
+  },
+  "c25h2_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.8177083333333334,
+    "golds_in_pool": 0.9151762902401636,
+    "mean_nodes": 1428.9166666666667
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.8177083333333334,
+    "golds_in_pool": 0.9151762902401636,
+    "mean_nodes": 1428.9166666666667
+   }
+  },
+  "c25h3_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.8489583333333334,
+    "golds_in_pool": 0.9366377107818089,
+    "mean_nodes": 2442.4036458333335
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.8489583333333334,
+    "golds_in_pool": 0.9366377107818089,
+    "mean_nodes": 2442.4036458333335
+   }
+  },
+  "c100h2_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.8411458333333334,
+    "golds_in_pool": 0.9253960143076136,
+    "mean_nodes": 2073.6223958333335
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.8411458333333334,
+    "golds_in_pool": 0.9253960143076136,
+    "mean_nodes": 2073.6223958333335
+   }
+  },
+  "bfh2vr_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.859375,
+    "golds_in_pool": 0.9320388349514563,
+    "mean_nodes": 2439.5416666666665
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.859375,
+    "golds_in_pool": 0.9320388349514563,
+    "mean_nodes": 2439.5416666666665
+   }
+  },
+  "bfh2rr_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.8567708333333334,
+    "golds_in_pool": 0.9315278487480838,
+    "mean_nodes": 2439.5416666666665
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.8567708333333334,
+    "golds_in_pool": 0.9315278487480838,
+    "mean_nodes": 2439.5416666666665
+   }
+  },
+  "bfh2fu_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.8567708333333334,
+    "golds_in_pool": 0.9315278487480838,
+    "mean_nodes": 2439.6901041666665
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.8567708333333334,
+    "golds_in_pool": 0.9315278487480838,
+    "mean_nodes": 2439.6901041666665
+   }
+  },
+  "bfh3vr_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.8723958333333334,
+    "golds_in_pool": 0.9432805314256515,
+    "mean_nodes": 2371.3723958333335
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.8723958333333334,
+    "golds_in_pool": 0.9432805314256515,
+    "mean_nodes": 2371.3723958333335
+   }
+  },
+  "bfh3fu_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.8645833333333334,
+    "golds_in_pool": 0.9391926417986715,
+    "mean_nodes": 2367.8463541666665
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.8645833333333334,
+    "golds_in_pool": 0.9391926417986715,
+    "mean_nodes": 2367.8463541666665
+   }
+  },
+  "c25h2_rl_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.7994791666666666,
+    "golds_in_pool": 0.9075114971895759,
+    "mean_nodes": 1445.8671875
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.7994791666666666,
+    "golds_in_pool": 0.9075114971895759,
+    "mean_nodes": 1445.8671875
+   }
+  },
+  "c25h3_rl_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.8255208333333334,
+    "golds_in_pool": 0.9238630556974962,
+    "mean_nodes": 2519.1640625
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.8255208333333334,
+    "golds_in_pool": 0.9238630556974962,
+    "mean_nodes": 2519.1640625
+   }
+  },
+  "c100h2_rl_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.7994791666666666,
+    "golds_in_pool": 0.9075114971895759,
+    "mean_nodes": 1445.8671875
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.7994791666666666,
+    "golds_in_pool": 0.9075114971895759,
+    "mean_nodes": 1445.8671875
+   }
+  },
+  "bfh2vr_rl_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.7994791666666666,
+    "golds_in_pool": 0.9075114971895759,
+    "mean_nodes": 1445.8671875
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.7994791666666666,
+    "golds_in_pool": 0.9075114971895759,
+    "mean_nodes": 1445.8671875
+   }
+  },
+  "bfh2rr_rl_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.7994791666666666,
+    "golds_in_pool": 0.9075114971895759,
+    "mean_nodes": 1445.8671875
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.7994791666666666,
+    "golds_in_pool": 0.9075114971895759,
+    "mean_nodes": 1445.8671875
+   }
+  },
+  "bfh2fu_rl_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.7994791666666666,
+    "golds_in_pool": 0.9075114971895759,
+    "mean_nodes": 1445.8671875
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.7994791666666666,
+    "golds_in_pool": 0.9075114971895759,
+    "mean_nodes": 1445.8671875
+   }
+  },
+  "bfh3vr_rl_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.8307291666666666,
+    "golds_in_pool": 0.9269289729177312,
+    "mean_nodes": 2517.0026041666665
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.8307291666666666,
+    "golds_in_pool": 0.9269289729177312,
+    "mean_nodes": 2517.0026041666665
+   }
+  },
+  "bfh3fu_rl_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 0.828125,
+    "golds_in_pool": 0.9259070005109862,
+    "mean_nodes": 2516.546875
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 0.828125,
+    "golds_in_pool": 0.9259070005109862,
+    "mean_nodes": 2516.546875
+   }
+  }
+ },
+ "reach": {
+  "dev": {
+   "questions": 384,
+   "golds": 1957,
+   "searched_hops": 5,
+   "head": 0.7537046499744506,
+   "cut_questions": 0,
+   "golds_within_0": 0.7537046499744506,
+   "complete_within_0": 0.5755208333333334,
+   "golds_within_1": 0.7956055186509964,
+   "complete_within_1": 0.6692708333333334,
+   "golds_within_2": 0.9509453244762391,
+   "complete_within_2": 0.875,
+   "golds_within_3": 0.9841594276954522,
+   "complete_within_3": 0.9453125,
+   "golds_within_4": 0.9974450689831375,
+   "complete_within_4": 0.9895833333333334,
+   "golds_within_5": 0.9989780275932549,
+   "complete_within_5": 0.9947916666666666,
+   "not_reached": 0.0010219724067450642
+  },
+  "all": {
+   "questions": 1642,
+   "golds": 8910,
+   "searched_hops": 3,
+   "head": 0.722334455667789,
+   "cut_questions": 0,
+   "golds_within_0": 0.722334455667789,
+   "complete_within_0": 0.5633373934226553,
+   "golds_within_1": 0.764983164983165,
+   "complete_within_1": 0.6498172959805115,
+   "golds_within_2": 0.9419753086419753,
+   "complete_within_2": 0.8623629719853837,
+   "golds_within_3": 0.9831649831649831,
+   "complete_within_3": 0.940925700365408,
+   "not_reached": 0.01683501683501687
+  }
+ }
+}

@@ -1,0 +1,535 @@
+{
+ "stage": "UNI1 read",
+ "declared_in": "docs/UNI1_UNIVERSAL_CELL_AND_REACH.md",
+ "set": "multihoprag",
+ "utc": "2026-11-29T00:34:27Z",
+ "variants": {
+  "c25h2": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 215.7265625
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 215.7265625
+   }
+  },
+  "c25h3": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 281.078125
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 281.078125
+   }
+  },
+  "c100h2": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 603.6692708333334
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 603.6692708333334
+   }
+  },
+  "bfh2vr": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 607.8697916666666
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 607.8697916666666
+   }
+  },
+  "bfh2rr": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 607.8697916666666
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 607.8697916666666
+   }
+  },
+  "bfh2fu": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 607.8697916666666
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 607.8697916666666
+   }
+  },
+  "bfh3vr": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 608.2083333333334
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 608.2083333333334
+   }
+  },
+  "bfh3fu": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 608.2083333333334
+   },
+   "heldout": {
+    "questions": 746,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 608.2265415549598
+   },
+   "all": {
+    "questions": 1130,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 608.2203539823009
+   }
+  },
+  "c25h2_rl": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 233.82552083333334
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 233.82552083333334
+   }
+  },
+  "c25h3_rl": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 301.7552083333333
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 301.7552083333333
+   }
+  },
+  "c100h2_rl": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 233.82552083333334
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 233.82552083333334
+   }
+  },
+  "bfh2vr_rl": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 233.82552083333334
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 233.82552083333334
+   }
+  },
+  "bfh2rr_rl": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 233.82552083333334
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 233.82552083333334
+   }
+  },
+  "bfh2fu_rl": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 233.82552083333334
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 233.82552083333334
+   }
+  },
+  "bfh3vr_rl": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 301.7552083333333
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 301.7552083333333
+   }
+  },
+  "bfh3fu_rl": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 301.7552083333333
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 301.7552083333333
+   }
+  },
+  "c25h2_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   }
+  },
+  "c25h3_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   }
+  },
+  "c100h2_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   }
+  },
+  "bfh2vr_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   }
+  },
+  "bfh2rr_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   }
+  },
+  "bfh2fu_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   }
+  },
+  "bfh3vr_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   }
+  },
+  "bfh3fu_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   }
+  },
+  "c25h2_rl_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   }
+  },
+  "c25h3_rl_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   }
+  },
+  "c100h2_rl_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   }
+  },
+  "bfh2vr_rl_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   }
+  },
+  "bfh2rr_rl_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   }
+  },
+  "bfh2fu_rl_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   }
+  },
+  "bfh3vr_rl_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   }
+  },
+  "bfh3fu_rl_w800": {
+   "dev": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   },
+   "heldout": null,
+   "all": {
+    "questions": 384,
+    "ALL": 1.0,
+    "golds_in_pool": 1.0,
+    "mean_nodes": 609.0
+   }
+  }
+ },
+ "reach": {
+  "dev": {
+   "questions": 384,
+   "golds": 1010,
+   "searched_hops": 5,
+   "head": 1.0,
+   "cut_questions": 0,
+   "golds_within_0": 1.0,
+   "complete_within_0": 1.0,
+   "golds_within_1": 1.0,
+   "complete_within_1": 1.0,
+   "golds_within_2": 1.0,
+   "complete_within_2": 1.0,
+   "golds_within_3": 1.0,
+   "complete_within_3": 1.0,
+   "golds_within_4": 1.0,
+   "complete_within_4": 1.0,
+   "golds_within_5": 1.0,
+   "complete_within_5": 1.0,
+   "not_reached": 0.0
+  },
+  "all": {
+   "questions": 1130,
+   "golds": 2985,
+   "searched_hops": 5,
+   "head": 1.0,
+   "cut_questions": 0,
+   "golds_within_0": 1.0,
+   "complete_within_0": 1.0,
+   "golds_within_1": 1.0,
+   "complete_within_1": 1.0,
+   "golds_within_2": 1.0,
+   "complete_within_2": 1.0,
+   "golds_within_3": 1.0,
+   "complete_within_3": 1.0,
+   "golds_within_4": 1.0,
+   "complete_within_4": 1.0,
+   "golds_within_5": 1.0,
+   "complete_within_5": 1.0,
+   "not_reached": 0.0
+  }
+ }
+}

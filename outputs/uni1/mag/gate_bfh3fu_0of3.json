@@ -1,0 +1,60 @@
+{
+ "stage": "UNI1 gates",
+ "declared_in": "docs/UNI1_UNIVERSAL_CELL_AND_REACH.md",
+ "set": "mag",
+ "variants": [
+  "bfh3fu"
+ ],
+ "shard": [
+  0,
+  3
+ ],
+ "chunks": {
+  "18": {
+   "position": 3,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 366.5
+  },
+  "7": {
+   "position": 6,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 341.1
+  },
+  "5": {
+   "position": 9,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 422.3
+  },
+  "3": {
+   "position": 12,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 362.0
+  },
+  "0": {
+   "position": 15,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 433.1
+  },
+  "20": {
+   "position": 18,
+   "questions": 105,
+   "G-U0": [],
+   "seconds": 397.8
+  }
+ },
+ "positions": [
+  3,
+  6,
+  9,
+  12,
+  15,
+  18
+ ],
+ "verdict": "PASS",
+ "utc": "2026-11-28T22:03:59Z"
+}

@@ -1,0 +1,151 @@
+{
+ "stage": "UNI1 gates",
+ "declared_in": "docs/UNI1_UNIVERSAL_CELL_AND_REACH.md",
+ "set": "hotpotqa",
+ "variants": [
+  "bfh3fu"
+ ],
+ "shard": [
+  0,
+  3
+ ],
+ "chunks": {
+  "2": {
+   "position": 3,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 248.6
+  },
+  "53": {
+   "position": 6,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 260.5
+  },
+  "35": {
+   "position": 9,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 243.2
+  },
+  "52": {
+   "position": 12,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 301.1
+  },
+  "4": {
+   "position": 15,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 286.4
+  },
+  "18": {
+   "position": 18,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 270.3
+  },
+  "21": {
+   "position": 21,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 329.1
+  },
+  "42": {
+   "position": 24,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 344.6
+  },
+  "10": {
+   "position": 27,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 326.2
+  },
+  "56": {
+   "position": 30,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 355.4
+  },
+  "15": {
+   "position": 33,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 268.2
+  },
+  "40": {
+   "position": 36,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 289.9
+  },
+  "29": {
+   "position": 39,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 245.3
+  },
+  "14": {
+   "position": 42,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 232.4
+  },
+  "12": {
+   "position": 45,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 81.7
+  },
+  "20": {
+   "position": 48,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 88.3
+  },
+  "49": {
+   "position": 51,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 94.3
+  },
+  "13": {
+   "position": 54,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 88.6
+  },
+  "41": {
+   "position": 57,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 73.0
+  }
+ },
+ "positions": [
+  3,
+  6,
+  9,
+  12,
+  15,
+  18,
+  21,
+  24,
+  27,
+  30,
+  33,
+  36,
+  39,
+  42,
+  45,
+  48,
+  51,
+  54,
+  57
+ ],
+ "verdict": "PASS",
+ "utc": "2026-11-28T23:06:00Z"
+}

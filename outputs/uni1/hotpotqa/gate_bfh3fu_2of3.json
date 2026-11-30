@@ -1,0 +1,144 @@
+{
+ "stage": "UNI1 gates",
+ "declared_in": "docs/UNI1_UNIVERSAL_CELL_AND_REACH.md",
+ "set": "hotpotqa",
+ "variants": [
+  "bfh3fu"
+ ],
+ "shard": [
+  2,
+  3
+ ],
+ "chunks": {
+  "36": {
+   "position": 5,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 235.7
+  },
+  "50": {
+   "position": 8,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 268.0
+  },
+  "44": {
+   "position": 11,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 256.1
+  },
+  "11": {
+   "position": 14,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 298.0
+  },
+  "47": {
+   "position": 17,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 299.5
+  },
+  "32": {
+   "position": 20,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 283.7
+  },
+  "46": {
+   "position": 23,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 368.1
+  },
+  "26": {
+   "position": 26,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 346.2
+  },
+  "45": {
+   "position": 29,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 302.9
+  },
+  "23": {
+   "position": 32,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 325.8
+  },
+  "55": {
+   "position": 35,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 286.6
+  },
+  "1": {
+   "position": 38,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 271.2
+  },
+  "30": {
+   "position": 41,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 268.2
+  },
+  "9": {
+   "position": 44,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 226.4
+  },
+  "6": {
+   "position": 47,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 84.3
+  },
+  "31": {
+   "position": 50,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 86.8
+  },
+  "34": {
+   "position": 53,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 92.4
+  },
+  "19": {
+   "position": 56,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 85.5
+  }
+ },
+ "positions": [
+  5,
+  8,
+  11,
+  14,
+  17,
+  20,
+  23,
+  26,
+  29,
+  32,
+  35,
+  38,
+  41,
+  44,
+  47,
+  50,
+  53,
+  56
+ ],
+ "verdict": "PASS",
+ "utc": "2026-11-28T23:04:43Z"
+}

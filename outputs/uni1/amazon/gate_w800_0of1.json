@@ -1,0 +1,54 @@
+{
+ "stage": "UNI1 gates",
+ "declared_in": "docs/UNI1_UNIVERSAL_CELL_AND_REACH.md",
+ "set": "amazon",
+ "variants": [
+  "c25h2_w800",
+  "c25h3_w800",
+  "c100h2_w800",
+  "bfh2vr_w800",
+  "bfh2rr_w800",
+  "bfh2fu_w800",
+  "bfh3vr_w800",
+  "bfh3fu_w800",
+  "c25h2_rl_w800",
+  "c25h3_rl_w800",
+  "c100h2_rl_w800",
+  "bfh2vr_rl_w800",
+  "bfh2rr_rl_w800",
+  "bfh2fu_rl_w800",
+  "bfh3vr_rl_w800",
+  "bfh3fu_rl_w800"
+ ],
+ "shard": [
+  0,
+  1
+ ],
+ "chunks": {
+  "7": {
+   "position": 0,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 548.3
+  },
+  "11": {
+   "position": 1,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 464.6
+  },
+  "5": {
+   "position": 2,
+   "questions": 128,
+   "G-U0": [],
+   "seconds": 586.2
+  }
+ },
+ "positions": [
+  0,
+  1,
+  2
+ ],
+ "verdict": "PASS",
+ "utc": "2026-11-28T22:04:24Z"
+}
