@@ -199,3 +199,54 @@ Relay breaks at 10:51 and 11:19 ended the `rx exec` streams. Some host processes
 The held-out streams that stopped are started again as detached jobs (`rx run`) through `outputs/mp_unified/zfastx.py run` (5811c36c). It swaps `zuni3.expand` and `zuni3.scores` for versions that give the same result bit for bit; UNI7's Amendment 1 lists the checks. The first 24 calls of every stream are compared with `zuni3`'s own and stop on a difference. Chunks already written are skipped, and the module, the variant, the gates and the read are unchanged. The streams still running under `zuni3`'s own functions finish as they are.
 
 Before the read, every set's gate files are checked against its chunk files: one gate entry for every chunk file, and every position done. Two processes wrote some of these files at once, so a chunk whose entry is missing is computed again.
+
+## 10. Results of Amendment 1 (read 30 Nov 2026 15:54 IST)
+
+Every held-out chunk of the ten sets was run (module sha256 prefix `7f5d82501aca7ab5`; MultiHop-RAG on the laptop), then `read` per set. Held-out = every chunk at a position after 0, 1, 2. The interval is the paired bootstrap over held-out questions of section 8 (the resampling of `zpl2g.paired`, 2,000 resamples, a generator seeded 20261128 for each set); the call is the 1.0-point line of `zdrp2.gain_call`.
+
+### 10.1 Gates
+
+- **G-U0**, **G-F0** and **G-F1** hold on every held-out chunk of the ten sets: every held-out position is in the gate files (2Wiki 96, HotpotQA 55, MetaQA 74, MultiHop-RAG 6, MuSiQue 16, SQuAD 90, WebQSP 9, Prime 19, MAG 18, Amazon 10 chunks), and no chunk entry carries a failure.
+- **G-W1** holds on every question of the ten sets (development and held-out): the walk-alone column equals UNI1's recorded `bfh3fu` (golds and nodes), and the held-out ALL of `base` equals UNI1's held-out figure (section 10 of UNI1) on every set.
+- Held-out questions whose PPR search stopped at the 40-million-entry cap: 2Wiki 0, HotpotQA 0, MetaQA 0, MultiHop-RAG 0, MuSiQue 0, SQuAD 0, WebQSP 0, Prime 0, MAG 3, Amazon 0.
+
+### 10.2 Held-out and whole split per set
+
+ALL in percent; difference = `r4d` minus `base` on the held-out questions, in points, with its 95 percent interval; mean pool in nodes.
+
+| set | held-out questions | `base` | `r4d` | difference | interval | call | `base` nodes | `r4d` nodes | `r4d` development | whole split `base` | whole split `r4d` |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2Wiki | 12,192 | 96.0 | 96.1 | +0.1 | [+0.0, +0.3] | LEVEL | 2,127 | 2,500 | 97.4 | 96.0 | 96.2 |
+| HotpotQA | 7,021 | 98.5 | 98.8 | +0.3 | [+0.1, +0.4] | LEVEL | 2,125 | 2,500 | 98.7 | 98.5 | 98.8 |
+| MetaQA | 9,401 | 81.6 | 92.2 | +10.6 | [+10.1, +11.3] | ABOVE | 2,126 | 2,500 | 91.4 | 81.6 | 92.2 |
+| MultiHop-RAG | 746 | 100.0 | 100.0 | +0.0 | [+0.0, +0.0] | LEVEL | 608 | 609 | 100.0 | 100.0 | 100.0 |
+| MuSiQue | 2,033 | 83.1 | 85.9 | +2.8 | [+2.1, +3.6] | ABOVE | 2,046 | 2,500 | 82.3 | 82.4 | 85.3 |
+| SQuAD | 11,489 | 99.5 | 99.6 | +0.2 | [+0.1, +0.2] | LEVEL | 2,028 | 2,497 | 99.5 | 99.5 | 99.6 |
+| WebQSP | 1,119 | 85.8 | 89.7 | +3.9 | [+2.6, +5.3] | ABOVE | 2,099 | 2,500 | 91.1 | 86.1 | 90.1 |
+| Prime | 2,432 | 83.7 | 86.8 | +3.1 | [+2.3, +3.9] | ABOVE | 2,070 | 2,499 | 89.4 | 83.9 | 87.1 |
+| MAG | 2,281 | 90.2 | 95.9 | +5.7 | [+4.8, +6.8] | ABOVE | 2,040 | 2,500 | 95.1 | 90.3 | 95.8 |
+| Amazon | 1,258 | 75.6 | 83.3 | +7.7 | [+6.2, +9.3] | ABOVE | 2,070 | 2,500 | 86.5 | 76.5 | 84.0 |
+| **macro** | | 89.38 | 92.83 | +3.45 | | | 1,934 | 2,310 | 93.14 | 89.47 | 92.90 |
+
+Sets at 0.95 with `r4d`: on the whole split 5 (2Wiki, HotpotQA, MultiHop-RAG, SQuAD, MAG); on the held-out questions 5 (2Wiki, HotpotQA, MultiHop-RAG, SQuAD, MAG). With `base` on the whole split: 4 (2Wiki, HotpotQA, MultiHop-RAG, SQuAD).
+
+Development against held-out for `r4d`, in points (held-out minus development): 2Wiki -1.3, HotpotQA +0.1, MetaQA +0.8, MultiHop-RAG +0.0, MuSiQue +3.6, SQuAD +0.1, WebQSP -1.4, Prime -2.7, MAG +0.9, Amazon -3.2; more than 1.5 points apart on 3 sets (MuSiQue, Prime, Amazon).
+
+### 10.3 Priors
+
+| prior | called | the number |
+| --- | --- | --- |
+| B1 gates hold on every held-out chunk of the ten sets | held | section 10.1 |
+| B2 held-out macro of `r4d` at least 2.5 points above `base`'s | held | 92.83 against 89.38 (+3.45 points) |
+| B3 held-out macro of `r4d` within 1.0 point of its development macro (93.14) | held | 92.83 (-0.31 points) |
+| B4 on the whole split `r4d` reaches 0.95 on at least five sets | held | 5 sets |
+| B5 the call is ABOVE on at least four sets and BELOW on none | held | ABOVE on 6 (MetaQA, MuSiQue, WebQSP, Prime, MAG, Amazon), LEVEL on 4, BELOW on 0 |
+
+Of the five priors, 5 held and 0 did not.
+
+### 10.4 Reading
+
+- **The development choice carries to the held-out questions.** `r4d`'s held-out macro ALL is 92.83, 0.31 points below its development macro (93.14) and 3.45 points above the walk alone (89.38). The call is ABOVE on six sets and BELOW on none. The pools are the same size as on development (2,310 nodes on average).
+- **Five sets reach 0.95 on the whole split:** 2Wiki, HotpotQA, MultiHop-RAG, SQuAD and MAG. Five stay below: MetaQA 92.2, WebQSP 90.1, Prime 87.1, MuSiQue 85.3 and Amazon 84.0. These five are the sets where LNK1 found the misses CROWDED (MuSiQue, WebQSP, Prime, Amazon) or ORDER (MetaQA).
+- **Three chunks of development are a noisy read on the small sets.** Development and held-out differ by more than 1.5 points on MuSiQue (+3.6), Prime (−2.7) and Amazon (−3.2), as UNI1 section 10 found for `bfh3fu`. A per-set development difference of 2 points or so on these sets is within that noise. The macro over ten sets moved by 0.31 points.
+- These held-out files are the `r4d` side of the paired reads of UNI7 Amendment 2 (`fm50`) and UNI9 Amendment 1 (`qrank`).

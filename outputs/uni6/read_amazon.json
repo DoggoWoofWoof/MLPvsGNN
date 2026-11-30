@@ -2,9 +2,9 @@
  "stage": "UNI6 read",
  "declared_in": "docs/UNI6_FUSION_COST_CURVE.md",
  "set": "amazon",
- "utc": "2026-11-29T00:42:21Z",
+ "utc": "2026-11-30T10:23:32Z",
  "G-W1": {
-  "questions": 384,
+  "questions": 1642,
   "equal": true
  },
  "variants": {
@@ -15,12 +15,17 @@
     "golds_in_pool": 0.8932038834951457,
     "mean_nodes": 2065.2239583333335
    },
-   "heldout": null,
+   "heldout": {
+    "questions": 1258,
+    "ALL": 0.7559618441971383,
+    "golds_in_pool": 0.8725729900762261,
+    "mean_nodes": 2069.8783783783783
+   },
    "all": {
-    "questions": 384,
-    "ALL": 0.7942708333333334,
-    "golds_in_pool": 0.8932038834951457,
-    "mean_nodes": 2065.2239583333335
+    "questions": 1642,
+    "ALL": 0.7649208282582217,
+    "golds_in_pool": 0.877104377104377,
+    "mean_nodes": 2068.789890377588
    }
   },
   "r3x": {
@@ -90,12 +95,17 @@
     "golds_in_pool": 0.9361267245784364,
     "mean_nodes": 2496.2578125
    },
-   "heldout": null,
+   "heldout": {
+    "questions": 1258,
+    "ALL": 0.8330683624801272,
+    "golds_in_pool": 0.9216165683877463,
+    "mean_nodes": 2500.0
+   },
    "all": {
-    "questions": 384,
-    "ALL": 0.8645833333333334,
-    "golds_in_pool": 0.9361267245784364,
-    "mean_nodes": 2496.2578125
+    "questions": 1642,
+    "ALL": 0.8404384896467723,
+    "golds_in_pool": 0.9248035914702581,
+    "mean_nodes": 2499.1248477466506
    }
   },
   "r3n1000": {
