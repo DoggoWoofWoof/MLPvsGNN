@@ -93,3 +93,128 @@ The result is written to `outputs/uni9/choice.json`. If the choice is `r4d`, not
 - MultiHop-RAG: on the laptop.
 
 The streams run beside UNI6 Amendment 1's MAG held-out stream and UNI7 Amendment 2's held-out streams. Then `read` runs per set, then `choose`. All variants share one walk, one even PPR search and three weighted searches per question. No link is changed here.
+
+## 7. Results
+
+Read 15:40 IST, after the development screens of all ten sets (MultiHop-RAG on the laptop), `read` per set and `choose` (`outputs/uni9/choice.json`; module sha256 prefix `6bf69591134ce6cf`). Development = three chunks of 128 questions per set (384; Prime 369), 3,825 questions.
+
+**Gates.** All hold:
+- G-U0, G-F0, G-F1 and G-Q1 on every chunk of every set;
+- G-Q0 on the first four questions of each of the 32 chunks, with no question differing;
+- G-W1 and G-R1 on all 3,825 questions (the walk alone equals UNI1's `bfh3fu`, and `r4d` equals UNI6's, question by question);
+- G-V3 and G-D1 on all ten sets.
+
+**The choice is `qrank`:** macro ALL 93.46 against `r4d`'s 93.14 (+0.32 points), at the same 2,311 nodes. It reaches 0.95 on four sets against `r4d`'s five, because MAG falls from 95.1 to 94.5. It is level with UNI7's `fm50` (93.48), the reference.
+
+Development ALL (percent of questions with every gold in the pool) and mean pool; in brackets the difference from `r4d` in points:
+
+| set | `base` | `r4d` | `qlin` | `qexp` | `qrank` | best − `r4d` | `fm50` (UNI7, reference) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2Wiki | 97.1 @2126 | 97.4 @2500 | 97.4 (+0.0) | 97.4 (+0.0) | 97.4 (+0.0) | qlin +0.0 | 97.9 |
+| HotpotQA | 97.9 @2122 | 98.7 @2500 | 99.0 (+0.3) | 99.0 (+0.3) | 99.2 (+0.5) | qrank +0.5 | 99.2 |
+| MetaQA | 81.5 @2124 | 91.4 @2500 | 91.7 (+0.3) | 81.5 (-9.9) | 88.0 (-3.4) | qlin +0.3 | 91.4 |
+| MultiHop-RAG | 100.0 @608 | 100.0 @609 | 100.0 (+0.0) | 100.0 (+0.0) | 100.0 (+0.0) | qlin +0.0 | 100.0 |
+| MuSiQue | 78.6 @2042 | 82.3 @2500 | 82.6 (+0.3) | 84.4 (+2.1) | 84.1 (+1.8) | qexp +2.1 | 82.3 |
+| SQuAD | 99.5 @2036 | 99.5 @2500 | 99.5 (+0.0) | 99.5 (+0.0) | 99.7 (+0.3) | qrank +0.3 | 99.5 |
+| WebQSP | 87.0 @2095 | 91.1 @2500 | 91.7 (+0.5) | 91.7 (+0.5) | 91.7 (+0.5) | qlin +0.5 | 92.7 |
+| Prime | 85.6 @2070 | 89.4 @2500 | 89.7 (+0.3) | 90.8 (+1.4) | 91.3 (+1.9) | qrank +1.9 | 90.8 |
+| MAG | 90.9 @2042 | 95.1 @2500 | 95.1 (+0.0) | 94.3 (-0.8) | 94.5 (-0.5) | qlin +0.0 | 95.6 |
+| Amazon | 79.4 @2065 | 86.5 @2496 | 86.7 (+0.3) | 88.8 (+2.3) | 88.5 (+2.1) | qexp +2.3 | 85.4 |
+| **macro** | 89.76 | **93.14** @2311 | **93.32** @2311 | **92.72** @2311 | **93.46** @2311 | | 93.48 |
+
+The choice table (UNI1 section 4's rule; the four `pB` rows are walk-alone reads, not candidates):
+
+| variant | eligible | macro ALL | macro nodes | min ALL | sets at 0.95 |
+| --- | --- | --- | --- | --- | --- |
+| `r4d` | True | 93.14 | 2311 | 82.3 | 5 |
+| `qlin` | True | 93.32 | 2311 | 82.6 | 5 |
+| `qexp` | True | 92.72 | 2311 | 81.5 | 4 |
+| `qrank` | True | 93.46 | 2311 | 84.1 | 4 |
+| `pB` | True | 86.72 | 2310 | 53.6 | 3 |
+| `pBlin` | True | 87.35 | 2310 | 55.5 | 3 |
+| `pBexp` | True | 89.00 | 2310 | 65.9 | 2 |
+| `pBrank` | True | 91.24 | 2310 | 74.2 | 4 |
+
+The PPR order alone, first 2,500 nodes; in brackets the difference from the even split `pB`:
+
+| set | `pB` | `pBlin` | `pBexp` | `pBrank` |
+| --- | --- | --- | --- | --- |
+| 2Wiki | 92.4 @2500 | 92.4 (+0.0) | 92.4 (+0.0) | 93.8 (+1.3) |
+| HotpotQA | 95.3 @2500 | 95.8 (+0.5) | 97.1 (+1.8) | 97.9 (+2.6) |
+| MetaQA | 95.1 @2500 | 95.1 (+0.0) | 83.9 (-11.2) | 91.1 (-3.9) |
+| MultiHop-RAG | 100.0 @608 | 100.0 (+0.0) | 100.0 (+0.0) | 100.0 (+0.0) |
+| MuSiQue | 53.6 @2500 | 55.5 (+1.8) | 65.9 (+12.2) | 74.2 (+20.6) |
+| SQuAD | 90.6 @2500 | 91.7 (+1.0) | 94.8 (+4.2) | 95.3 (+4.7) |
+| WebQSP | 91.7 @2500 | 92.7 (+1.0) | 93.5 (+1.8) | 93.0 (+1.3) |
+| Prime | 87.8 @2500 | 88.3 (+0.5) | 90.8 (+3.0) | 91.1 (+3.3) |
+| MAG | 91.1 @2500 | 91.7 (+0.5) | 93.5 (+2.3) | 95.3 (+4.2) |
+| Amazon | 69.5 @2494 | 70.3 (+0.8) | 78.1 (+8.6) | 80.7 (+11.2) |
+
+Seconds per development chunk (MultiHop-RAG on the laptop):
+
+| set | UNI6 s / chunk | UNI9 s / chunk | node scores | weighted walks | ratio |
+| --- | --- | --- | --- | --- | --- |
+| 2Wiki | 738 | 1412 | 192 | 813 | 1.91 |
+| HotpotQA | 514 | 904 | 162 | 497 | 1.76 |
+| MetaQA | 56 | 37 | 1 | 4 | 0.66 |
+| MultiHop-RAG | 4 | 13 | 0 | 2 | 3.31 |
+| MuSiQue | 483 | 223 | 3 | 76 | 0.46 |
+| SQuAD | 201 | 93 | 1 | 16 | 0.47 |
+| WebQSP | 724 | 998 | 82 | 600 | 1.38 |
+| Prime | 511 | 210 | 4 | 81 | 0.41 |
+| MAG | 1446 | 2888 | 63 | 1764 | 2.00 |
+| Amazon | 403 | 377 | 30 | 208 | 0.94 |
+
+**What the weighting does.**
+- **On the walk alone, it is the largest single lift of the parameter-free stage.** The PPR order with the rank split (`pBrank`) holds every gold of 91.24 percent of questions against 86.72 for the even split, at the same nodes. The lift is large on the crowded sets: MuSiQue +20.6 points (53.6 to 74.2) and Amazon +11.2, then SQuAD +4.7, MAG +4.2, Prime +3.3, HotpotQA +2.6 and 2Wiki +1.3. LNK1 found the golds reachable but starved of mass; sending a row's mass toward the entries nearest the question feeds them.
+- **In the fusion, most of that lift is already there.** The walk's order (A) ranks its expansion by cosine to the question, and the dense list (C) is the question's nearest nodes. So the weighted PPR orders mostly re-rank golds that A or C already hold. The fused gain is 0.32 points of macro ALL against 4.52 on the walk alone. On the crowded sets it is still clear: MuSiQue +1.8, Prime +1.9, Amazon +2.1, WebQSP +0.5.
+- **MetaQA goes the other way.** Its even PPR order alone holds more (95.1) than the fused `r4d` (91.4). Every weighting lowers it: −3.9 with the rank split and −11.2 with the exponential split, and −3.4 and −9.9 once fused. MetaQA's nodes are short entity names (UNI8: the fewest words per node, beside WebQSP). The reading, not tested here: an answer entity's name shares few words with the question, so a split by similarity moves mass away from the answers. MAG loses 0.5 points fused, though its walk alone gains 4.2.
+- **The rank split beats the other two in the fusion.** Its weights fall as 1/r, so the first entry of a row of L gets at most L times the last one's share. The exponential split concentrates far more sharply, which helps the walk alone on the text sets (MuSiQue +12.2) but costs MetaQA 11.2 points. The linear split is too flat to move much (+0.63 macro alone).
+- **`qrank` and `fm50` lift different sets.** They reach the same macro by different routes. `fm50` lifts 2Wiki, WebQSP and MAG (+0.5, +1.6 and +0.5 points over `r4d`), where `qrank` gives 0.0, +0.5 and −0.5. `qrank` lifts MuSiQue and Amazon (+1.8 and +2.1), where `fm50` gives 0.0 and −1.1. Both lift Prime (+1.9 and +1.4).
+- **Cost.** A development chunk took 0.41 to 2.0 times UNI6's development seconds on the host sets; UNI6's development chunks ran before `zfastx`. The three weighted walks are 55 to 61 percent of a chunk on 2Wiki, HotpotQA, WebQSP and MAG; the node scores take at most 18 percent (HotpotQA).
+
+**Priors.**
+
+| prior | held? | the reading |
+| --- | --- | --- |
+| Q1 gates hold on all ten sets | held | see above |
+| Q2 the choice is a weighted variant | held | `qrank` |
+| Q3 the choice is ≥ 0.5 points above `r4d` | not held | +0.32 |
+| Q4 the choice is above `r4d` on ≥ 3 of the 4 crowded sets | held | 4 of 4 (MuSiQue +1.8, WebQSP +0.5, Prime +1.9, Amazon +2.1) |
+| Q5 MetaQA within 1 point of `r4d` | not held | −3.4 |
+| Q6 `qexp` above `qlin` (macro) | not held | 92.72 against 93.32 |
+| Q7 `pBexp` above `pB` on ≥ 7 sets | held | 7 |
+| Q8 a chunk ≤ 3x UNI6's seconds on every host set | held | at most 2.0 (MAG) |
+
+Five of eight held. The weighted split lifts all four crowded sets in the fusion, but it is not the 0.5-point step Q3 asked for: A and C already carry the question, and it costs MetaQA.
+
+## 8. Amendment 1 (30 Nov 2026 15:42 IST, declared after the choice of section 7 and before any held-out chunk): the held-out run of `qrank`
+
+Section 4 puts the held-out run of a chosen variant other than `r4d` in an amendment declared after the choice; this is it. The module is unchanged (sha256 prefix `6bf69591134ce6cf`), and so are the variant, the lists, the constants and the gates.
+
+**Rows.** `zuni9.py screen --only qrank --chunks 0` runs on every set through `zfastx.py run` (5811c36c), on every chunk outside the development positions 0, 1, 2. It computes the walk alone (`base`) beside `qrank`, which needs the even walk and the rank split only. The rows are sharded by chunk position:
+- on the host: 2Wiki six shards, MAG five, HotpotQA four, SQuAD two, and MetaQA, MuSiQue, WebQSP, Prime and Amazon one each;
+- MultiHop-RAG on the laptop.
+
+The chunk files go to `outputs/uni9/<set>/scr_qrank_c*.npz`, the gate files to `gate_qrank_*.json`.
+
+**Gates.** G-U0, G-F0, G-F1, G-Q0 and G-Q1 on every held-out chunk (the screen stops at the first failure); G-W1 on every held-out question (the walk-alone column against UNI1's recorded whole-split `bfh3fu`).
+
+**Read.**
+- Per set: `read` gives ALL and the mean pool of `base` and `qrank` on the held-out questions and on the whole split.
+- Per set on the held-out questions, three paired differences, on the same questions:
+  - `qrank` minus `r4d`, with `r4d` from UNI6 Amendment 1's held-out chunk files;
+  - `qrank` minus `fm50`, with `fm50` from UNI7 Amendment 2's held-out chunk files, once they are complete;
+  - `qrank` minus `base`.
+- Each difference gets an interval: a paired bootstrap over questions, by the formula of `zpl2g.paired`, with 2,000 resamples from a generator seeded 20261130 for each set. Each also gets the call of the 1.0-point line (`zdrp2.gain_call`): ABOVE when the lower end is above +1.0 point, BELOW when the upper end is below −1.0 point, else LEVEL.
+- Over the ten sets: the macro held-out ALL of `base`, `r4d`, `fm50` and `qrank`, and the number of sets at 0.95 on the whole split.
+
+Nothing is adopted here: the read is the held-out figure of the development choice.
+
+**Priors (written before any held-out row of `qrank`).**
+- **H1.** G-U0, G-F0, G-F1, G-Q0, G-Q1 and G-W1 hold on every held-out chunk of the ten sets.
+- **H2.** The held-out macro ALL of `qrank` is above the held-out macro ALL of `r4d` (development: +0.32 points).
+- **H3.** The held-out macro ALL of `qrank` is within 1.0 point of its development macro ALL (93.46).
+- **H4.** Against `r4d` the call is BELOW on MetaQA and on no other set.
+- **H5.** Against `r4d` the call is ABOVE on at least one of MuSiQue, Prime and Amazon.
+- **H6.** On the whole split `qrank` reaches 0.95 on at least four of the ten sets (development: four).
