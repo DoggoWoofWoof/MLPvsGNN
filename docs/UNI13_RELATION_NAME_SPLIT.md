@@ -121,3 +121,52 @@ If the choice is `u7`, nothing more runs here. If it is `u7n`, its held-out run 
   - WebQSP 10 GB, Amazon 6, Prime 3 and MetaQA 3: `u13d-<set>`, one job each. These are UNI10's and UNI12's measured peaks plus the relation arrays.
 
 The host jobs queue behind UNI10's held-out stream and UNI12's development rows. Then `read` runs per typed set, then `choose`. All variants share one walk, one even PPR search, the question node scores, the rank walk, two relation split walks and one fed-back search per question. No link is added, removed or changed here.
+
+## 7. Amendment 1: entries without a relation (1 Dec 2026, 03:04 IST)
+
+Written after G-L0 stopped the STaRK rows, before any STaRK chunk ran. MetaQA's development rows had finished and WebQSP's were running; none of their numbers had been read.
+
+**What stopped.** G-L0 failed on Prime, Amazon and MAG, in the `names` job (`u13n`) and in every STaRK screen job, before any chunk. The structural store built from the STaRK layout has more entries than the package's structural edge file gives:
+
+| set | entries built from the edge file | store entries | S pairs in the layout | R pairs in the layout |
+| --- | --- | --- | --- | --- |
+| Prime | 8,099,284 | 8,153,684 | 4,049,642 | 27,200 |
+| Amazon | 9,443,802 | 11,698,656 | 4,721,794 | 1,127,534 |
+| MAG | 39,802,116 | 45,941,766 | 19,901,058 | 3,069,825 |
+
+**Why.** A read-only host check (no question read) found the following:
+- The STaRK layout (`zstk3.py layout`) puts two kinds of pair in the structural store. Label 0 marks the S links. Label 1 marks the R rule links (`W2_S`), which the link rules added between two S hops; dedup is S > R.
+- On all three sets, the edge file's pairs without self-loops equal the layout's S pairs exactly, and none of them is an R pair.
+- Amazon's edge file also holds 221 self-loop edges, which give 214 self entries. The layout leaves them out, as it leaves out every self pair.
+- The R rule links carry no relation of the package, so the declared rule gives them no type. The seven sets' structural stores hold only edge-file pairs: G-L0 passed there as declared.
+
+**The amended rule.** One function for all ten sets, as before.
+- **An entry without a relation.** A structural entry that carries no relation of the package keeps its base weight b(e), as the ner entries do. On the STaRK sets these are the R rule links; on the seven sets there are none.
+- **The split.** S is now the row's structural entries that carry a relation. P_S, the types present, pi(r) and P_r are taken over these entries only; everything else in section 2 is unchanged. A row whose entries with a relation carry one type, or which has at most one such entry, is the base split.
+- **G-L0, amended.** When the arrays are built:
+  - every entry built from the edge file is a store entry, except a node's entry with itself that the store does not hold, which is dropped;
+  - the built entries take the store's order;
+  - a store entry that the edge file does not give must be an R rule link of the STaRK layout (label 1, in either direction), and it carries no relation;
+  - on the seven sets the store must equal the built entries, as declared.
+  
+  The load checks are unchanged. The record adds the self entries dropped and the entries without a relation.
+- **Reading the layout.** A STaRK set reads only the layout's structural keys and labels, with the `layout.npz` sha256 checked against its record. It is the same store as `zstk3.read_layout` gives, without loading the ner and knn tables.
+
+**What stands.** On MetaQA and WebQSP every store entry carries a relation, so the amended step equals the declared one bit for bit (self-test). MetaQA's finished development rows, WebQSP's running ones and their relation arrays (built and checked under the declared G-L0) stand as they are.
+
+**Code** (`zuni13.py`, amended; sha256 prefix `58898468871c7796`; self-test PASS on the laptop, 25 checks of its own after `zuni10.py`'s):
+- `align_rels` places the built entries on the store's entries; `layout_struct` reads the layout's structural keys.
+- The step skips entries without a relation when it splits. The declared step is kept as `_rstep_declared_py`, for the self-test only.
+- A `rels` command builds the relation arrays without encoding names; the names records written by `u13n` are kept.
+- The self-test adds checks:
+  - the amended step against the plain reference, with entries without a relation;
+  - the amended step equals the declared step bit for bit when every entry carries a relation;
+  - a worked row with one rule link;
+  - G-L0's new cases: self entries dropped, rule links accepted, any other store entry or stray built entry failing, and the seven-set mode failing on any store entry the edge file lacks.
+
+**Rows.**
+- `u13r`: `zuni13.py rels --set prime --set amazon --set mag` on the host CPU env, 2 CPUs and 10 GB. It is submitted before the screens and builds under the lock; a screen that finds the lock held waits.
+- STaRK screens: `u13d-prime2`, `u13d-amazon2` and `u13d-mag2-0` to `u13d-mag2-2`, with the declared memory.
+- MetaQA and WebQSP: nothing reruns.
+
+**Priors.** P1's clause on the STaRK stores did not hold as declared, and the read reports it as not held. P2 to P8 are unchanged and are read under the amended rule.

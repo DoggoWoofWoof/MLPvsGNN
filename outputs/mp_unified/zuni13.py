@@ -25,11 +25,17 @@ alpha 0.15 and 0.05; Bnq, Dnq = the relation split of UNI9's question rank walk.
 (recomputed, G-R1 against UNI10); nr4 = A Bn C Dn; nqrank = A Bnq C Dnq; u7n = A Bn Bnq C Dn Dnq E (u7 with each split order replaced by
 its relation split; E unchanged); walk-alone reads pB, pBrank (G-R2 against UNI9), pBn, pBnq (the first 2,500 nodes of one list).
 The choice is between u7 and u7n (UNI1's rule, a tie to u7). Nothing here names a dataset.
+Amendment 1 (the page's section 7): a structural entry that carries no relation of the package (on the STaRK sets the R rule links the layout
+puts in the structural store with label 1; on the seven sets none) keeps b(e) as the ner entries do; S, P_S, the types, pi and P_r are taken
+over the structural entries that carry a relation. G-L0: the built entries are placed on the store's entries (a self entry the store does not
+hold is dropped); a store entry the edge file does not give must be a rule link of the STaRK layout; on the seven sets the store must equal
+the built entries. The declared step is kept as _rstep_declared_py for the self-test (equal bit for bit when every entry carries a relation).
 Imports zbrg1.py, zdrp1.py, zgst1.py, zpl2g.py, zpl3g.py, zpl5g.py, zuni1.py, zuni3.py, zuni4.py, zuni6.py, zuni7.py, zuni9.py, zuni10.py,
 zuni11.py and zworld.py (none edited); `names` also imports zenc.py, zenc3.py and zenc3v.py (none edited).
 
     python -E -P -B outputs/mp_unified/zuni13.py selftest
     python -B outputs/mp_unified/zuni13.py names --set S [--set S ...]                      (the host CPU env for sets with two or more names)
+    python -B outputs/mp_unified/zuni13.py rels  --set S [--set S ...]                      (Amendment 1: the relation arrays only, names kept)
     python outputs/host_ops/pylib_run.py outputs/mp_unified/zfastx.py run outputs/mp_unified/zuni13.py screen --ds D | --kb K [--chunks N] [--shard I/K] [--only VARIANT] --host
     python -E -P -B outputs/mp_unified/zuni13.py read   --ds D | --kb K
     python -E -P -B outputs/mp_unified/zuni13.py choose
@@ -195,16 +201,52 @@ def light_store(s):
         from types import SimpleNamespace
         if not (T3.kb_dir(s) / "layout.json").is_file():
             return None, "no layout on this machine"
-        tab, _lay = T3.read_layout(s)
+        keys, _lab = layout_struct(s)
         n = int(WD.load(PKG[s]).n)
-        sa, sb = T3.struct_arrays(tab["structural_keys"], n)
-        del tab
+        sa, sb = T3.struct_arrays(keys, n)
+        del keys, _lab
         return M3A.FamilyCSR(SimpleNamespace(n_nodes=n, src=sa, dst=sb, weight=None), REL_STORE), "built from the layout"
     for p in (P2.CSR_DIR / f"{s}_{REL_STORE}.npz", P2.M3B_CSR / f"{s}_{REL_STORE}.npz"):
         if p.is_file():
             with np.load(p) as z:
                 return P2.CSR(z["indptr"], z["col"]), f"read from {p.parent.name}/{p.name}"
     return None, "no cached store on this machine"
+
+
+def layout_struct(kb):
+    """Amendment 1: (keys, labels) of a STaRK set's structural store as its layout holds it (label 0 = S, 1 = R rule links), read from the
+    layout zstk3.read_layout reads (record PASS, layout.npz sha256 checked) without loading its ner and knn tables."""
+    import zstk3 as T3
+    rec = rjson(T3.kb_dir(kb) / "layout.json")
+    if rec.get("verdict") != "PASS":
+        stop(f"{kb}: the layout record is not PASS")
+    p = T3.kb_dir(kb) / "layout.npz"
+    if P2.sha256_file(p) != rec["layout_npz_sha256"]:
+        stop(f"{kb}: layout.npz is not its record's")
+    with np.load(p) as z:
+        return z["struct_key"], z["struct_label"]
+
+
+def cmd_rels(a):
+    """Amendment 1: the relation arrays of sets whose names records exist, built where the store is at hand (no name is encoded)."""
+    for s in a.set:
+        if s not in SETS:
+            stop(f"unknown set {s}")
+        p = OUT / s / "names.json"
+        if not p.is_file():
+            stop(f"{s}: no names record (run `names` first)")
+        rec = rjson(p)
+        if rec["one_type"]:
+            log(f"{s}: one relation type: no relation arrays")
+            continue
+        fam, how = light_store(s)
+        if fam is None:
+            stop(f"{s}: {how}")
+        _e, _r, rr, built = ensure_rels(s, int(np.asarray(fam.indptr).size - 1), fam, OUT / s, int(rec["types"]))
+        log(f"{s}: relation arrays {'built' if built else 'found'} against the store {how}: G-L0 PASS, {rr['rows_with_several_types']} rows with several types, "
+            f"{rr.get('entries_without_relation', 0)} entries without a relation, {rr.get('self_pairs_dropped', 0)} self entries dropped")
+        del fam, _e, _r
+    return 0
 
 
 def wait_names(s):
@@ -272,6 +314,52 @@ def g_l0(heads, tails, indptr, col, n):
     return bool(np.array_equal(ip, np.asarray(indptr, dtype=np.int64)) and np.array_equal(tails, np.asarray(col, dtype=np.int64)))
 
 
+def align_rels(heads, tails, eptr_b, erel_b, indptr, col, n, rkeys):
+    """Amendment 1 (G-L0): the entries built from the edge file placed on the store's entries. Every built entry is a store entry, except a
+    node's entry with itself that the store does not hold (dropped); a store entry the edge file does not give carries no relation and must be
+    a rule link of the STaRK layout (rkeys: its label-1 keys, min * n + max); rkeys None (the seven sets): the store must equal the built entries.
+    ((eptr, erel, counts), None) with eptr over the store's entries, or (None, why)."""
+    ip = np.asarray(indptr, dtype=np.int64)
+    cl = np.asarray(col, dtype=np.int64)
+    if ip.size != n + 1 or int(ip[-1]) != cl.size:
+        return None, "the store's indptr does not fit its columns"
+    sh = np.repeat(np.arange(n, dtype=np.int64), np.diff(ip))
+    sk = sh * n + cl
+    if sk.size > 1 and not bool(np.all(sk[1:] > sk[:-1])):
+        return None, "the store's entries are not in strictly ascending (head, tail) order"
+    h = np.asarray(heads, dtype=np.int64)
+    t = np.asarray(tails, dtype=np.int64)
+    bk = h * n + t
+    pos = np.searchsorted(sk, bk)
+    hit = np.zeros(bk.size, dtype=bool)
+    if sk.size:
+        ok = pos < sk.size
+        hit[ok] = sk[pos[ok]] == bk[ok]
+    selfp = h == t
+    stray = int((~hit & ~selfp).sum())
+    if stray:
+        return None, f"{stray} entries built from the edge file are not store entries"
+    nr = np.diff(np.asarray(eptr_b, dtype=np.int64))
+    if nr.size and int(nr.min()) < 1:
+        return None, "a built entry carries no relation"
+    cnt = np.zeros(sk.size, dtype=np.int64)
+    cnt[pos[hit]] = nr[hit]
+    eptr = np.zeros(sk.size + 1, dtype=np.int64)
+    np.cumsum(cnt, out=eptr[1:])
+    erel = np.asarray(erel_b)[np.repeat(hit, nr)]
+    miss = cnt == 0
+    nmiss = int(miss.sum())
+    if nmiss:
+        if rkeys is None:
+            return None, f"{nmiss} store entries are not given by the edge file (the store must equal it here)"
+        a, b = sh[miss], cl[miss]
+        uk = np.minimum(a, b) * n + np.maximum(a, b)
+        bad = int((~np.isin(uk, np.asarray(rkeys, dtype=np.int64))).sum())
+        if bad:
+            return None, f"{bad} store entries are neither given by the edge file nor rule links of the layout"
+    return (eptr, erel, {"self_pairs_dropped": int((~hit & selfp).sum()), "entries_without_relation": nmiss}), None
+
+
 def build_rels(name, n, fam, outd, R):
     w = WD.load(PKG.get(name, name))
     p = w.edge_file(REL_STORE)
@@ -282,13 +370,20 @@ def build_rels(name, n, fam, outd, R):
         src, dst, rel = z["src"], z["dst"], z["rel"]
     if w.n != n:
         stop(f"{name}: the package has {w.n} nodes, the engine {n}")
-    heads, tails, eptr, erel = entry_relations(src, dst, rel, n, R)
+    heads, tails, eptr_b, erel_b = entry_relations(src, dst, rel, n, R)
     edges = int(src.size)
     del src, dst, rel
     ip, col = np.asarray(fam.indptr), np.asarray(fam.col)
-    if not g_l0(heads, tails, ip, col, n):
-        stop(f"G-L0 failed: {name}: the entries built from {p.name} are not the {REL_STORE} store's ({heads.size} built, {col.size} stored)")
-    del heads, tails
+    rkeys = None
+    if name in KBS:                                    # Amendment 1: the layout's rule links (label 1) carry no relation
+        keys, lab = layout_struct(name)
+        rkeys = np.asarray(keys, dtype=np.int64)[np.asarray(lab) == 1]
+        del keys, lab
+    res, why = align_rels(heads, tails, eptr_b, erel_b, ip, col, n, rkeys)
+    if res is None:
+        stop(f"G-L0 failed: {name}: {why} ({heads.size} entries built from {p.name}, {col.size} in the {REL_STORE} store)")
+    eptr, erel, al = res
+    del heads, tails, eptr_b, erel_b
     nrel = np.diff(eptr)
     p_np = outd / "rels.npz"
     tmp = outd / "rels.part.npz"
@@ -297,11 +392,12 @@ def build_rels(name, n, fam, outd, R):
     rec = {"stage": "UNI13 relation arrays", "declared_in": DOC, "set": name, "edge_file": p.name, "edges": edges, "entries": int(col.size),
            "relations": R, "entries_with_several": int((nrel > 1).sum()), "max_relations_per_entry": int(nrel.max(initial=0)),
            "store_indptr_sha256": store_sha(ip), "store_col_sha256": store_sha(col), "file": p_np.name, "sha256": P2.sha256_file(p_np),
-           "G-L0": "PASS", "seconds": round(time.time() - t0, 1), "peak_gb": P2.peak_gb(), "utc": utc()}
+           "G-L0": "PASS", "G-L0_rule": "Amendment 1", "self_pairs_dropped": al["self_pairs_dropped"], "entries_without_relation": al["entries_without_relation"],
+           "layout_rule_link_pairs": None if rkeys is None else int(rkeys.size), "seconds": round(time.time() - t0, 1), "peak_gb": P2.peak_gb(), "utc": utc()}
     rec["rows_with_several_types"] = rows_several_types(ip, eptr, erel)
     wjson(outd / "rels.json", rec)
-    log(f"{name}: relation arrays: {col.size} entries, {rec['entries_with_several']} with several relations, "
-        f"{rec['rows_with_several_types']} rows with several types, G-L0 PASS, {rec['seconds']} s")
+    log(f"{name}: relation arrays: {col.size} entries, {rec['entries_with_several']} with several relations, {al['entries_without_relation']} without a relation, "
+        f"{al['self_pairs_dropped']} self entries dropped, {rec['rows_with_several_types']} rows with several types, G-L0 PASS, {rec['seconds']} s")
     return rec
 
 
@@ -364,7 +460,103 @@ def ensure_rels(name, n, fam, outd, R):
 
 # ── the relation split step ──────────────────────────────────────────────────
 
-def _rstep_py(ipa, ca, ipb, cb, ipc, cc, eptr, erel, rs, xn, xm, cosv, base, split, acc, cnt, bt, bw, bc, br):
+def _rstep_py(ipa, ca, ipb, cb, ipc, cc, eptr, erel, rs, xn, xm, cosv, base, split, acc, cnt, bt, bw, bc, br, bi):
+    """Amendment 1's step: a structural entry with no relation (br = -1) keeps b(e); the split runs over the entries that carry one (bi)."""
+    for i in range(xn.shape[0]):
+        u = xn[i]
+        L = 0
+        for e in range(ipa[u], ipa[u + 1]):
+            bt[L] = ca[e]
+            L += 1
+        for e in range(ipb[u], ipb[u + 1]):
+            bt[L] = cb[e]
+            L += 1
+        L0 = L
+        for e in range(ipc[u], ipc[u + 1]):
+            bt[L] = cc[e]
+            if split == 1:
+                if eptr[e + 1] == eptr[e]:
+                    br[L] = -1
+                else:
+                    r0 = erel[eptr[e]]
+                    v0 = rs[r0]
+                    for j in range(eptr[e] + 1, eptr[e + 1]):
+                        r = erel[j]
+                        if rs[r] > v0:
+                            r0 = r
+                            v0 = rs[r]
+                    br[L] = r0
+            L += 1
+        if L == 0:
+            continue
+        W = 0.0
+        if base == 0:
+            for k in range(L):
+                bw[k] = 1.0
+            W = float(L)
+        else:
+            for k in range(L):
+                bc[k] = -np.float64(cosv[bt[k]])
+            o = np.argsort(bc[:L], kind="mergesort")
+            for r in range(L):
+                bw[o[r]] = 1.0 / (r + 1.0)
+            for k in range(L):
+                W += bw[k]
+        m = 0
+        if split == 1:
+            for k in range(L0, L):
+                if br[k] >= 0:
+                    bi[m] = k
+                    m += 1
+        if m > 1:
+            multi = False
+            for j in range(1, m):
+                if br[bi[j]] != br[bi[0]]:
+                    multi = True
+                    break
+            if multi:
+                PS = 0.0
+                for j in range(m):
+                    PS += bw[bi[j]]
+                for j in range(m):
+                    bc[j] = np.float64(br[bi[j]])
+                o1 = np.argsort(bc[:m], kind="mergesort")             # by relation id
+                for j in range(m):
+                    bc[j] = -rs[br[bi[o1[j]]]]
+                o2 = np.argsort(bc[:m], kind="mergesort")             # then by the name's cosine, highest first (ties keep the lower id first)
+                H = 0.0
+                g = 0
+                prev = -1
+                for j in range(m):
+                    k = bi[o1[o2[j]]]
+                    if br[k] != prev:
+                        g += 1
+                        prev = br[k]
+                        H += 1.0 / g
+                j = 0
+                g = 0
+                while j < m:
+                    rcur = br[bi[o1[o2[j]]]]
+                    g += 1
+                    j2 = j
+                    Pg = 0.0
+                    while j2 < m and br[bi[o1[o2[j2]]]] == rcur:
+                        Pg += bw[bi[o1[o2[j2]]]]
+                        j2 += 1
+                    f = PS * ((1.0 / g) / H) / Pg
+                    for jj in range(j, j2):
+                        kk = bi[o1[o2[jj]]]
+                        bw[kk] = bw[kk] * f
+                    j = j2
+        s = xm[i] / W
+        for k in range(L):
+            t = bt[k]
+            acc[t] += s * bw[k]
+            cnt[t] += 1
+
+
+def _rstep_declared_py(ipa, ca, ipb, cb, ipc, cc, eptr, erel, rs, xn, xm, cosv, base, split, acc, cnt, bt, bw, bc, br):
+    """The step as declared (before Amendment 1), kept for the self-test only."""
     for i in range(xn.shape[0]):
         u = xn[i]
         L = 0
@@ -451,10 +643,11 @@ def _rstep_py(ipa, ca, ipb, cb, ipc, cc, eptr, erel, rs, xn, xm, cosv, base, spl
 
 
 _rstep = nb.njit(cache=False, nogil=True)(_rstep_py) if nb is not None else _rstep_py
+_rstep_declared = nb.njit(cache=False, nogil=True)(_rstep_declared_py) if nb is not None else _rstep_declared_py
 
 
 class RelStores:
-    """UNI9's Stores (pairs, buffers) with the relation arrays of the third store and one more buffer."""
+    """UNI9's Stores (pairs, buffers) with the relation arrays of the third store and two more buffers."""
 
     def __init__(self, st9, eptr, erel):
         ip, col = st9.pairs[2]
@@ -462,11 +655,13 @@ class RelStores:
             stop(f"{np.asarray(eptr).size - 1} relation entries for {np.asarray(col).size} store entries")
         self.st, self.eptr, self.erel = st9, np.asarray(eptr, dtype=np.int64), np.asarray(erel)
         self.br = np.zeros(st9.bt.size, dtype=np.int64)
+        self.bi = np.zeros(st9.bt.size, dtype=np.int64)
 
 
-def rlayers(layers, rst, cosv, rs, base, split):
+def rlayers(layers, rst, cosv, rs, base, split, declared=False):
     """The relation split walk over the node sets of the even walk's `layers`: same steps, same cut. Stops (G-Q1) when the nodes reached differ.
-    base: 'uni' (the even split) or 'rank' (UNI9's question rank split); split: True applies the relation split."""
+    base: 'uni' (the even split) or 'rank' (UNI9's question rank split); split: True applies the relation split. declared: the step as
+    declared before Amendment 1 (self-test only)."""
     bd = ("uni", "rank").index(base)
     (pa, ca), (pb, cb), (pc, cc) = rst.st.pairs
     st = rst.st
@@ -475,7 +670,10 @@ def rlayers(layers, rst, cosv, rs, base, split):
     xm = out[0][1]
     rs64 = np.asarray(rs, dtype=np.float64)
     for t in range(len(layers) - 1):
-        _rstep(pa, ca, pb, cb, pc, cc, rst.eptr, rst.erel, rs64, xn, xm, cosv, bd, int(bool(split)), st.acc, st.cnt, st.bt, st.bw, st.bc, rst.br)
+        if declared:
+            _rstep_declared(pa, ca, pb, cb, pc, cc, rst.eptr, rst.erel, rs64, xn, xm, cosv, bd, int(bool(split)), st.acc, st.cnt, st.bt, st.bw, st.bc, rst.br)
+        else:
+            _rstep(pa, ca, pb, cb, pc, cc, rst.eptr, rst.erel, rs64, xn, xm, cosv, bd, int(bool(split)), st.acc, st.cnt, st.bt, st.bw, st.bc, rst.br, rst.bi)
         u = np.flatnonzero(st.cnt).astype(np.int64)
         nxt = layers[t + 1][0]
         if not np.array_equal(u, nxt):
@@ -744,7 +942,7 @@ def _brute_step(fams, ents, xn, xm, cosv, rs, base, split):
             ip, col = np.asarray(f.indptr), np.asarray(f.col)
             for e in range(int(ip[u]), int(ip[u + 1])):
                 ent.append(int(col[e]))
-                rel.append(max(sorted(ents[e]), key=lambda r: (rs[r], -r)) if k == 2 else None)
+                rel.append(max(sorted(ents[e]), key=lambda r: (rs[r], -r)) if k == 2 and ents[e] else None)   # Amendment 1: no relation keeps b(e)
         if not ent:
             continue
         if base == "uni":
@@ -813,12 +1011,63 @@ def cmd_selftest(_a):
     check(good_l0, "G-L0: the entries built from random edge lists (self-loops, parallel and reversed edges) are FamilyCSR's, in its order")
     check(good_sets, "every entry carries exactly the distinct relations of the edges between its two nodes, in either direction, ascending")
     check(good_neg, "G-L0 fails when one stored column differs")
+    # Amendment 1: align_rels on a store equal to the edge file is the identity; on a STaRK-like store (S + rule links R, no self pairs) the
+    # S entries carry their relations, the R entries none, the edge file's self entries are dropped; every other mismatch fails
+    good_id = good_kb = good_kneg = True
+    for trial in range(60):
+        n = int(rng.integers(3, 80))
+        E_ = int(rng.integers(1, 300))
+        R = int(rng.integers(1, 6))
+        src = rng.integers(0, n, size=E_).astype(np.int32)
+        dst = rng.integers(0, n, size=E_).astype(np.int32)
+        rel = rng.integers(0, R, size=E_)
+        fam = M3A.FamilyCSR(type("Gr", (), {"n_nodes": n, "src": src, "dst": dst, "weight": None})(), "structural")
+        h, t, eptr, erel = entry_relations(src, dst, rel, n, R)
+        res, _why = align_rels(h, t, eptr, erel, fam.indptr, fam.col, n, None)
+        good_id = good_id and res is not None and np.array_equal(res[0], eptr) and np.array_equal(res[1], erel) and res[2] == {"self_pairs_dropped": 0, "entries_without_relation": 0}
+        # STaRK-like: S pairs (no self) with relations, extra self-loop edges in the file only, rule links R disjoint from S
+        a_, b_ = np.minimum(src, dst).astype(np.int64), np.maximum(src, dst).astype(np.int64)
+        keep = a_ != b_
+        skeys = np.unique(a_[keep] * n + b_[keep])
+        allk = np.arange(n, dtype=np.int64)[:, None] * n + np.arange(n, dtype=np.int64)[None, :]
+        cand = np.setdiff1d(allk[np.triu_indices(n, 1)], skeys)
+        rk = np.sort(rng.choice(cand, size=min(cand.size, int(rng.integers(0, 40))), replace=False)) if cand.size else np.zeros(0, np.int64)
+        stk = np.union1d(skeys, rk)
+        famk = M3A.FamilyCSR(type("Gr", (), {"n_nodes": n, "src": (stk // n).astype(np.int32), "dst": (stk % n).astype(np.int32), "weight": None})(), "structural")
+        loops = rng.integers(0, n, size=int(rng.integers(0, 4)))
+        fs = np.concatenate([src[keep], loops.astype(np.int32)])
+        fd = np.concatenate([dst[keep], loops.astype(np.int32)])
+        fr = np.concatenate([rel[keep], rng.integers(0, R, size=loops.size)])
+        h2, t2, ep2, er2 = entry_relations(fs, fd, fr, n, R)
+        res, _why = align_rels(h2, t2, ep2, er2, famk.indptr, famk.col, n, rk)
+        want = {}
+        for x_, y_, r_ in zip(fs.tolist(), fd.tolist(), fr.tolist()):
+            if x_ != y_:
+                want.setdefault((x_, y_), set()).add(r_)
+                want.setdefault((y_, x_), set()).add(r_)
+        okk = res is not None and res[2]["self_pairs_dropped"] == int(np.unique(loops).size) and res[2]["entries_without_relation"] == 2 * int(rk.size)
+        if res is not None:
+            ipk, clk = np.asarray(famk.indptr, np.int64), np.asarray(famk.col, np.int64)
+            for u_ in range(n):
+                for e_ in range(int(ipk[u_]), int(ipk[u_ + 1])):
+                    got = res[1][res[0][e_]:res[0][e_ + 1]].tolist()
+                    okk = okk and got == sorted(want.get((u_, int(clk[e_])), set()))
+        good_kb = good_kb and okk
+        if rk.size:
+            good_kneg = good_kneg and align_rels(h2, t2, ep2, er2, famk.indptr, famk.col, n, rk[1:])[0] is None    # a store entry that is no rule link
+            good_kneg = good_kneg and align_rels(h2, t2, ep2, er2, famk.indptr, famk.col, n, None)[0] is None      # the seven sets' mode
+        if skeys.size:
+            fam_s = M3A.FamilyCSR(type("Gr", (), {"n_nodes": n, "src": (skeys[1:] // n).astype(np.int32), "dst": (skeys[1:] % n).astype(np.int32), "weight": None})(), "structural")
+            good_kneg = good_kneg and align_rels(h2, t2, ep2, er2, fam_s.indptr, fam_s.col, n, rk)[0] is None    # a built entry the store lacks
+    check(good_id, "Amendment 1: on a store equal to the edge file's entries align_rels is the declared arrays, nothing dropped")
+    check(good_kb, "Amendment 1: S entries carry their edges' relations, rule links none, the edge file's self entries are dropped, in the store's order")
+    check(good_kneg, "Amendment 1: G-L0 fails on a store entry that is no rule link, in the seven sets' mode on any missing entry, and on a built entry the store lacks")
     ip = np.array([0, 2, 3, 3], dtype=np.int64)
     check(rows_several_types(ip, np.array([0, 1, 2, 3]), np.array([0, 1, 1])) == 1 and rows_several_types(ip, np.array([0, 1, 2, 3]), np.array([2, 2, 1])) == 0
           and rows_several_types(ip, np.array([0, 2, 3, 4]), np.array([0, 1, 1, 1])) == 1, "rows with several relation types are counted from every relation of every entry")
     # 2. the step: against the plain reference; without the split it is the even walk and UNI9's rank walk; one type is the base split
-    good_brute = good_base = good_one = good_mass = good_ner = True
-    trials = 0
+    good_brute = good_base = good_one = good_mass = good_ner = good_decl = True
+    trials = decl_trials = 0
     for trial in range(80):
         n = int(rng.integers(5, 200))
         fams = []
@@ -830,7 +1079,7 @@ def cmd_selftest(_a):
             fams.append(_F(ip_, col))
         R = int(rng.integers(1, 6))
         nst = int(np.asarray(fams[2].col).size)
-        nrel = rng.integers(1, 3, size=nst)
+        nrel = rng.integers(0 if trial % 2 else 1, 3, size=nst)          # odd trials: every entry carries a relation; even: some carry none
         ents = [sorted(set(rng.integers(0, R, size=int(c)).tolist())) for c in nrel]
         eptr = np.concatenate([[0], np.cumsum([len(x) for x in ents])]).astype(np.int64)
         erel = np.asarray([r for x in ents for r in x], dtype=np.int64)
@@ -862,6 +1111,10 @@ def cmd_selftest(_a):
             e1 = np.zeros(erel.size, dtype=np.int64)
             r1 = RelStores(st9, eptr, e1)
             good_one = good_one and _same_layers(rlayers(layers, rst, cosv, rs, base, False), rlayers(layers, r1, cosv, rs, base, True))
+            if all(len(x) for x in ents):                # Amendment 1: every entry carries a relation: the declared step, bit for bit
+                ld = rlayers(layers, rst, cosv, rs, base, True, declared=True)
+                good_decl = good_decl and len(ld) == len(lw) and all(np.array_equal(a1[0], a2[0]) and np.array_equal(a1[1], a2[1]) for a1, a2 in zip(ld, lw))
+                decl_trials += 1
         trials += 1
     # a row of one node: ner entries keep their base shares, the structural share is re-divided by the names' ranks
     fa = _F(np.zeros(8, dtype=np.int64), np.zeros(0, dtype=np.int64))
@@ -877,11 +1130,18 @@ def cmd_selftest(_a):
     good_ner = good_ner and np.array_equal(lw1[1][0], np.arange(1, 7)) and np.allclose(lw1[1][1], want1)
     lw1b = rlayers(lay, r_, np.zeros(7, dtype=np.float32), np.array([0.1, 0.5]), "uni", True)   # relation 1 first: node 6 now takes relation 1
     good_ner = good_ner and np.allclose(lw1b[1][1], [1 / 6, 1 / 6, 4 / 18, 4 / 27, 4 / 27, 4 / 27])
+    # Amendment 1, a worked row with a rule link: entries to 3 (relation 0), 4 and 5 (relation 1), 6 (no relation); 6 keeps 1/6, the 3/6 of
+    # the entries with a relation goes 2/3 to relation 0 (node 3) and 1/3 to relation 1 (nodes 4, 5)
+    r_k = RelStores(st1, np.array([0, 1, 2, 3, 3], dtype=np.int64), np.array([0, 1, 1], dtype=np.int64))
+    lwk = rlayers(lay, r_k, np.zeros(7, dtype=np.float32), rsx, "uni", True)
+    good_rule = bool(np.array_equal(lwk[1][0], np.arange(1, 7)) and np.allclose(lwk[1][1], [1 / 6, 1 / 6, 1 / 3, 1 / 12, 1 / 12, 1 / 6]))
     check(good_base, f"without the relation split the kernel is the even walk (zfastx.expand) and UNI9's rank walk, node for node, on {trials} random graphs, cut and uncut")
     check(good_brute, "the relation split on the even and the rank base equals the plain reference of the definition on every step (ties between names and targets)")
     check(good_mass, "every relation split step keeps the mass of the nodes that have rows")
     check(good_one, "one relation type in every entry: the relation split is the base split")
-    check(good_ner, "a worked row: ner entries keep 1/5 each; the structural 3/5 goes 2/3 to the first-ranked relation, 1/3 to the second; an entry with both takes the closer name")
+    check(good_ner, "a worked row: ner entries keep 1/6 each; the structural 4/6 goes 2/3 to the first-ranked relation, 1/3 to the second; an entry with both takes the closer name")
+    check(good_decl and decl_trials > 0, f"Amendment 1: with every entry carrying a relation the amended step is the declared step, bit for bit ({decl_trials} walks)")
+    check(good_rule, "Amendment 1, a worked row: a rule link keeps 1/6; the 3/6 of the entries with a relation goes 2/3 to the first-ranked relation, 1/3 to the second")
     # 3. names and variants
     check(clean("author___affiliated_with___institution") == "author affiliated with institution" and clean(" has_genre ") == "has genre" and clean("off-label use") == "off-label use",
           "names: '_' read as a space, runs of spaces collapsed, nothing else changed")
@@ -918,6 +1178,8 @@ def main():
     sub.add_parser("choose")
     pn = sub.add_parser("names")
     pn.add_argument("--set", action="append", required=True)
+    pr = sub.add_parser("rels")
+    pr.add_argument("--set", action="append", required=True)
     for c in ("screen", "read"):
         p = sub.add_parser(c)
         p.add_argument("--ds", choices=tuple(s for s in SETS if s not in KBS))
@@ -930,7 +1192,7 @@ def main():
     a = ap.parse_args()
     if a.cmd in ("screen", "read") and bool(a.ds) == bool(a.kb):
         stop("give exactly one of --ds and --kb")
-    return {"selftest": cmd_selftest, "choose": cmd_choose, "names": cmd_names, "screen": cmd_screen, "read": cmd_read}[a.cmd](a)
+    return {"selftest": cmd_selftest, "choose": cmd_choose, "names": cmd_names, "rels": cmd_rels, "screen": cmd_screen, "read": cmd_read}[a.cmd](a)
 
 
 if __name__ == "__main__":
