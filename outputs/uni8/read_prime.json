@@ -2,15 +2,15 @@
  "stage": "UNI8 read",
  "declared_in": "docs/UNI8_GRAPH_NEEDS_AND_SWITCH.md",
  "set": "prime",
- "utc": "2026-11-30T07:01:56Z",
- "questions": 369,
+ "utc": "2026-11-30T14:09:20Z",
+ "questions": 2801,
  "dev_questions": 369,
  "G-W1": {
-  "questions": 369,
+  "questions": 2801,
   "equal": true
  },
  "G-R1": {
-  "questions": 369,
+  "questions": 2801,
   "equal": true
  },
  "G-R3": {
@@ -22,17 +22,29 @@
    "dev": {
     "ALL": 0.8563685636856369,
     "mean_nodes": 2070.4471544715448
+   },
+   "heldout": {
+    "ALL": 0.8367598684210527,
+    "mean_nodes": 2069.6225328947367
    }
   },
   "B": {
    "dev": {
     "ALL": 0.8780487804878049,
     "mean_nodes": 2499.9159891598915
+   },
+   "heldout": {
+    "ALL": 0.8330592105263158,
+    "mean_nodes": 2497.7055921052633
    }
   },
   "C": {
    "dev": {
     "ALL": 0.6043360433604336,
+    "mean_nodes": 1000.0
+   },
+   "heldout": {
+    "ALL": 0.553453947368421,
     "mean_nodes": 1000.0
    }
   },
@@ -40,36 +52,60 @@
    "dev": {
     "ALL": 0.8780487804878049,
     "mean_nodes": 2499.9159891598915
+   },
+   "heldout": {
+    "ALL": 0.8326480263157895,
+    "mean_nodes": 2497.7055921052633
    }
   },
   "F": {
    "dev": {
     "ALL": 0.8943089430894309,
     "mean_nodes": 2500.0
+   },
+   "heldout": {
+    "ALL": 0.8675986842105263,
+    "mean_nodes": 2499.0361842105262
    }
   },
   "F3": {
    "dev": {
     "ALL": 0.8888888888888888,
     "mean_nodes": 2500.0
+   },
+   "heldout": {
+    "ALL": 0.8614309210526315,
+    "mean_nodes": 2499.0361842105262
    }
   },
   "FABD": {
    "dev": {
     "ALL": 0.8915989159891599,
     "mean_nodes": 2500.0
+   },
+   "heldout": {
+    "ALL": 0.8704769736842105,
+    "mean_nodes": 2498.035773026316
    }
   },
   "FAB": {
    "dev": {
     "ALL": 0.8888888888888888,
     "mean_nodes": 2500.0
+   },
+   "heldout": {
+    "ALL": 0.8663651315789473,
+    "mean_nodes": 2498.035773026316
    }
   },
   "FBD": {
    "dev": {
     "ALL": 0.8780487804878049,
     "mean_nodes": 2499.9159891598915
+   },
+   "heldout": {
+    "ALL": 0.8330592105263158,
+    "mean_nodes": 2497.7055921052633
    }
   }
  }

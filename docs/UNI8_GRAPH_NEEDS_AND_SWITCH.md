@@ -573,3 +573,46 @@ Of the nine priors read on development, 3 held and 6 did not; L10 waits for the 
 - **Question numbers separate graphs, not questions.** `q_gap` has the largest pooled AUC for ppr_first (0.809) but 0.637 within a set. No question number reaches 0.65 within a set (L4), so a switch per question has little to read.
 - **Stopping early costs.** The lean rule (mean pool at most 1,000 on every set) reaches 85.88 at 560 nodes: 7.3 points below F at 2,500, at a quarter of the nodes. The ALL is in pools near the cap.
 - **Held-out.** The held-out read declared in section 5 follows: the same streams with `--chunks 0`, then `heldout`; L10 is read there.
+
+## 9. Results of the held-out read (read 30 Nov 2026 19:41 IST)
+
+The held-out streams of section 7 ran through `zfastx.py` (Amendment 1) on the host, and MultiHop-RAG ran on the laptop. Then `read` ran per set and `heldout` once (`outputs/uni8/heldout.json`). The module is unchanged (`ec5d26b41ec3882a`), and so are the rules of `choice.json`.
+
+**Gates.** All hold:
+- G-W1 and G-R1 on every question of the whole split of all ten sets (53,797 questions): the walk equals UNI1's `bfh3fu`, and F at 2,500 equals UNI6's `r4d`, question by question;
+- G-R3 on every development question;
+- the held-out question counts equal UNI1's whole split on every set.
+
+Held-out ALL (percent of questions with every gold in the pool) and mean pool. The full rule against `r4d` is paired over the held-out questions: the difference in points, its 95 percent interval (2,000 resamples, seed 20261130) and the call of the 1.0-point line:
+
+| set | walk | `r4d` (F at 2,500) | full rule | full − `r4d` [95% interval] | call | lean rule | full: development → held-out |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2Wiki | 96.0 @2127 | 96.1 @2500 | 96.2 @2500 | +0.09 [+0.03, +0.16] | LEVEL | 95.1 @538 | 97.4 → 96.2 |
+| HotpotQA | 98.5 @2125 | 98.8 @2500 | 98.9 @2500 | +0.10 [+0.03, +0.19] | LEVEL | 97.7 @554 | 98.7 → 98.9 |
+| MetaQA | 81.6 @2126 | 92.2 @2500 | 94.8 @2500 | +2.57 [+2.23, +2.94] | ABOVE | 84.1 @550 | 95.3 → 94.8 |
+| MultiHop-RAG | 100.0 @608 | 100.0 @609 | 100.0 @609 | +0.00 [+0.00, +0.00] | LEVEL | 100.0 @594 | 100.0 → 100.0 |
+| MuSiQue | 83.1 @2046 | 85.9 @2500 | 85.9 @2500 | +0.05 [-0.34, +0.44] | LEVEL | 76.3 @558 | 82.6 → 85.9 |
+| SQuAD | 99.5 @2028 | 99.6 @2497 | 99.7 @2497 | +0.06 [+0.02, +0.11] | LEVEL | 98.6 @568 | 99.7 → 99.7 |
+| WebQSP | 85.8 @2099 | 89.7 @2500 | 89.5 @2500 | -0.18 [-1.16, +0.80] | LEVEL | 76.4 @550 | 91.7 → 89.5 |
+| Prime | 83.7 @2070 | 86.8 @2499 | 86.1 @2499 | -0.62 [-1.07, -0.16] | LEVEL | 74.1 @566 | 88.9 → 86.1 |
+| MAG | 90.2 @2040 | 95.9 @2500 | 95.2 @2500 | -0.75 [-1.18, -0.31] | LEVEL | 87.7 @553 | 95.1 → 95.2 |
+| Amazon | 75.6 @2070 | 83.3 @2500 | 84.2 @2500 | +0.87 [+0.16, +1.59] | LEVEL | 69.2 @571 | 87.8 → 84.2 |
+| **macro** | | **92.83** | **93.05** | +0.22 | | 85.93 @560 | 93.71 → 93.05 |
+
+The best fixed rule of `choice.json` is F, so its held-out read is `r4d`'s.
+
+**Reading.**
+- **The switch's gain carries on MetaQA alone.** MetaQA, on FBD (the even PPR orders B and D fused, without the walk's order and the dense list), is +2.57 points above `r4d` on the held-out questions [+2.23, +2.94], ABOVE. It holds 94.8 on the held-out questions and on the whole split, 0.2 points short of 0.95.
+- **WebQSP, the switch's other graph, does not gain.** It is LEVEL at −0.18 [−1.16, +0.80]. On development FBD was 0.6 points above F on WebQSP; on the held-out questions it is not.
+- **F3 on the eight text graphs is level with F.** Leaving out D costs Prime 0.62 and MAG 0.75 points (both intervals lie below 0, but neither upper end is below −1.0, so the calls are LEVEL) and gives Amazon 0.87. The net over the ten sets is +0.22 points, against +0.57 on development.
+- **The same five sets reach 0.95 on the whole split** under the full rule and under `r4d`: 2Wiki, HotpotQA, MultiHop-RAG, SQuAD and MAG. The macro over the whole split is 93.17 against 92.90.
+- **The lean rule carries:** 85.93 at 560 nodes on the held-out questions against 85.88 on development, 6.9 points below `r4d`.
+- **What it says.** MetaQA's pool is better with the even PPR orders alone, on held-out questions too, as UNI9 found on development (MetaQA's even B alone holds 95.1). One graph carries the switch, and leaving it out moves the threshold (section 8.6), so this is a fact about MetaQA, not a rule that transfers between graphs. UNI10 (declared 17:20) fuses every list with no switch; it does not give MetaQA the even lists alone.
+
+**L10.**
+
+| prior | called | the number |
+| --- | --- | --- |
+| L10 on the held-out questions the full choice is within 1.0 point of its development macro and at least 0.5 points above `r4d` | not held | 93.05 against 93.71 (−0.66, within 1.0); +0.22 above `r4d` (92.83), not 0.5 |
+
+Of the ten priors, 3 held and 7 did not. Nothing is adopted.

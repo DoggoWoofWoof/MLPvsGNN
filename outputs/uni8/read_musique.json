@@ -2,15 +2,15 @@
  "stage": "UNI8 read",
  "declared_in": "docs/UNI8_GRAPH_NEEDS_AND_SWITCH.md",
  "set": "musique",
- "utc": "2026-11-30T07:01:29Z",
- "questions": 384,
+ "utc": "2026-11-30T14:09:01Z",
+ "questions": 2417,
  "dev_questions": 384,
  "G-W1": {
-  "questions": 384,
+  "questions": 2417,
   "equal": true
  },
  "G-R1": {
-  "questions": 384,
+  "questions": 2417,
   "equal": true
  },
  "G-R3": {
@@ -22,11 +22,19 @@
    "dev": {
     "ALL": 0.7864583333333334,
     "mean_nodes": 2041.5286458333333
+   },
+   "heldout": {
+    "ALL": 0.8307919331037875,
+    "mean_nodes": 2046.3020167240531
    }
   },
   "B": {
    "dev": {
     "ALL": 0.5364583333333334,
+    "mean_nodes": 2500.0
+   },
+   "heldout": {
+    "ALL": 0.6969995081160846,
     "mean_nodes": 2500.0
    }
   },
@@ -34,11 +42,19 @@
    "dev": {
     "ALL": 0.671875,
     "mean_nodes": 1000.0
+   },
+   "heldout": {
+    "ALL": 0.6694540088539105,
+    "mean_nodes": 1000.0
    }
   },
   "D": {
    "dev": {
     "ALL": 0.5364583333333334,
+    "mean_nodes": 2500.0
+   },
+   "heldout": {
+    "ALL": 0.6965076242006887,
     "mean_nodes": 2500.0
    }
   },
@@ -46,11 +62,19 @@
    "dev": {
     "ALL": 0.8229166666666666,
     "mean_nodes": 2500.0
+   },
+   "heldout": {
+    "ALL": 0.8588293162813576,
+    "mean_nodes": 2500.0
    }
   },
   "F3": {
    "dev": {
     "ALL": 0.8255208333333334,
+    "mean_nodes": 2500.0
+   },
+   "heldout": {
+    "ALL": 0.8593212001967536,
     "mean_nodes": 2500.0
    }
   },
@@ -58,17 +82,29 @@
    "dev": {
     "ALL": 0.8046875,
     "mean_nodes": 2500.0
+   },
+   "heldout": {
+    "ALL": 0.8494835218888342,
+    "mean_nodes": 2500.0
    }
   },
   "FAB": {
    "dev": {
     "ALL": 0.8020833333333334,
     "mean_nodes": 2500.0
+   },
+   "heldout": {
+    "ALL": 0.8484997540580423,
+    "mean_nodes": 2500.0
    }
   },
   "FBD": {
    "dev": {
     "ALL": 0.5364583333333334,
+    "mean_nodes": 2500.0
+   },
+   "heldout": {
+    "ALL": 0.6965076242006887,
     "mean_nodes": 2500.0
    }
   }

@@ -2,15 +2,15 @@
  "stage": "UNI8 read",
  "declared_in": "docs/UNI8_GRAPH_NEEDS_AND_SWITCH.md",
  "set": "squad",
- "utc": "2026-11-30T07:01:36Z",
- "questions": 384,
+ "utc": "2026-11-30T14:09:07Z",
+ "questions": 11873,
  "dev_questions": 384,
  "G-W1": {
-  "questions": 384,
+  "questions": 11873,
   "equal": true
  },
  "G-R1": {
-  "questions": 384,
+  "questions": 11873,
   "equal": true
  },
  "G-R3": {
@@ -22,17 +22,29 @@
    "dev": {
     "ALL": 0.9947916666666666,
     "mean_nodes": 2036.3723958333333
+   },
+   "heldout": {
+    "ALL": 0.9945164940377753,
+    "mean_nodes": 2027.7960658020716
    }
   },
   "B": {
    "dev": {
     "ALL": 0.90625,
     "mean_nodes": 2500.0
+   },
+   "heldout": {
+    "ALL": 0.9350683262250848,
+    "mean_nodes": 2494.1185481765165
    }
   },
   "C": {
    "dev": {
     "ALL": 0.9895833333333334,
+    "mean_nodes": 1000.0
+   },
+   "heldout": {
+    "ALL": 0.9946905735921316,
     "mean_nodes": 1000.0
    }
   },
@@ -40,36 +52,60 @@
    "dev": {
     "ALL": 0.90625,
     "mean_nodes": 2500.0
+   },
+   "heldout": {
+    "ALL": 0.9350683262250848,
+    "mean_nodes": 2494.1185481765165
    }
   },
   "F": {
    "dev": {
     "ALL": 0.9947916666666666,
     "mean_nodes": 2500.0
+   },
+   "heldout": {
+    "ALL": 0.9960832100269823,
+    "mean_nodes": 2497.110888676125
    }
   },
   "F3": {
    "dev": {
     "ALL": 0.9973958333333334,
     "mean_nodes": 2500.0
+   },
+   "heldout": {
+    "ALL": 0.9966924884672296,
+    "mean_nodes": 2497.110888676125
    }
   },
   "FABD": {
    "dev": {
     "ALL": 0.9947916666666666,
     "mean_nodes": 2500.0
+   },
+   "heldout": {
+    "ALL": 0.9944294542605971,
+    "mean_nodes": 2494.666811732962
    }
   },
   "FAB": {
    "dev": {
     "ALL": 0.9947916666666666,
     "mean_nodes": 2500.0
+   },
+   "heldout": {
+    "ALL": 0.9946905735921316,
+    "mean_nodes": 2494.666811732962
    }
   },
   "FBD": {
    "dev": {
     "ALL": 0.90625,
     "mean_nodes": 2500.0
+   },
+   "heldout": {
+    "ALL": 0.9350683262250848,
+    "mean_nodes": 2494.1185481765165
    }
   }
  }
