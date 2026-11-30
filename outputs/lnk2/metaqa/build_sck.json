@@ -1,0 +1,16 @@
+{
+ "K_edges": 195840,
+ "kept": 22882,
+ "over_bound": false,
+ "stage": "LNK2 build",
+ "declared_in": "docs/LNK2_SHORTCUT_LINK_SCREEN.md",
+ "set": "metaqa",
+ "family": "sck",
+ "nodes": 43234,
+ "utc": "2026-11-30T06:49:39Z",
+ "seconds": 1.1,
+ "edges": 22882,
+ "edges_per_node": 0.5292593791923024,
+ "nodes_with_edges": 12386,
+ "sha16": "a7df81655c9567bc"
+}

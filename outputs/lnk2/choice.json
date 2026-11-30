@@ -1,0 +1,316 @@
+{
+ "stage": "LNK2 choice",
+ "declared_in": "docs/LNK2_SHORTCUT_LINK_SCREEN.md",
+ "utc": "2026-11-30T07:35:05Z",
+ "choice": null,
+ "families": {
+  "sck": {
+   "eligible": true,
+   "macro_ALL": 0.9305767276422763,
+   "macro_ALL_base": 0.9313579776422765,
+   "above": 0,
+   "below": 0,
+   "edges_per_node": 1.5039220055326552,
+   "carries": false
+  },
+  "co5": {
+   "eligible": false
+  },
+  "co20": {
+   "eligible": false
+  },
+  "scn": {
+   "eligible": false
+  }
+ },
+ "table": {
+  "sck": {
+   "2wiki": {
+    "eligible": true,
+    "ALL": 0.9791666666666666,
+    "ALL_base": 0.9739583333333334,
+    "call": "LEVEL",
+    "edges_per_node": 2.068615108198924
+   },
+   "hotpotqa": {
+    "eligible": true,
+    "ALL": 0.9895833333333334,
+    "ALL_base": 0.9869791666666666,
+    "call": "LEVEL",
+    "edges_per_node": 1.8137774254207981
+   },
+   "metaqa": {
+    "eligible": true,
+    "ALL": 0.90625,
+    "ALL_base": 0.9140625,
+    "call": "LEVEL",
+    "edges_per_node": 0.5292593791923024
+   },
+   "multihoprag": {
+    "eligible": true,
+    "ALL": 1.0,
+    "ALL_base": 1.0,
+    "call": "LEVEL",
+    "edges_per_node": 0.8341543513957307
+   },
+   "musique": {
+    "eligible": true,
+    "ALL": 0.8177083333333334,
+    "ALL_base": 0.8229166666666666,
+    "call": "LEVEL",
+    "edges_per_node": 1.743869858934436
+   },
+   "squad": {
+    "eligible": true,
+    "ALL": 0.9947916666666666,
+    "ALL_base": 0.9947916666666666,
+    "call": "LEVEL",
+    "edges_per_node": 0.9261108090742846
+   },
+   "webqsp": {
+    "eligible": true,
+    "ALL": 0.8958333333333334,
+    "ALL_base": 0.9114583333333334,
+    "call": "LEVEL",
+    "edges_per_node": 1.706082084342823
+   },
+   "prime": {
+    "eligible": true,
+    "ALL": 0.8943089430894309,
+    "ALL_base": 0.8943089430894309,
+    "call": "LEVEL",
+    "edges_per_node": 1.723408695652174
+   },
+   "mag": {
+    "eligible": true,
+    "ALL": 0.953125,
+    "ALL_base": 0.9505208333333334,
+    "call": "LEVEL",
+    "edges_per_node": 1.4716877170352083
+   },
+   "amazon": {
+    "eligible": true,
+    "ALL": 0.875,
+    "ALL_base": 0.8645833333333334,
+    "call": "LEVEL",
+    "edges_per_node": 2.2222546260798692
+   }
+  },
+  "co5": {
+   "2wiki": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 0.9482940048385209
+   },
+   "hotpotqa": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 1.042887232963951
+   },
+   "metaqa": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 2.397141138918444
+   },
+   "multihoprag": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 0.026272577996715927
+   },
+   "musique": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 0.34692939915258564
+   },
+   "squad": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 0.10557010823901547
+   },
+   "webqsp": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 0.7753776282408767
+   },
+   "prime": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 1.8922202898550724
+   },
+   "mag": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 1.375539784982979
+   },
+   "amazon": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 0.7880781272029527
+   }
+  },
+  "co20": {
+   "2wiki": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 0.0
+   },
+   "hotpotqa": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 0.0
+   },
+   "metaqa": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 0.0
+   },
+   "multihoprag": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 0.0
+   },
+   "musique": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 0.0
+   },
+   "squad": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 0.0
+   },
+   "webqsp": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 0.0
+   },
+   "prime": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 0.0
+   },
+   "mag": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 0.0
+   },
+   "amazon": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 0.0
+   }
+  },
+  "scn": {
+   "2wiki": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 0.0
+   },
+   "hotpotqa": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 0.0
+   },
+   "metaqa": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 0.0
+   },
+   "multihoprag": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 0.0
+   },
+   "musique": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 0.0
+   },
+   "squad": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 0.0
+   },
+   "webqsp": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 0.0
+   },
+   "prime": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 0.0
+   },
+   "mag": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 0.0
+   },
+   "amazon": {
+    "eligible": false,
+    "ALL": null,
+    "ALL_base": null,
+    "call": null,
+    "edges_per_node": 0.0
+   }
+  }
+ }
+}

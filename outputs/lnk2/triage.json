@@ -1,0 +1,14 @@
+{
+ "stage": "LNK2 triage",
+ "declared_in": "docs/LNK2_SHORTCUT_LINK_SCREEN.md",
+ "utc": "2026-11-30T07:19:26Z",
+ "stage2": [
+  "sck"
+ ],
+ "relaxed_mention": false,
+ "why": {
+  "sck": "moves 12.5 points of weighted missed golds to ORDER on one set",
+  "co5": "moves at most 0.0 points",
+  "co20": "not built within the cost bound on every set"
+ }
+}

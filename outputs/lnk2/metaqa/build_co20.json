@@ -1,0 +1,14 @@
+{
+ "K_edges": 195840,
+ "pairs_before_dedup": 1429752,
+ "middles": 28054,
+ "over_bound": true,
+ "not_built": "pairs before removing repeats > 4 x K's edges",
+ "stage": "LNK2 build",
+ "declared_in": "docs/LNK2_SHORTCUT_LINK_SCREEN.md",
+ "set": "metaqa",
+ "family": "co20",
+ "nodes": 43234,
+ "utc": "2026-11-30T06:49:39Z",
+ "seconds": 0.3
+}

@@ -1,0 +1,17 @@
+{
+ "K_edges": 526,
+ "pairs_before_dedup": 20,
+ "middles": 1,
+ "over_bound": false,
+ "stage": "LNK2 build",
+ "declared_in": "docs/LNK2_SHORTCUT_LINK_SCREEN.md",
+ "set": "multihoprag",
+ "family": "co5",
+ "nodes": 609,
+ "utc": "2026-11-30T06:36:28Z",
+ "seconds": 0.0,
+ "edges": 16,
+ "edges_per_node": 0.026272577996715927,
+ "nodes_with_edges": 5,
+ "sha16": "ffdba43fbb194485"
+}

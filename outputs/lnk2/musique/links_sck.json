@@ -1,0 +1,42 @@
+{
+ "stage": "LNK2 links",
+ "declared_in": "docs/LNK2_SHORTCUT_LINK_SCREEN.md",
+ "set": "musique",
+ "family": "sck",
+ "utc": "2026-11-30T06:56:57Z",
+ "questions": 384,
+ "missed_golds": 81,
+ "moved_by_class": {
+  "ORDER": {
+   "golds": 28,
+   "weighted_to_ORDER": 1.0
+  },
+  "CROWDED": {
+   "golds": 53,
+   "weighted_to_ORDER": 0.023809523809523808
+  },
+  "NO_PATH": {
+   "golds": 0,
+   "weighted_to_ORDER": null
+  },
+  "CUT": {
+   "golds": 0,
+   "weighted_to_ORDER": null
+  }
+ },
+ "weighted_ORDER_before": 0.38235294117647056,
+ "weighted_ORDER_after": 0.39705882352941174,
+ "gold_links_base": {
+  "out_from_golds": 132782,
+  "to_same_question_golds": 610,
+  "pairs": 3072,
+  "pairs_linked": 610
+ },
+ "gold_links_family": {
+  "out_from_golds": 1826,
+  "to_same_question_golds": 28,
+  "pairs": 3072,
+  "pairs_linked": 28
+ },
+ "seconds": 7.7
+}

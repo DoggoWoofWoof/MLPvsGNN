@@ -1,0 +1,42 @@
+{
+ "stage": "LNK2 links",
+ "declared_in": "docs/LNK2_SHORTCUT_LINK_SCREEN.md",
+ "set": "2wiki",
+ "family": "co5",
+ "utc": "2026-11-30T07:11:41Z",
+ "questions": 384,
+ "missed_golds": 10,
+ "moved_by_class": {
+  "ORDER": {
+   "golds": 4,
+   "weighted_to_ORDER": 1.0
+  },
+  "CROWDED": {
+   "golds": 5,
+   "weighted_to_ORDER": 0.0
+  },
+  "NO_PATH": {
+   "golds": 1,
+   "weighted_to_ORDER": 0.0
+  },
+  "CUT": {
+   "golds": 0,
+   "weighted_to_ORDER": null
+  }
+ },
+ "weighted_ORDER_before": 0.4,
+ "weighted_ORDER_after": 0.4,
+ "gold_links_base": {
+  "out_from_golds": 44418,
+  "to_same_question_golds": 738,
+  "pairs": 1578,
+  "pairs_linked": 738
+ },
+ "gold_links_family": {
+  "out_from_golds": 2766,
+  "to_same_question_golds": 2,
+  "pairs": 1578,
+  "pairs_linked": 2
+ },
+ "seconds": 63.1
+}

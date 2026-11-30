@@ -1,0 +1,42 @@
+{
+ "stage": "LNK2 links",
+ "declared_in": "docs/LNK2_SHORTCUT_LINK_SCREEN.md",
+ "set": "hotpotqa",
+ "family": "sck",
+ "utc": "2026-11-30T07:10:29Z",
+ "questions": 384,
+ "missed_golds": 5,
+ "moved_by_class": {
+  "ORDER": {
+   "golds": 5,
+   "weighted_to_ORDER": 1.0
+  },
+  "CROWDED": {
+   "golds": 0,
+   "weighted_to_ORDER": null
+  },
+  "NO_PATH": {
+   "golds": 0,
+   "weighted_to_ORDER": null
+  },
+  "CUT": {
+   "golds": 0,
+   "weighted_to_ORDER": null
+  }
+ },
+ "weighted_ORDER_before": 1.0,
+ "weighted_ORDER_after": 1.0,
+ "gold_links_base": {
+  "out_from_golds": 64977,
+  "to_same_question_golds": 624,
+  "pairs": 768,
+  "pairs_linked": 624
+ },
+ "gold_links_family": {
+  "out_from_golds": 1268,
+  "to_same_question_golds": 0,
+  "pairs": 768,
+  "pairs_linked": 0
+ },
+ "seconds": 39.9
+}

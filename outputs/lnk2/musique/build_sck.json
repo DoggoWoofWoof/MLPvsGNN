@@ -1,0 +1,16 @@
+{
+ "K_edges": 530732,
+ "kept": 204964,
+ "over_bound": false,
+ "stage": "LNK2 build",
+ "declared_in": "docs/LNK2_SHORTCUT_LINK_SCREEN.md",
+ "set": "musique",
+ "family": "sck",
+ "nodes": 117534,
+ "utc": "2026-11-30T06:49:16Z",
+ "seconds": 12.8,
+ "edges": 204964,
+ "edges_per_node": 1.743869858934436,
+ "nodes_with_edges": 82319,
+ "sha16": "f67db038b5127bf2"
+}

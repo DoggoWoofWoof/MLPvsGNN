@@ -1,0 +1,219 @@
+{
+ "stage": "LNK2 read",
+ "declared_in": "docs/LNK2_SHORTCUT_LINK_SCREEN.md",
+ "set": "hotpotqa",
+ "utc": "2026-11-30T07:30:02Z",
+ "families": {
+  "sck": {
+   "build": {
+    "K_edges": 23892578,
+    "kept": 9492094,
+    "over_bound": false,
+    "stage": "LNK2 build",
+    "declared_in": "docs/LNK2_SHORTCUT_LINK_SCREEN.md",
+    "set": "hotpotqa",
+    "family": "sck",
+    "nodes": 5233329,
+    "utc": "2026-11-30T06:54:03Z",
+    "seconds": 128.6,
+    "edges": 9492094,
+    "edges_per_node": 1.8137774254207981,
+    "nodes_with_edges": 3362227,
+    "sha16": "a41b82b6fa00b6d2"
+   },
+   "links": {
+    "stage": "LNK2 links",
+    "declared_in": "docs/LNK2_SHORTCUT_LINK_SCREEN.md",
+    "set": "hotpotqa",
+    "family": "sck",
+    "utc": "2026-11-30T07:10:29Z",
+    "questions": 384,
+    "missed_golds": 5,
+    "moved_by_class": {
+     "ORDER": {
+      "golds": 5,
+      "weighted_to_ORDER": 1.0
+     },
+     "CROWDED": {
+      "golds": 0,
+      "weighted_to_ORDER": null
+     },
+     "NO_PATH": {
+      "golds": 0,
+      "weighted_to_ORDER": null
+     },
+     "CUT": {
+      "golds": 0,
+      "weighted_to_ORDER": null
+     }
+    },
+    "weighted_ORDER_before": 1.0,
+    "weighted_ORDER_after": 1.0,
+    "gold_links_base": {
+     "out_from_golds": 64977,
+     "to_same_question_golds": 624,
+     "pairs": 768,
+     "pairs_linked": 624
+    },
+    "gold_links_family": {
+     "out_from_golds": 1268,
+     "to_same_question_golds": 0,
+     "pairs": 768,
+     "pairs_linked": 0
+    },
+    "seconds": 39.9
+   },
+   "gates": [
+    {
+     "stage": "LNK2 gates",
+     "declared_in": "docs/LNK2_SHORTCUT_LINK_SCREEN.md",
+     "set": "hotpotqa",
+     "family": "sck",
+     "shard": [
+      0,
+      1
+     ],
+     "chunks": {
+      "22": {
+       "position": 0,
+       "questions": 128,
+       "G-U0/G-C1": [],
+       "G-F0_questions_differing": 0,
+       "seconds": 146.7
+      },
+      "17": {
+       "position": 1,
+       "questions": 128,
+       "G-U0/G-C1": [],
+       "G-F0_questions_differing": 0,
+       "seconds": 153.1
+      },
+      "33": {
+       "position": 2,
+       "questions": 128,
+       "G-U0/G-C1": [],
+       "G-F0_questions_differing": 0,
+       "seconds": 168.2
+      }
+     },
+     "positions": [
+      0,
+      1,
+      2
+     ],
+     "G-L0": {
+      "questions": 16,
+      "equal": true
+     },
+     "verdict": "PASS",
+     "utc": "2026-11-30T07:28:20Z"
+    }
+   ],
+   "pool": {
+    "questions": 384,
+    "ALL": 0.9895833333333334,
+    "ALL_base": 0.9869791666666666,
+    "nodes": 2500.0,
+    "nodes_base": 2500.0,
+    "paired": {
+     "all_diff": 0.0026041666666667407,
+     "all_diff_ci": [
+      0.0,
+      0.007877604166666606
+     ],
+     "nodes_ratio": 1.0,
+     "nodes_ratio_ci": [
+      1.0,
+      1.0
+     ]
+    },
+    "call": "LEVEL"
+   }
+  },
+  "co5": {
+   "build": {
+    "K_edges": 23892578,
+    "pairs_before_dedup": 13536230,
+    "middles": 1625667,
+    "over_bound": false,
+    "stage": "LNK2 build",
+    "declared_in": "docs/LNK2_SHORTCUT_LINK_SCREEN.md",
+    "set": "hotpotqa",
+    "family": "co5",
+    "nodes": 5233329,
+    "utc": "2026-11-30T06:56:13Z",
+    "seconds": 129.6,
+    "edges": 5457772,
+    "edges_per_node": 1.042887232963951,
+    "nodes_with_edges": 1102059,
+    "sha16": "d16c281504a406d4"
+   },
+   "links": {
+    "stage": "LNK2 links",
+    "declared_in": "docs/LNK2_SHORTCUT_LINK_SCREEN.md",
+    "set": "hotpotqa",
+    "family": "co5",
+    "utc": "2026-11-30T07:11:09Z",
+    "questions": 384,
+    "missed_golds": 5,
+    "moved_by_class": {
+     "ORDER": {
+      "golds": 5,
+      "weighted_to_ORDER": 1.0
+     },
+     "CROWDED": {
+      "golds": 0,
+      "weighted_to_ORDER": null
+     },
+     "NO_PATH": {
+      "golds": 0,
+      "weighted_to_ORDER": null
+     },
+     "CUT": {
+      "golds": 0,
+      "weighted_to_ORDER": null
+     }
+    },
+    "weighted_ORDER_before": 1.0,
+    "weighted_ORDER_after": 1.0,
+    "gold_links_base": {
+     "out_from_golds": 64977,
+     "to_same_question_golds": 624,
+     "pairs": 768,
+     "pairs_linked": 624
+    },
+    "gold_links_family": {
+     "out_from_golds": 15379,
+     "to_same_question_golds": 2,
+     "pairs": 768,
+     "pairs_linked": 2
+    },
+    "seconds": 37.7
+   },
+   "gates": [],
+   "pool": null
+  },
+  "co20": {
+   "build": {
+    "K_edges": 23892578,
+    "pairs_before_dedup": 249838502,
+    "middles": 3307008,
+    "over_bound": true,
+    "not_built": "pairs before removing repeats > 4 x K's edges",
+    "stage": "LNK2 build",
+    "declared_in": "docs/LNK2_SHORTCUT_LINK_SCREEN.md",
+    "set": "hotpotqa",
+    "family": "co20",
+    "nodes": 5233329,
+    "utc": "2026-11-30T06:57:56Z",
+    "seconds": 102.5
+   },
+   "gates": [],
+   "pool": null
+  },
+  "scn": {
+   "gates": [],
+   "pool": null
+  }
+ }
+}

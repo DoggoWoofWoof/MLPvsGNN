@@ -1,0 +1,16 @@
+{
+ "K_edges": 12941040,
+ "kept": 4423690,
+ "over_bound": false,
+ "stage": "LNK2 build",
+ "declared_in": "docs/LNK2_SHORTCUT_LINK_SCREEN.md",
+ "set": "webqsp",
+ "family": "sck",
+ "nodes": 2592894,
+ "utc": "2026-11-30T06:50:25Z",
+ "seconds": 33.4,
+ "edges": 4423690,
+ "edges_per_node": 1.706082084342823,
+ "nodes_with_edges": 1389141,
+ "sha16": "3c07094d5d875254"
+}

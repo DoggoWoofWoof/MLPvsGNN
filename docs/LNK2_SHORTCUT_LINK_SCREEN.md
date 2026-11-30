@@ -128,7 +128,118 @@ The `scn` builder and the relaxed mention family come only through the amendment
 
 ## 8. Results
 
-None yet.
+Read 13:06, after `build` of `sck`, `co5` and `co20` and `links` of the two built within the bound on all ten sets, `triage`, the stage-2 `screen` of the family it passed on the three development chunks of every set (through `zfastx.py run`; MAG in three shards; MultiHop-RAG on the laptop), `read` per set and `choose` (`outputs/lnk2/choice.json`; module sha256 prefix `00f582418b4bb28b`).
+
+### 8.1 Gates
+
+- **G-L0** (the first 16 development questions of the rebuilt pool without the family equal UNI6's recorded `r4d`): holds on every set (12 shard records).
+- **G-F0** and **G-U0/G-C1** on every screened chunk: every gate file PASS (12 gate files over the ten sets).
+
+### 8.2 Cost (stage 1)
+
+Edges each family writes, beside K's (the cost bound). `co20` stops at the guard when its pairs before removing repeats exceed four times K's edges; the column gives that multiple.
+
+| set | nodes | K's edges | `sck` edges | per node | share of K | `co5` edges | per node | within bound | `co20` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| 2Wiki | 5,989,847 | 27,286,126 | 12,390,688 | 2.07 | 45.4 | 5,680,136 | 0.95 | yes | not built: 11.1 x K in pairs |
+| HotpotQA | 5,233,329 | 23,892,578 | 9,492,094 | 1.81 | 39.7 | 5,457,772 | 1.04 | yes | not built: 10.5 x K in pairs |
+| MetaQA | 43,234 | 195,840 | 22,882 | 0.53 | 11.7 | 103,638 | 2.40 | yes | not built: 7.3 x K in pairs |
+| MultiHop-RAG | 609 | 526 | 508 | 0.83 | 96.6 | 16 | 0.03 | yes | not built: 5.2 x K in pairs |
+| MuSiQue | 117,534 | 530,732 | 204,964 | 1.74 | 38.6 | 40,776 | 0.35 | yes | not built: 10.5 x K in pairs |
+| SQuAD | 20,233 | 85,938 | 18,738 | 0.93 | 21.8 | 2,136 | 0.11 | yes | not built: 4.2 x K in pairs |
+| WebQSP | 2,592,894 | 12,941,040 | 4,423,690 | 1.71 | 34.2 | 2,010,472 | 0.78 | yes | not built: 5.3 x K in pairs |
+| Prime | 129,375 | 405,782 | 222,966 | 1.72 | 54.9 | 244,806 | 1.89 | yes | not built: 8.5 x K in pairs |
+| MAG | 1,872,968 | 7,314,156 | 2,756,424 | 1.47 | 37.7 | 2,576,342 | 1.38 | yes | not built: 11.8 x K in pairs |
+| Amazon | 1,035,542 | 3,100,934 | 2,301,238 | 2.22 | 74.2 | 816,088 | 0.79 | yes | not built: 20.6 x K in pairs |
+
+### 8.3 Missed golds that reach ORDER (stage 1)
+
+LNK1's walk re-run with the family in the knn slot over LNK1's missed golds of `r4d`: the weighted share at ORDER (best single path at least 1/2,500 of a walk's mass) before and after, in percent; then the share of CROWDED missed golds that end at ORDER.
+
+| set | missed golds | ORDER before | after `sck` | change | after `co5` | change | CROWDED to ORDER, `sck` | `co5` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2Wiki | 10 | 40.0 | 40.0 | +0.0 | 40.0 | +0.0 | 0.0 | 0.0 |
+| HotpotQA | 5 | 100.0 | 100.0 | +0.0 | 100.0 | +0.0 | - | - |
+| MetaQA | 482 | 71.9 | 69.3 | -2.6 | 62.8 | -9.1 | 2.6 | 10.8 |
+| MultiHop-RAG | 0 | - | - | - | - | - | - | - |
+| MuSiQue | 81 | 38.2 | 39.7 | +1.5 | 38.2 | +0.0 | 2.4 | 0.0 |
+| SQuAD | 2 | 0.0 | 0.0 | +0.0 | 0.0 | +0.0 | 0.0 | 0.0 |
+| WebQSP | 699 | 30.0 | 35.9 | +5.9 | 23.4 | -6.6 | 15.6 | 2.3 |
+| Prime | 70 | 17.4 | 19.1 | +1.7 | 17.4 | +0.0 | 4.3 | 3.2 |
+| MAG | 37 | 50.9 | 50.9 | +0.0 | 50.9 | +0.0 | 0.0 | 0.0 |
+| Amazon | 125 | 16.5 | 29.1 | +12.5 | 14.6 | -1.9 | 17.4 | 0.0 |
+
+### 8.4 Gold links: precision and recall against the gold
+
+Over the development questions. Precision: of the entries in gold nodes' rows, the share that point at another gold of the same question. Recall: of the ordered gold pairs of the questions, the share the store links. Percent; the base is S and R together.
+
+| set | gold pairs | base precision | `sck` precision | `co5` precision | base recall | `sck` recall | `co5` recall |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2Wiki | 1,578 | 1.66 | 0.70 | 0.07 | 46.8 | 0.6 | 0.1 |
+| HotpotQA | 768 | 0.96 | 0.00 | 0.01 | 81.2 | 0.0 | 0.3 |
+| MetaQA | 88,672 | 0.01 | 13.39 | 0.38 | 0.1 | 0.3 | 1.0 |
+| MultiHop-RAG | 1,838 | 1.75 | 0.58 | 0.00 | 83.7 | 0.2 | 0.0 |
+| MuSiQue | 3,072 | 0.46 | 1.53 | 0.00 | 19.9 | 0.9 | 0.0 |
+| SQuAD | 0 | 0.00 | 0.00 | 0.00 | - | - | - |
+| WebQSP | 622,434 | 0.02 | 10.09 | 0.18 | 0.1 | 0.1 | 0.1 |
+| Prime | 3,254 | 0.21 | 13.49 | 1.09 | 36.6 | 6.9 | 1.8 |
+| MAG | 5,468 | 2.45 | 9.28 | 3.86 | 25.4 | 4.9 | 1.9 |
+| Amazon | 17,188 | 6.05 | 13.45 | 1.07 | 20.9 | 3.4 | 0.1 |
+
+### 8.5 Triage
+
+- `sck`: moves 12.5 points of weighted missed golds to ORDER on one set.
+- `co5`: moves at most 0.0 points.
+- `co20`: not built within the cost bound on every set.
+- Stage 2: `sck`. The relaxed mention family is not triggered (LNK1's NO_PATH questions are below 2 percent of every set's development questions).
+
+### 8.6 Stage 2: the pool `r4d` with the family in the knn slot
+
+`sck` against UNI6's recorded `r4d` on the same development questions: ALL in percent, the paired difference in points with its interval, the call of the 1.0-point line, and the mean pool.
+
+| set | questions | `r4d` | with `sck` | difference | interval | call | mean pool |
+| --- | ---: | ---: | ---: | ---: | --- | --- | ---: |
+| 2Wiki | 384 | 97.40 | 97.92 | +0.52 | [+0.00, +1.30] | LEVEL | 2,500 |
+| HotpotQA | 384 | 98.70 | 98.96 | +0.26 | [+0.00, +0.79] | LEVEL | 2,500 |
+| MetaQA | 384 | 91.41 | 90.62 | -0.78 | [-1.56, +0.00] | LEVEL | 2,500 |
+| MultiHop-RAG | 384 | 100.00 | 100.00 | +0.00 | [+0.00, +0.00] | LEVEL | 609 |
+| MuSiQue | 384 | 82.29 | 81.77 | -0.52 | [-1.56, +0.52] | LEVEL | 2,500 |
+| SQuAD | 384 | 99.48 | 99.48 | +0.00 | [+0.00, +0.00] | LEVEL | 2,500 |
+| WebQSP | 384 | 91.15 | 89.58 | -1.56 | [-3.12, -0.26] | LEVEL | 2,500 |
+| Prime | 369 | 89.43 | 89.43 | +0.00 | [-1.08, +1.08] | LEVEL | 2,500 |
+| MAG | 384 | 95.05 | 95.31 | +0.26 | [-0.78, +1.30] | LEVEL | 2,500 |
+| Amazon | 384 | 86.46 | 87.50 | +1.04 | [+0.00, +2.34] | LEVEL | 2,496 |
+| **macro** | | 93.14 | 93.06 | -0.08 | | ABOVE 0, BELOW 0 | |
+
+### 8.7 The choice
+
+- `sck`: eligible; macro ALL 93.06 against the base's 93.14; ABOVE on 0 sets, BELOW on 0; does not carry.
+- `co5`: not eligible (not built within the bound, or not screened, on every set).
+- `co20`: not eligible (not built within the bound, or not screened, on every set).
+- `scn`: not eligible (not built within the bound, or not screened, on every set).
+- **Verdict: NO_LINK_FAMILY.** The link set stays base (S and R; the knn slot empty). PL8 is the user's to declare.
+
+### 8.8 Priors
+
+| prior | called | the number |
+| --- | --- | --- |
+| M1 G-L0, G-F0 and G-U0/G-C1 hold on every set and family screened | held | 12 gate files |
+| M2 `co5` within the bound on all ten; `co20` over it on at least one | held | `co5` within on 10 sets; `co20` over on 10 |
+| M3 `sck` keeps 10 to 60 percent of K's edges on every set | not held | 11.7 to 96.6 percent |
+| M4 on MuSiQue some family raises the weighted ORDER share by 5 points or more | not held | largest +1.5 points |
+| M5 every built family's precision above the base's on at least seven sets | not held | `sck` 6, `co5` 4 sets |
+| M6 at least one family goes to stage 2 | held | sck |
+| M7 no family carries | held | NO_LINK_FAMILY |
+| M8 the relaxed mention family is triggered | not held | NO_PATH questions at most 1.3 percent (WebQSP) |
+
+### 8.9 Reading
+
+- **No link family carries (NO_LINK_FAMILY).** `sck` is the only family the triage passes. In the pool it is LEVEL on every set, with a macro of 93.06 against 93.14 (-0.08). Its largest gains are Amazon +1.04 and 2Wiki +0.52; its largest losses are WebQSP -1.56, MetaQA -0.78 and MuSiQue -0.52.
+- **The census and the pool disagree on WebQSP.** `sck` moves 5.9 points of WebQSP's weighted missed golds to ORDER, yet the pool loses 1.56 points. The census follows only the golds `r4d` missed, so it cannot see golds the pool already held. The new edges add 1.71 entries to an average row, and every row's mass is split over more entries, including the rows on the paths to those held golds.
+- **The shortcut edges are precise but rare.** From gold nodes, 9 to 13 percent of `sck`'s entries point at another gold of the same question on the five knowledge-graph sets, against 0.01 to 6 percent for S and R. But `sck` links at most 6.9 percent of the gold pairs (Prime), and under 1 percent on MuSiQue. A few precise edges cannot lift golds that sit behind rows of hundreds of entries.
+- **The bridge families fail on cost or reach.** Pairs through a shared node grow fast. `co20` exceeds four times K's edges before removing repeats on every set. `co5` is within the bound, but it moves no missed gold to ORDER on any set and lowers ORDER on MetaQA (-9.1) and WebQSP (-6.6).
+- **Where this leaves links.** LNK1 found that few golds lack a path; here, no gold-free family of shortcut or bridge edges, added on all ten sets, is ABOVE the base pool on any set. The missed golds are behind crowded rows, and more edges spread a walk's mass further. What concentrates the mass on the right entries is the question, which a walk weighted by the question reads and a link rule does not. The link set stays base (S and R, the knn slot empty). Declaring it final (PL8) is the user's decision.
+
 
 ## Amendment 1 (30 Nov 2026 12:12 IST; cost and implementation only, no gold read)
 

@@ -1,0 +1,16 @@
+{
+ "K_edges": 23892578,
+ "kept": 9492094,
+ "over_bound": false,
+ "stage": "LNK2 build",
+ "declared_in": "docs/LNK2_SHORTCUT_LINK_SCREEN.md",
+ "set": "hotpotqa",
+ "family": "sck",
+ "nodes": 5233329,
+ "utc": "2026-11-30T06:54:03Z",
+ "seconds": 128.6,
+ "edges": 9492094,
+ "edges_per_node": 1.8137774254207981,
+ "nodes_with_edges": 3362227,
+ "sha16": "a41b82b6fa00b6d2"
+}

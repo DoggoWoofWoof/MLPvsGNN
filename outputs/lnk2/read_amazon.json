@@ -1,0 +1,219 @@
+{
+ "stage": "LNK2 read",
+ "declared_in": "docs/LNK2_SHORTCUT_LINK_SCREEN.md",
+ "set": "amazon",
+ "utc": "2026-11-30T07:29:54Z",
+ "families": {
+  "sck": {
+   "build": {
+    "K_edges": 3100934,
+    "kept": 2301238,
+    "over_bound": false,
+    "stage": "LNK2 build",
+    "declared_in": "docs/LNK2_SHORTCUT_LINK_SCREEN.md",
+    "set": "amazon",
+    "family": "sck",
+    "nodes": 1035542,
+    "utc": "2026-11-30T06:52:34Z",
+    "seconds": 37.9,
+    "edges": 2301238,
+    "edges_per_node": 2.2222546260798692,
+    "nodes_with_edges": 749918,
+    "sha16": "501f046a07180a63"
+   },
+   "links": {
+    "stage": "LNK2 links",
+    "declared_in": "docs/LNK2_SHORTCUT_LINK_SCREEN.md",
+    "set": "amazon",
+    "family": "sck",
+    "utc": "2026-11-30T06:57:54Z",
+    "questions": 384,
+    "missed_golds": 125,
+    "moved_by_class": {
+     "ORDER": {
+      "golds": 23,
+      "weighted_to_ORDER": 0.9418604651162791
+     },
+     "CROWDED": {
+      "golds": 96,
+      "weighted_to_ORDER": 0.17433665008291868
+     },
+     "NO_PATH": {
+      "golds": 6,
+      "weighted_to_ORDER": 0.0
+     },
+     "CUT": {
+      "golds": 0,
+      "weighted_to_ORDER": null
+     }
+    },
+    "weighted_ORDER_before": 0.16538461538461535,
+    "weighted_ORDER_after": 0.29054487179487176,
+    "gold_links_base": {
+     "out_from_golds": 59325,
+     "to_same_question_golds": 3592,
+     "pairs": 17188,
+     "pairs_linked": 3592
+    },
+    "gold_links_family": {
+     "out_from_golds": 4400,
+     "to_same_question_golds": 592,
+     "pairs": 17188,
+     "pairs_linked": 592
+    },
+    "seconds": 25.1
+   },
+   "gates": [
+    {
+     "stage": "LNK2 gates",
+     "declared_in": "docs/LNK2_SHORTCUT_LINK_SCREEN.md",
+     "set": "amazon",
+     "family": "sck",
+     "shard": [
+      0,
+      1
+     ],
+     "chunks": {
+      "7": {
+       "position": 0,
+       "questions": 128,
+       "G-U0/G-C1": [],
+       "G-F0_questions_differing": 0,
+       "seconds": 89.6
+      },
+      "11": {
+       "position": 1,
+       "questions": 128,
+       "G-U0/G-C1": [],
+       "G-F0_questions_differing": 0,
+       "seconds": 80.3
+      },
+      "5": {
+       "position": 2,
+       "questions": 128,
+       "G-U0/G-C1": [],
+       "G-F0_questions_differing": 0,
+       "seconds": 90.1
+      }
+     },
+     "positions": [
+      0,
+      1,
+      2
+     ],
+     "G-L0": {
+      "questions": 16,
+      "equal": true
+     },
+     "verdict": "PASS",
+     "utc": "2026-11-30T07:25:23Z"
+    }
+   ],
+   "pool": {
+    "questions": 384,
+    "ALL": 0.875,
+    "ALL_base": 0.8645833333333334,
+    "nodes": 2496.2708333333335,
+    "nodes_base": 2496.2578125,
+    "paired": {
+     "all_diff": 0.01041666666666663,
+     "all_diff_ci": [
+      0.0,
+      0.0234375
+     ],
+     "nodes_ratio": 1.0000052161412447,
+     "nodes_ratio_ci": [
+      1.0,
+      1.0000156954825261
+     ]
+    },
+    "call": "LEVEL"
+   }
+  },
+  "co5": {
+   "build": {
+    "K_edges": 3100934,
+    "pairs_before_dedup": 2097760,
+    "middles": 210232,
+    "over_bound": false,
+    "stage": "LNK2 build",
+    "declared_in": "docs/LNK2_SHORTCUT_LINK_SCREEN.md",
+    "set": "amazon",
+    "family": "co5",
+    "nodes": 1035542,
+    "utc": "2026-11-30T06:53:11Z",
+    "seconds": 36.8,
+    "edges": 816088,
+    "edges_per_node": 0.7880781272029527,
+    "nodes_with_edges": 183430,
+    "sha16": "ad85d50215faa7c2"
+   },
+   "links": {
+    "stage": "LNK2 links",
+    "declared_in": "docs/LNK2_SHORTCUT_LINK_SCREEN.md",
+    "set": "amazon",
+    "family": "co5",
+    "utc": "2026-11-30T06:58:19Z",
+    "questions": 384,
+    "missed_golds": 125,
+    "moved_by_class": {
+     "ORDER": {
+      "golds": 23,
+      "weighted_to_ORDER": 0.8837209302325582
+     },
+     "CROWDED": {
+      "golds": 96,
+      "weighted_to_ORDER": 0.0
+     },
+     "NO_PATH": {
+      "golds": 6,
+      "weighted_to_ORDER": 0.0
+     },
+     "CUT": {
+      "golds": 0,
+      "weighted_to_ORDER": null
+     }
+    },
+    "weighted_ORDER_before": 0.16538461538461535,
+    "weighted_ORDER_after": 0.14615384615384613,
+    "gold_links_base": {
+     "out_from_golds": 59325,
+     "to_same_question_golds": 3592,
+     "pairs": 17188,
+     "pairs_linked": 3592
+    },
+    "gold_links_family": {
+     "out_from_golds": 931,
+     "to_same_question_golds": 10,
+     "pairs": 17188,
+     "pairs_linked": 10
+    },
+    "seconds": 27.0
+   },
+   "gates": [],
+   "pool": null
+  },
+  "co20": {
+   "build": {
+    "K_edges": 3100934,
+    "pairs_before_dedup": 63960696,
+    "middles": 622738,
+    "over_bound": true,
+    "not_built": "pairs before removing repeats > 4 x K's edges",
+    "stage": "LNK2 build",
+    "declared_in": "docs/LNK2_SHORTCUT_LINK_SCREEN.md",
+    "set": "amazon",
+    "family": "co20",
+    "nodes": 1035542,
+    "utc": "2026-11-30T06:53:41Z",
+    "seconds": 30.1
+   },
+   "gates": [],
+   "pool": null
+  },
+  "scn": {
+   "gates": [],
+   "pool": null
+  }
+ }
+}
