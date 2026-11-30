@@ -1,0 +1,101 @@
+{
+ "stage": "UNI10 gates",
+ "declared_in": "docs/UNI10_UNION_OF_ORDERS.md",
+ "set": "mag",
+ "variants": [
+  "base",
+  "u7"
+ ],
+ "cell": "dense_top200+FULL:h3_bf_v2000~cs-fu",
+ "list_b": 5000,
+ "steps": 3,
+ "alpha": 0.15,
+ "alpha_d": 0.05,
+ "seeds": 5,
+ "feed": 50,
+ "k_rrf": 60,
+ "n_pool": 2500,
+ "stores": [
+  "knn",
+  "ner",
+  "structural"
+ ],
+ "shard": [
+  3,
+  5
+ ],
+ "chunks": {
+  "18": {
+   "position": 3,
+   "questions": 128,
+   "G-U0": [],
+   "G-F1": [],
+   "G-F0_questions_differing": 0,
+   "G-Q0_checked": 4,
+   "G-Q0_differing": 0,
+   "G-Q1": "PASS",
+   "cut_questions": 0,
+   "e_cut_questions": 125,
+   "seconds": 2085.9,
+   "seconds_node_scores": 62.3,
+   "seconds_rank_walk": 737.1,
+   "seconds_e": 534.8
+  },
+  "13": {
+   "position": 8,
+   "questions": 128,
+   "G-U0": [],
+   "G-F1": [],
+   "G-F0_questions_differing": 0,
+   "G-Q0_checked": 4,
+   "G-Q0_differing": 0,
+   "G-Q1": "PASS",
+   "cut_questions": 1,
+   "e_cut_questions": 128,
+   "seconds": 1514.5,
+   "seconds_node_scores": 64.9,
+   "seconds_rank_walk": 696.7,
+   "seconds_e": 274.3
+  },
+  "2": {
+   "position": 13,
+   "questions": 128,
+   "G-U0": [],
+   "G-F1": [],
+   "G-F0_questions_differing": 0,
+   "G-Q0_checked": 4,
+   "G-Q0_differing": 0,
+   "G-Q1": "PASS",
+   "cut_questions": 0,
+   "e_cut_questions": 125,
+   "seconds": 1063.2,
+   "seconds_node_scores": 41.9,
+   "seconds_rank_walk": 533.6,
+   "seconds_e": 173.3
+  },
+  "20": {
+   "position": 18,
+   "questions": 105,
+   "G-U0": [],
+   "G-F1": [],
+   "G-F0_questions_differing": 0,
+   "G-Q0_checked": 4,
+   "G-Q0_differing": 0,
+   "G-Q1": "PASS",
+   "cut_questions": 0,
+   "e_cut_questions": 104,
+   "seconds": 821.2,
+   "seconds_node_scores": 39.6,
+   "seconds_rank_walk": 407.3,
+   "seconds_e": 131.8
+  }
+ },
+ "positions": [
+  3,
+  8,
+  13,
+  18
+ ],
+ "verdict": "PASS",
+ "utc": "2026-11-30T21:03:15Z"
+}

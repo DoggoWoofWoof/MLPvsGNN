@@ -2,9 +2,9 @@
  "stage": "UNI10 read",
  "declared_in": "docs/UNI10_UNION_OF_ORDERS.md",
  "set": "hotpotqa",
- "utc": "2026-11-30T16:20:57Z",
+ "utc": "2026-11-30T22:13:22Z",
  "G-W1": {
-  "questions": 384,
+  "questions": 7405,
   "equal": true
  },
  "G-R1": {
@@ -27,12 +27,17 @@
     "golds_in_pool": 0.98828125,
     "mean_nodes": 2122.3072916666665
    },
-   "heldout": null,
+   "heldout": {
+    "questions": 7021,
+    "ALL": 0.9850448654037887,
+    "golds_in_pool": 0.9908132744623273,
+    "mean_nodes": 2125.102407064521
+   },
    "all": {
-    "questions": 384,
-    "ALL": 0.9791666666666666,
-    "golds_in_pool": 0.98828125,
-    "mean_nodes": 2122.3072916666665
+    "questions": 7405,
+    "ALL": 0.9847400405131668,
+    "golds_in_pool": 0.9906819716407833,
+    "mean_nodes": 2124.9574611748817
    }
   },
   "r4d": {
@@ -102,11 +107,16 @@
     "golds_in_pool": 0.9934895833333334,
     "mean_nodes": 2500.0
    },
-   "heldout": null,
+   "heldout": {
+    "questions": 7021,
+    "ALL": 0.9901723401224897,
+    "golds_in_pool": 0.9938755163082182,
+    "mean_nodes": 2500.0
+   },
    "all": {
-    "questions": 384,
-    "ALL": 0.9895833333333334,
-    "golds_in_pool": 0.9934895833333334,
+    "questions": 7405,
+    "ALL": 0.9901417960837272,
+    "golds_in_pool": 0.9938555030384875,
     "mean_nodes": 2500.0
    }
   },
