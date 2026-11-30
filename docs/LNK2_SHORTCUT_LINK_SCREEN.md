@@ -129,3 +129,8 @@ The `scn` builder and the relaxed mention family come only through the amendment
 ## 8. Results
 
 None yet.
+
+## Amendment 1 (30 Nov 2026 12:12 IST; cost and implementation only, no gold read)
+
+1. **`scn` is over the cost bound on MultiHop-RAG, so it cannot be chosen, and its builder is not written.** The count of the edges `scn` would write was made without vectors: per node, the smaller of 10 and its two-step candidates over S and R, excluding itself and its direct neighbours. On MultiHop-RAG it is 6,080 edges (609 nodes, one with fewer than 10 candidates), against K's 526. The cost bound needs every set, so no `scn` row runs, and the GPU builder named in section 2 is dropped.
+2. **The host builds run through a small driver outside the repository.** For each host set, it loads the set's stores once and calls `zlnk2.cmd_build` for `sck`, `co5` and `co20` in turn (jobs `l2b-<set>`). The build records and store files are the module's own. MultiHop-RAG was built on the laptop with the module's own command. There, `co20` stopped at the memory guard: its pairs before removing repeats are more than 4 x K's edges. It is therefore over the bound on that set and cannot be chosen.
