@@ -1,0 +1,122 @@
+{
+ "stage": "UNI13 gates",
+ "declared_in": "docs/UNI13_RELATION_NAME_SPLIT.md",
+ "set": "amazon",
+ "variants": [
+  "base",
+  "r4d",
+  "qrank",
+  "u7",
+  "nr4",
+  "nqrank",
+  "u7n",
+  "pB",
+  "pBrank",
+  "pBn",
+  "pBnq"
+ ],
+ "cell": "dense_top200+FULL:h3_bf_v2000~cs-fu",
+ "list_b": 5000,
+ "steps": 3,
+ "alpha": 0.15,
+ "alpha_d": 0.05,
+ "seeds": 5,
+ "feed": 50,
+ "k_rrf": 60,
+ "n_pool": 2500,
+ "stores": [
+  "knn",
+  "ner",
+  "structural"
+ ],
+ "shard": [
+  0,
+  1
+ ],
+ "chunks": {
+  "7": {
+   "position": 0,
+   "questions": 128,
+   "G-U0": [],
+   "G-F1": [],
+   "G-F0_questions_differing": 0,
+   "G-Q0_checked": 4,
+   "G-Q0_differing": 0,
+   "G-Q1": "PASS",
+   "cut_questions": 0,
+   "e_cut_questions": 0,
+   "questions_Bn_not_B": 128,
+   "questions_Bnq_not_Br": 128,
+   "seconds": 334.0,
+   "seconds_node_scores": 19.8,
+   "seconds_lists": {
+    "rank": 54.0,
+    "rel": 35.9,
+    "relq": 58.5,
+    "E": 81.5
+   }
+  },
+  "11": {
+   "position": 1,
+   "questions": 128,
+   "G-U0": [],
+   "G-F1": [],
+   "G-F0_questions_differing": 0,
+   "G-Q0_checked": 4,
+   "G-Q0_differing": 0,
+   "G-Q1": "PASS",
+   "cut_questions": 0,
+   "e_cut_questions": 0,
+   "questions_Bn_not_B": 128,
+   "questions_Bnq_not_Br": 128,
+   "seconds": 309.1,
+   "seconds_node_scores": 20.3,
+   "seconds_lists": {
+    "rank": 53.2,
+    "rel": 37.0,
+    "relq": 60.2,
+    "E": 56.8
+   }
+  },
+  "5": {
+   "position": 2,
+   "questions": 128,
+   "G-U0": [],
+   "G-F1": [],
+   "G-F0_questions_differing": 0,
+   "G-Q0_checked": 4,
+   "G-Q0_differing": 0,
+   "G-Q1": "PASS",
+   "cut_questions": 0,
+   "e_cut_questions": 0,
+   "questions_Bn_not_B": 128,
+   "questions_Bnq_not_Br": 128,
+   "seconds": 298.6,
+   "seconds_node_scores": 22.7,
+   "seconds_lists": {
+    "rank": 49.6,
+    "rel": 35.5,
+    "relq": 55.7,
+    "E": 54.8
+   }
+  }
+ },
+ "positions": [
+  0,
+  1,
+  2
+ ],
+ "relations": [
+  {
+   "utc": "2026-11-30T21:37:44Z",
+   "built_here": false,
+   "names_sha256": "171508a0587d4d6bbc60e2ef47411238a83a5db98913924688c3bb5be8ed2197",
+   "rels_sha256": "a745c6be674b2628a4ec44570e6a9d997bb9bb39ee9329d8ca0f58a16cf573fe",
+   "G-L0": "PASS",
+   "types": 5,
+   "rows_with_several_types": 764982
+  }
+ ],
+ "verdict": "PASS",
+ "utc": "2026-11-30T21:53:26Z"
+}

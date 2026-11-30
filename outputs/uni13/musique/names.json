@@ -1,0 +1,15 @@
+{
+ "stage": "UNI13 relation names",
+ "declared_in": "docs/UNI13_RELATION_NAME_SPLIT.md",
+ "set": "musique",
+ "package": "musique",
+ "types": 1,
+ "one_type": true,
+ "raw": [
+  "title_mention"
+ ],
+ "names": [
+  "title mention"
+ ],
+ "utc": "2026-11-30T18:41:29Z"
+}

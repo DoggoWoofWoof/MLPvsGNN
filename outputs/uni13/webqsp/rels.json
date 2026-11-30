@@ -1,0 +1,20 @@
+{
+ "stage": "UNI13 relation arrays",
+ "declared_in": "docs/UNI13_RELATION_NAME_SPLIT.md",
+ "set": "webqsp",
+ "edge_file": "structural.npz",
+ "edges": 8309195,
+ "entries": 11816576,
+ "relations": 7058,
+ "entries_with_several": 4332779,
+ "max_relations_per_entry": 18,
+ "store_indptr_sha256": "a1b3c3c1e552f2afee0c14766477d067b809d633b98f71a943d7d382c8fcd021",
+ "store_col_sha256": "744ca7e49be920b10668686c4e689af0934146773e377e25b088c2f59e44a32b",
+ "file": "rels.npz",
+ "sha256": "0213d28a54b448feb999f6eddd7b5de03a2f6e13a742748ded6e34bed2df2843",
+ "G-L0": "PASS",
+ "seconds": 21.2,
+ "peak_gb": 2.02,
+ "utc": "2026-11-30T21:15:06Z",
+ "rows_with_several_types": 1610324
+}

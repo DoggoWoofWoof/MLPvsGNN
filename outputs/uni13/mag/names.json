@@ -1,0 +1,34 @@
+{
+ "stage": "UNI13 relation names",
+ "declared_in": "docs/UNI13_RELATION_NAME_SPLIT.md",
+ "set": "mag",
+ "package": "stark_mag",
+ "types": 4,
+ "one_type": false,
+ "raw": [
+  "author___affiliated_with___institution",
+  "paper___cites___paper",
+  "paper___has_topic___field_of_study",
+  "author___writes___paper"
+ ],
+ "names": [
+  "author affiliated with institution",
+  "paper cites paper",
+  "paper has topic field of study",
+  "author writes paper"
+ ],
+ "utc": "2026-11-30T21:14:44Z",
+ "file": "relvec.npy",
+ "sha256": "819b38784dda525612fc984c1ff51b9fd21fca47ec3334384d4316f2a54790be",
+ "shape": [
+  4,
+  1152
+ ],
+ "revisions": {
+  "gtemodern": "e7f32e3c00f91d699e8c43b53106206bcc72bb22",
+  "granitesm": "2ab6fa8ea2d674564defd37171ae19079b864b33"
+ },
+ "device": "cpu",
+ "fusion": "zenc3v.fuse (sqrt(0.5) gtemodern ; sqrt(0.5) granitesm)",
+ "seconds": 0.2
+}

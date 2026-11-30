@@ -1,0 +1,44 @@
+{
+ "stage": "UNI13 relation names",
+ "declared_in": "docs/UNI13_RELATION_NAME_SPLIT.md",
+ "set": "metaqa",
+ "package": "metaqa",
+ "types": 9,
+ "one_type": false,
+ "raw": [
+  "directed_by",
+  "has_genre",
+  "has_imdb_rating",
+  "has_imdb_votes",
+  "has_tags",
+  "in_language",
+  "release_year",
+  "starred_actors",
+  "written_by"
+ ],
+ "names": [
+  "directed by",
+  "has genre",
+  "has imdb rating",
+  "has imdb votes",
+  "has tags",
+  "in language",
+  "release year",
+  "starred actors",
+  "written by"
+ ],
+ "utc": "2026-11-30T21:13:02Z",
+ "file": "relvec.npy",
+ "sha256": "400e312744d38e722bb3fb42758ada966bef669f744a64ef1bbdf3cf05b03894",
+ "shape": [
+  9,
+  1152
+ ],
+ "revisions": {
+  "gtemodern": "e7f32e3c00f91d699e8c43b53106206bcc72bb22",
+  "granitesm": "2ab6fa8ea2d674564defd37171ae19079b864b33"
+ },
+ "device": "cpu",
+ "fusion": "zenc3v.fuse (sqrt(0.5) gtemodern ; sqrt(0.5) granitesm)",
+ "seconds": 29.1
+}

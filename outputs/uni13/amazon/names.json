@@ -1,0 +1,36 @@
+{
+ "stage": "UNI13 relation names",
+ "declared_in": "docs/UNI13_RELATION_NAME_SPLIT.md",
+ "set": "amazon",
+ "package": "stark_amazon",
+ "types": 5,
+ "one_type": false,
+ "raw": [
+  "also_buy",
+  "also_view",
+  "has_brand",
+  "has_category",
+  "has_color"
+ ],
+ "names": [
+  "also buy",
+  "also view",
+  "has brand",
+  "has category",
+  "has color"
+ ],
+ "utc": "2026-11-30T21:14:44Z",
+ "file": "relvec.npy",
+ "sha256": "171508a0587d4d6bbc60e2ef47411238a83a5db98913924688c3bb5be8ed2197",
+ "shape": [
+  5,
+  1152
+ ],
+ "revisions": {
+  "gtemodern": "e7f32e3c00f91d699e8c43b53106206bcc72bb22",
+  "granitesm": "2ab6fa8ea2d674564defd37171ae19079b864b33"
+ },
+ "device": "cpu",
+ "fusion": "zenc3v.fuse (sqrt(0.5) gtemodern ; sqrt(0.5) granitesm)",
+ "seconds": 0.2
+}

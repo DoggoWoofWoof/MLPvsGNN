@@ -1,0 +1,62 @@
+{
+ "stage": "UNI13 relation names",
+ "declared_in": "docs/UNI13_RELATION_NAME_SPLIT.md",
+ "set": "prime",
+ "package": "stark_prime",
+ "types": 18,
+ "one_type": false,
+ "raw": [
+  "ppi",
+  "carrier",
+  "enzyme",
+  "target",
+  "transporter",
+  "contraindication",
+  "indication",
+  "off-label use",
+  "synergistic interaction",
+  "associated with",
+  "parent-child",
+  "phenotype absent",
+  "phenotype present",
+  "side effect",
+  "interacts with",
+  "linked to",
+  "expression present",
+  "expression absent"
+ ],
+ "names": [
+  "ppi",
+  "carrier",
+  "enzyme",
+  "target",
+  "transporter",
+  "contraindication",
+  "indication",
+  "off-label use",
+  "synergistic interaction",
+  "associated with",
+  "parent-child",
+  "phenotype absent",
+  "phenotype present",
+  "side effect",
+  "interacts with",
+  "linked to",
+  "expression present",
+  "expression absent"
+ ],
+ "utc": "2026-11-30T21:14:44Z",
+ "file": "relvec.npy",
+ "sha256": "5688fbf6c5cccd1f90afa57f1129a7d029aee2e7007b6efb5040fa4b774d6420",
+ "shape": [
+  18,
+  1152
+ ],
+ "revisions": {
+  "gtemodern": "e7f32e3c00f91d699e8c43b53106206bcc72bb22",
+  "granitesm": "2ab6fa8ea2d674564defd37171ae19079b864b33"
+ },
+ "device": "cpu",
+ "fusion": "zenc3v.fuse (sqrt(0.5) gtemodern ; sqrt(0.5) granitesm)",
+ "seconds": 0.4
+}

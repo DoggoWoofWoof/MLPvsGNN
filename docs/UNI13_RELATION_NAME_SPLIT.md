@@ -170,3 +170,35 @@ Written after G-L0 stopped the STaRK rows, before any STaRK chunk ran. MetaQA's 
 - MetaQA and WebQSP: nothing reruns.
 
 **Priors.** P1's clause on the STaRK stores did not hold as declared, and the read reports it as not held. P2 to P8 are unchanged and are read under the amended rule.
+
+## 8. Amendment 2 (1 Dec 2026 03:47 IST, declared after the choice and before any held-out chunk): the held-out run of `u7n`
+
+`choose` ran over the ten sets on the development chunks and wrote `outputs/uni13/choice.json`: the choice is **`u7n`** (macro development ALL 94.87, against `u7`'s 93.77; 0.95 on seven sets). The choice record, the five typed sets' reads and the development gate files are committed with this amendment. The development results are filed as section 9. Section 4 puts the held-out run of a new choice in an amendment declared after the choice; this is it. The module is unchanged (sha256 prefix `58898468871c7796`), and so are the variant, the lists, the constants, the relation arrays and the gates.
+
+**Rows.** `zuni13.py screen --only u7n --chunks 0` runs through `zfastx.py run` (5811c36c) on every chunk outside the development positions 0, 1, 2 of the five typed sets. It computes the walk alone (`base`) beside `u7n`, which needs A, B, D (for E's seeds), Bn, Bnq, C, Dn, Dnq and E. The rows are sharded by chunk position, from the development rows' measured seconds per chunk:
+- MAG six shards (`u13h-mag-0` to `u13h-mag-5`, 10 GB each), WebQSP three (`u13h-webqsp-0` to `-2`, 10 GB each), Prime two (`u13h-prime-0`, `-1`, 3 GB each);
+- MetaQA (`u13h-metaqa`, 3 GB) and Amazon (`u13h-amazon`, 6 GB) one each.
+
+The relation arrays are the ones the development rows loaded (G-L0 at every load). The chunk files go to `outputs/uni13/<set>/scr_u7n_c*.npz`, the gate files to `gate_u7n_*.json`.
+
+On 2Wiki, HotpotQA, MuSiQue, SQuAD and MultiHop-RAG, `u7n` is `u7` for every question (G-L1). Their held-out pools are UNI10 Amendment 1's held-out `u7` pools, and nothing runs there.
+
+**Gates.** G-L0 at every load. G-U0, G-F0, G-F1, G-Q0 and G-Q1 on every held-out chunk (the screen stops at the first failure). G-W1 on every held-out question: the walk-alone column against UNI1's recorded whole-split `bfh3fu`, and against the walk column of UNI10 Amendment 1's held-out records, question by question.
+
+**Read.**
+- Per typed set: `read` gives ALL and the mean pool of `base` and `u7n` on the held-out questions and on the whole split.
+- Per typed set on the held-out questions, two paired differences on the same questions:
+  - `u7n` minus `u7`, with `u7` from UNI10 Amendment 1's held-out chunk files;
+  - `u7n` minus `base`.
+- Each difference gets an interval: a paired bootstrap over questions, by the formula of `zpl2g.paired`, with 2,000 resamples from a generator seeded 20261201 for each set and each comparison. Each also gets the call of the 1.0-point line (`zdrp2.gain_call`): ABOVE when the lower end is above +1.0 point, BELOW when the upper end is below −1.0 point, else LEVEL.
+- Over the ten sets: the macro held-out ALL of `base`, `u7` and `u7n` (the five one-type sets entering `u7n` with `u7`'s held-out values), and the number of sets at 0.95 on the whole split.
+
+Nothing is adopted here: the read is the held-out figure of the development choice.
+
+**Priors (written before any held-out row of `u7n`; `u7`'s held-out read had been run, with macro 93.50 and 0.95 on five sets on the whole split).**
+- **H1.** G-L0, G-U0, G-F0, G-F1, G-Q0, G-Q1 and G-W1 hold on every held-out chunk of the five typed sets.
+- **H2.** The held-out macro ALL of `u7n` is above `u7`'s (93.50).
+- **H3.** Against `u7` the call is ABOVE on at least two of MetaQA, WebQSP and Prime (development: +3.4, +3.9 and +3.0).
+- **H4.** Against `u7` the call is BELOW on no set (development: no typed set below `u7`).
+- **H5.** The held-out macro ALL of `u7n` is within 1.0 point of its development macro (94.87).
+- **H6.** On the whole split `u7n` reaches 0.95 on at least seven of the ten sets (development: seven).
