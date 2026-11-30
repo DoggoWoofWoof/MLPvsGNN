@@ -1,0 +1,76 @@
+{
+ "stage": "UNI8 read",
+ "declared_in": "docs/UNI8_GRAPH_NEEDS_AND_SWITCH.md",
+ "set": "multihoprag",
+ "utc": "2026-11-30T07:01:50Z",
+ "questions": 384,
+ "dev_questions": 384,
+ "G-W1": {
+  "questions": 384,
+  "equal": true
+ },
+ "G-R1": {
+  "questions": 384,
+  "equal": true
+ },
+ "G-R3": {
+  "questions": 384,
+  "equal": true
+ },
+ "fixed": {
+  "A": {
+   "dev": {
+    "ALL": 1.0,
+    "mean_nodes": 608.2083333333334
+   }
+  },
+  "B": {
+   "dev": {
+    "ALL": 1.0,
+    "mean_nodes": 608.0026041666666
+   }
+  },
+  "C": {
+   "dev": {
+    "ALL": 1.0,
+    "mean_nodes": 609.0
+   }
+  },
+  "D": {
+   "dev": {
+    "ALL": 1.0,
+    "mean_nodes": 608.0026041666666
+   }
+  },
+  "F": {
+   "dev": {
+    "ALL": 1.0,
+    "mean_nodes": 609.0
+   }
+  },
+  "F3": {
+   "dev": {
+    "ALL": 1.0,
+    "mean_nodes": 609.0
+   }
+  },
+  "FABD": {
+   "dev": {
+    "ALL": 1.0,
+    "mean_nodes": 608.2083333333334
+   }
+  },
+  "FAB": {
+   "dev": {
+    "ALL": 1.0,
+    "mean_nodes": 608.2083333333334
+   }
+  },
+  "FBD": {
+   "dev": {
+    "ALL": 1.0,
+    "mean_nodes": 608.0026041666666
+   }
+  }
+ }
+}
