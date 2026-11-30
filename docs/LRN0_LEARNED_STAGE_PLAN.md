@@ -87,12 +87,19 @@ These values come from outputs/exh1/taxonomy.json. It stores the type count as l
 
 ## 4. Protocol
 
-- **Training questions.** Each set's train split, never the screening chunks:
-  - development chunks 0 to 2 select;
-  - held-out chunks are read once per declared model;
-  - the eval or test split (s1eval) is never read.
-
-  WebQSP trains (the user, 27 Oct). L0 lists each set's train split and its size; a set without one is read zero-shot only.
+- **Where the screening questions come from.** The development chunks (positions 0 to 2) and the held-out chunks (positions 3 and up) are both chunks of the eval carve: s1eval for the seven sets (`zbrg1.load`), the test split for the STaRK sets (`zstk3`). Development chunks select; held-out chunks are read once per declared model. **No eval-carve or test question is ever trained on.**
+- **Training questions** come from the train side, disjoint by carve:
+  - **The six sets with a train split:** M3b's fit carve (outputs/m3b/carves.json): MetaQA 5,960, SQuAD 5,856, MuSiQue 4,601, HotpotQA 5,930, 2Wiki 5,928, WebQSP 1,239. WebQSP's is the non-holdout half; WebQSP trains (the user, 27 Oct).
+    - The select carve (about 1,500 per set; WebQSP 310) is for early stopping and choice and never trains a weight.
+    - A larger fit carve may be drawn from the train splits (MetaQA 329,282 questions; WebQSP has only 1,549) only by a declared rule.
+  - **STaRK:**
+    - the train split (Prime 6,162, MAG 7,993, Amazon 5,910) trains;
+    - the dev split (2,241, 2,665, 1,548) is for early stopping.
+  - **MultiHop-RAG** has no train split. Its only questions outside the eval carve are s1sel's 224. JNT1 split those 112 to fit and 112 to read. L0 states whether MultiHop-RAG trains on them or is read zero-shot only.
+- **First-stage lists for the training questions do not exist yet.**
+  - The e3v dense lists exist for the eval carve only; `zpl2g.load_source` stops on any other carve.
+  - STaRK's `first.npz` covers only the test rows.
+  - L0(c) builds them: e3v query vectors and dense top-5,000 lists for every training and select question, in the same form as the eval carve's. JNT2 built its e3v seeds for s1sel this way (outputs/jnt2/<ds>/seeds5.npz).
 - **Three reads per model:**
   1. **In-domain:** one model trained on all ten train splits. This is the main number.
   2. **Left one graph out:** ten models, each trained without one set and read on it. This is the generalisation claim. EXH1 supports no finer folds.
@@ -117,9 +124,16 @@ These values come from outputs/exh1/taxonomy.json. It stores the type count as l
 ## 5. Stages, in the user's order: walks, then pools, then ranking
 
 - **L0, measure (no training; host CPU).**
-  - **(a) EXH1 Part D, the census under `u7n`.** For every missed gold: its rank in each of the 13 lists (A, B, C, D, Br, Dr, Bn, Dn, Bnq, Dnq, E and UNI14's Ef, En), its LNK1 walk class, and whether the union of the lists holds it within 2,500, 5,000, 10,000 or 20,000 nodes.
+  - **(a) EXH1 Part D, the census under `u7n`.**
+    - For every missed gold: its rank in each of the 13 lists (A, B, C, D, Br, Dr, Bn, Dn, Bnq, Dnq, E and UNI14's Ef, En), each as built and cut at 5,000.
+    - Its LNK1 walk class under `u7n`'s pool. LNK1 hard-codes `r4d`'s pool, and a class depends on the pool through the walk from the golds inside it. L0 therefore imports `zlnk1`'s `Walker` and `classify` and does not edit `zlnk1`.
+    - Whether the fused union of the lists holds it within 2,500, 5,000, 10,000 or 20,000 nodes.
+    - On the five one-type sets `u7n` is `u7` (UNI13 `SAME_AS`), and the relation lists are the plain ones.
   - **(b) The candidate set's ceiling.** The share of golds in the union plus a capped three-step expansion (20,000 and 50,000 nodes), and its size per question. Nothing above this ceiling is learnable without new links.
-  - **(c) Training data.** Each set's train split and the host seconds per question to compile the MLP's path features, to size the training sets.
+  - **(c) Training data.**
+    - The e3v query vectors and dense lists for the fit and select carves (section 4).
+    - The host seconds per question to build the 13 lists and compile the MLP's path features, to size the training sets.
+    - No helper yet splits a candidate's mass by link label or relation type. The nearest are `zlnk1.Walker.best`, `zuni13.rlayers` and `zjnt1.feats`, so L0 measures that cost on new code.
 
   L0 says how much of the gap is generation (in no list) and how much is ordering (in some list), under the current configuration.
 - **L1, the learned walk.**
