@@ -1,0 +1,475 @@
+{
+ "stage": "EXH1 Amendment 2",
+ "declared_in": "docs/EXH1_UNLEARNED_EXHAUSTION.md",
+ "utc": "2026-11-30T23:15:26Z",
+ "module_sha256_16": "3790fb583d5c10f9",
+ "views": {
+  "G": {
+   "2": {
+    "groups": [
+     {
+      "sets": [
+       "2wiki",
+       "hotpotqa",
+       "metaqa",
+       "musique",
+       "squad",
+       "webqsp",
+       "prime",
+       "mag",
+       "amazon"
+      ],
+      "min_within": 0.96,
+      "stable": true
+     },
+     {
+      "sets": [
+       "multihoprag"
+      ],
+      "min_within": 1.0,
+      "stable": true
+     }
+    ],
+    "all_stable": true,
+    "silhouette": 0.4168471041047897
+   },
+   "3": {
+    "groups": [
+     {
+      "sets": [
+       "2wiki",
+       "hotpotqa",
+       "musique",
+       "squad",
+       "prime",
+       "mag",
+       "amazon"
+      ],
+      "min_within": 0.556,
+      "stable": false
+     },
+     {
+      "sets": [
+       "metaqa",
+       "webqsp"
+      ],
+      "min_within": 0.917,
+      "stable": true
+     },
+     {
+      "sets": [
+       "multihoprag"
+      ],
+      "min_within": 1.0,
+      "stable": true
+     }
+    ],
+    "all_stable": false,
+    "silhouette": 0.2590579902335982
+   },
+   "4": {
+    "groups": [
+     {
+      "sets": [
+       "2wiki",
+       "hotpotqa",
+       "musique",
+       "squad",
+       "prime",
+       "mag",
+       "amazon"
+      ],
+      "min_within": 0.408,
+      "stable": false
+     },
+     {
+      "sets": [
+       "metaqa"
+      ],
+      "min_within": 1.0,
+      "stable": true
+     },
+     {
+      "sets": [
+       "multihoprag"
+      ],
+      "min_within": 1.0,
+      "stable": true
+     },
+     {
+      "sets": [
+       "webqsp"
+      ],
+      "min_within": 1.0,
+      "stable": true
+     }
+    ],
+    "all_stable": false,
+    "silhouette": 0.23994160853823177
+   },
+   "5": {
+    "groups": [
+     {
+      "sets": [
+       "2wiki",
+       "hotpotqa",
+       "musique",
+       "squad"
+      ],
+      "min_within": 0.756,
+      "stable": false
+     },
+     {
+      "sets": [
+       "metaqa"
+      ],
+      "min_within": 1.0,
+      "stable": true
+     },
+     {
+      "sets": [
+       "multihoprag"
+      ],
+      "min_within": 1.0,
+      "stable": true
+     },
+     {
+      "sets": [
+       "webqsp"
+      ],
+      "min_within": 1.0,
+      "stable": true
+     },
+     {
+      "sets": [
+       "prime",
+       "mag",
+       "amazon"
+      ],
+      "min_within": 0.724,
+      "stable": false
+     }
+    ],
+    "all_stable": false,
+    "silhouette": 0.1521128265169523
+   }
+  },
+  "T": {
+   "2": {
+    "groups": [
+     {
+      "sets": [
+       "2wiki",
+       "hotpotqa",
+       "multihoprag",
+       "musique",
+       "squad",
+       "prime",
+       "mag",
+       "amazon"
+      ],
+      "min_within": 0.851,
+      "stable": true
+     },
+     {
+      "sets": [
+       "metaqa",
+       "webqsp"
+      ],
+      "min_within": 1.0,
+      "stable": true
+     }
+    ],
+    "all_stable": true,
+    "silhouette": 0.40608789754506314
+   },
+   "3": {
+    "groups": [
+     {
+      "sets": [
+       "2wiki",
+       "hotpotqa",
+       "multihoprag",
+       "squad"
+      ],
+      "min_within": 0.405,
+      "stable": false
+     },
+     {
+      "sets": [
+       "metaqa",
+       "webqsp"
+      ],
+      "min_within": 0.966,
+      "stable": true
+     },
+     {
+      "sets": [
+       "musique",
+       "prime",
+       "mag",
+       "amazon"
+      ],
+      "min_within": 0.657,
+      "stable": false
+     }
+    ],
+    "all_stable": false,
+    "silhouette": 0.18025073485868412
+   },
+   "4": {
+    "groups": [
+     {
+      "sets": [
+       "2wiki",
+       "hotpotqa",
+       "multihoprag"
+      ],
+      "min_within": 0.497,
+      "stable": false
+     },
+     {
+      "sets": [
+       "metaqa",
+       "webqsp"
+      ],
+      "min_within": 0.829,
+      "stable": true
+     },
+     {
+      "sets": [
+       "musique",
+       "prime",
+       "mag",
+       "amazon"
+      ],
+      "min_within": 0.427,
+      "stable": false
+     },
+     {
+      "sets": [
+       "squad"
+      ],
+      "min_within": 1.0,
+      "stable": true
+     }
+    ],
+    "all_stable": false,
+    "silhouette": 0.1799847562794937
+   },
+   "5": {
+    "groups": [
+     {
+      "sets": [
+       "2wiki",
+       "hotpotqa",
+       "multihoprag"
+      ],
+      "min_within": 0.396,
+      "stable": false
+     },
+     {
+      "sets": [
+       "metaqa",
+       "webqsp"
+      ],
+      "min_within": 0.481,
+      "stable": false
+     },
+     {
+      "sets": [
+       "musique",
+       "amazon"
+      ],
+      "min_within": 0.66,
+      "stable": false
+     },
+     {
+      "sets": [
+       "squad"
+      ],
+      "min_within": 1.0,
+      "stable": true
+     },
+     {
+      "sets": [
+       "prime",
+       "mag"
+      ],
+      "min_within": 0.545,
+      "stable": false
+     }
+    ],
+    "all_stable": false,
+    "silhouette": 0.1692028626055182
+   }
+  },
+  "N": {
+   "2": {
+    "groups": [
+     {
+      "sets": [
+       "2wiki",
+       "hotpotqa",
+       "metaqa",
+       "multihoprag",
+       "musique",
+       "squad",
+       "prime",
+       "mag",
+       "amazon"
+      ],
+      "min_within": 0.727,
+      "stable": false
+     },
+     {
+      "sets": [
+       "webqsp"
+      ],
+      "min_within": 1.0,
+      "stable": true
+     }
+    ],
+    "all_stable": false,
+    "silhouette": 0.46136711241961725
+   },
+   "3": {
+    "groups": [
+     {
+      "sets": [
+       "2wiki",
+       "hotpotqa",
+       "multihoprag",
+       "musique",
+       "squad",
+       "prime",
+       "mag",
+       "amazon"
+      ],
+      "min_within": 0.831,
+      "stable": true
+     },
+     {
+      "sets": [
+       "metaqa"
+      ],
+      "min_within": 1.0,
+      "stable": true
+     },
+     {
+      "sets": [
+       "webqsp"
+      ],
+      "min_within": 1.0,
+      "stable": true
+     }
+    ],
+    "all_stable": true,
+    "silhouette": 0.4129489236411915
+   },
+   "4": {
+    "groups": [
+     {
+      "sets": [
+       "2wiki",
+       "hotpotqa",
+       "multihoprag",
+       "squad",
+       "prime",
+       "mag"
+      ],
+      "min_within": 0.843,
+      "stable": true
+     },
+     {
+      "sets": [
+       "metaqa"
+      ],
+      "min_within": 1.0,
+      "stable": true
+     },
+     {
+      "sets": [
+       "musique",
+       "amazon"
+      ],
+      "min_within": 0.559,
+      "stable": false
+     },
+     {
+      "sets": [
+       "webqsp"
+      ],
+      "min_within": 1.0,
+      "stable": true
+     }
+    ],
+    "all_stable": false,
+    "silhouette": 0.32913995708875715
+   },
+   "5": {
+    "groups": [
+     {
+      "sets": [
+       "2wiki",
+       "hotpotqa",
+       "multihoprag",
+       "squad"
+      ],
+      "min_within": 0.997,
+      "stable": true
+     },
+     {
+      "sets": [
+       "metaqa"
+      ],
+      "min_within": 1.0,
+      "stable": true
+     },
+     {
+      "sets": [
+       "musique",
+       "amazon"
+      ],
+      "min_within": 0.484,
+      "stable": false
+     },
+     {
+      "sets": [
+       "webqsp"
+      ],
+      "min_within": 1.0,
+      "stable": true
+     },
+     {
+      "sets": [
+       "prime",
+       "mag"
+      ],
+      "min_within": 0.764,
+      "stable": false
+     }
+    ],
+    "all_stable": false,
+    "silhouette": 0.31170065856441787
+   }
+  }
+ },
+ "fold_k": 2,
+ "folds": [
+  [
+   "2wiki",
+   "hotpotqa",
+   "metaqa",
+   "musique",
+   "squad",
+   "webqsp",
+   "prime",
+   "mag",
+   "amazon"
+  ],
+  [
+   "multihoprag"
+  ]
+ ]
+}

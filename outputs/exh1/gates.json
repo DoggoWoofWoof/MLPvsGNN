@@ -1,0 +1,1535 @@
+{
+ "stage": "EXH1",
+ "declared_in": "docs/EXH1_UNLEARNED_EXHAUSTION.md",
+ "utc": "2026-11-30T23:09:46Z",
+ "module_sha256_16": "60880b07fd0f4e23",
+ "gates": {
+  "G-E0": {
+   "uni1:c25h2": true,
+   "uni1:c25h3": true,
+   "uni1:c100h2": true,
+   "uni1:bfh2vr": true,
+   "uni1:bfh2rr": true,
+   "uni1:bfh2fu": true,
+   "uni1:bfh3vr": true,
+   "uni1:bfh3fu": true,
+   "uni1:c25h2_rl": true,
+   "uni1:c25h3_rl": true,
+   "uni1:c100h2_rl": true,
+   "uni1:bfh2vr_rl": true,
+   "uni1:bfh2rr_rl": true,
+   "uni1:bfh2fu_rl": true,
+   "uni1:bfh3vr_rl": true,
+   "uni1:bfh3fu_rl": true,
+   "uni2:base": true,
+   "uni2:p95h3": true,
+   "uni2:p95h10": true,
+   "uni2:p99h3": true,
+   "uni2:p99h10": true,
+   "uni2:p99.9h3": true,
+   "uni2:p99.9h10": true,
+   "uni3:pprA": true,
+   "uni3:dA": true,
+   "uni3:dB": true,
+   "uni3:dC": true,
+   "uni3:dD": true,
+   "uni4:base": true,
+   "uni4:h100": true,
+   "uni4:h200": true,
+   "uni4:h350": true,
+   "uni4:h700": true,
+   "uni4:h2000": true,
+   "uni4:fill": true,
+   "uni5:base": true,
+   "uni5:alt": true,
+   "uni5:rr60": true,
+   "uni5:rr600": true,
+   "uni5:rr3": true,
+   "uni5:altx": true,
+   "uni5:rr60x": true,
+   "uni6:base": true,
+   "uni6:r3x": true,
+   "uni6:r3k20": true,
+   "uni6:r3k600": true,
+   "uni6:r4c": true,
+   "uni6:r4d": true,
+   "uni6:r3n1000": true,
+   "uni6:r3n1500": true,
+   "uni6:r3n3500": true,
+   "uni6:r3n5000": true,
+   "uni7:base": true,
+   "uni7:r4d": true,
+   "uni7:dm20": true,
+   "uni7:fm10": true,
+   "uni7:fm20": true,
+   "uni7:fm50": true,
+   "uni7:fm20n2100": true,
+   "uni9:base": true,
+   "uni9:r4d": true,
+   "uni9:qlin": true,
+   "uni9:qexp": true,
+   "uni9:qrank": true,
+   "uni9:pB": true,
+   "uni9:pBlin": true,
+   "uni9:pBexp": true,
+   "uni9:pBrank": true,
+   "uni10:base": true,
+   "uni10:r4d": true,
+   "uni10:fm50": true,
+   "uni10:qrank": true,
+   "uni10:u6": true,
+   "uni10:u7": true,
+   "uni10:qf50": true,
+   "uni11:base": true,
+   "uni11:r4d": true,
+   "uni11:qrank": true,
+   "uni11:prank": true,
+   "uni11:pqrank": true,
+   "uni11:pB": true,
+   "uni11:pBrank": true,
+   "uni11:pBp": true,
+   "uni11:pBpq": true,
+   "uni12:base": true,
+   "uni12:u7": true,
+   "uni12:pqrank": true,
+   "uni12:u9": true,
+   "uni13:base": true,
+   "uni13:r4d": true,
+   "uni13:qrank": true,
+   "uni13:u7": true,
+   "uni13:nr4": true,
+   "uni13:nqrank": true,
+   "uni13:u7n": true,
+   "uni13:pB": true,
+   "uni13:pBrank": true,
+   "uni13:pBn": true,
+   "uni13:pBnq": true
+  },
+  "G-E1": {
+   "uni1:2wiki": "PASS",
+   "uni1:hotpotqa": "PASS",
+   "uni1:metaqa": "PASS",
+   "uni1:multihoprag": "PASS",
+   "uni1:musique": "PASS",
+   "uni1:squad": "PASS",
+   "uni1:webqsp": "PASS",
+   "uni1:prime": "PASS",
+   "uni1:mag": "PASS",
+   "uni1:amazon": "PASS",
+   "uni2:2wiki": "PASS",
+   "uni2:hotpotqa": "PASS",
+   "uni2:metaqa": "PASS",
+   "uni2:multihoprag": "PASS",
+   "uni2:musique": "PASS",
+   "uni2:squad": "PASS",
+   "uni2:webqsp": "PASS",
+   "uni2:prime": "PASS",
+   "uni2:mag": "PASS",
+   "uni2:amazon": "PASS",
+   "uni3:2wiki": "PASS",
+   "uni3:hotpotqa": "PASS",
+   "uni3:metaqa": "PASS",
+   "uni3:multihoprag": "PASS",
+   "uni3:musique": "PASS",
+   "uni3:squad": "PASS",
+   "uni3:webqsp": "PASS",
+   "uni3:prime": "PASS",
+   "uni3:mag": "PASS",
+   "uni3:amazon": "PASS",
+   "uni4:2wiki": "PASS",
+   "uni4:hotpotqa": "PASS",
+   "uni4:metaqa": "PASS",
+   "uni4:multihoprag": "PASS",
+   "uni4:musique": "PASS",
+   "uni4:squad": "PASS",
+   "uni4:webqsp": "PASS",
+   "uni4:prime": "PASS",
+   "uni4:mag": "PASS",
+   "uni4:amazon": "PASS",
+   "uni5:2wiki": "PASS",
+   "uni5:hotpotqa": "PASS",
+   "uni5:metaqa": "PASS",
+   "uni5:multihoprag": "PASS",
+   "uni5:musique": "PASS",
+   "uni5:squad": "PASS",
+   "uni5:webqsp": "PASS",
+   "uni5:prime": "PASS",
+   "uni5:mag": "PASS",
+   "uni5:amazon": "PASS",
+   "uni6:2wiki": "PASS",
+   "uni6:hotpotqa": "PASS",
+   "uni6:metaqa": "PASS",
+   "uni6:multihoprag": "PASS",
+   "uni6:musique": "PASS",
+   "uni6:squad": "PASS",
+   "uni6:webqsp": "PASS",
+   "uni6:prime": "PASS",
+   "uni6:mag": "PASS",
+   "uni6:amazon": "PASS",
+   "uni7:2wiki": "PASS",
+   "uni7:hotpotqa": "PASS",
+   "uni7:metaqa": "PASS",
+   "uni7:multihoprag": "PASS",
+   "uni7:musique": "PASS",
+   "uni7:squad": "PASS",
+   "uni7:webqsp": "PASS",
+   "uni7:prime": "PASS",
+   "uni7:mag": "PASS",
+   "uni7:amazon": "PASS",
+   "uni9:2wiki": "PASS",
+   "uni9:hotpotqa": "PASS",
+   "uni9:metaqa": "PASS",
+   "uni9:multihoprag": "PASS",
+   "uni9:musique": "PASS",
+   "uni9:squad": "PASS",
+   "uni9:webqsp": "PASS",
+   "uni9:prime": "PASS",
+   "uni9:mag": "PASS",
+   "uni9:amazon": "PASS",
+   "uni10:2wiki": "PASS",
+   "uni10:hotpotqa": "PASS",
+   "uni10:metaqa": "PASS",
+   "uni10:multihoprag": "PASS",
+   "uni10:musique": "PASS",
+   "uni10:squad": "PASS",
+   "uni10:webqsp": "PASS",
+   "uni10:prime": "PASS",
+   "uni10:mag": "PASS",
+   "uni10:amazon": "PASS",
+   "uni11:2wiki": "PASS",
+   "uni11:hotpotqa": "PASS",
+   "uni11:metaqa": "PASS",
+   "uni11:multihoprag": "PASS",
+   "uni11:musique": "PASS",
+   "uni11:squad": "PASS",
+   "uni11:webqsp": "PASS",
+   "uni11:prime": "PASS",
+   "uni11:mag": "PASS",
+   "uni11:amazon": "PASS",
+   "uni12:2wiki": "PASS",
+   "uni12:hotpotqa": "PASS",
+   "uni12:metaqa": "PASS",
+   "uni12:multihoprag": "PASS",
+   "uni12:musique": "PASS",
+   "uni12:squad": "PASS",
+   "uni12:webqsp": "PASS",
+   "uni12:prime": "PASS",
+   "uni12:mag": "PASS",
+   "uni12:amazon": "PASS",
+   "uni13:metaqa": "PASS",
+   "uni13:webqsp": "PASS",
+   "uni13:prime": "PASS",
+   "uni13:mag": "PASS",
+   "uni13:amazon": "PASS"
+  },
+  "G-E2": {
+   "2wiki": {
+    "one_type": true,
+    "uni13_files": false
+   },
+   "hotpotqa": {
+    "one_type": true,
+    "uni13_files": false
+   },
+   "metaqa": {
+    "one_type": false,
+    "uni13_files": true
+   },
+   "multihoprag": {
+    "one_type": true,
+    "uni13_files": false
+   },
+   "musique": {
+    "one_type": true,
+    "uni13_files": false
+   },
+   "squad": {
+    "one_type": true,
+    "uni13_files": false
+   },
+   "webqsp": {
+    "one_type": false,
+    "uni13_files": true
+   },
+   "prime": {
+    "one_type": false,
+    "uni13_files": true
+   },
+   "mag": {
+    "one_type": false,
+    "uni13_files": true
+   },
+   "amazon": {
+    "one_type": false,
+    "uni13_files": true
+   }
+  }
+ },
+ "eligible": [
+  "uni1:c25h2",
+  "uni1:c25h3",
+  "uni1:c100h2",
+  "uni1:bfh2vr",
+  "uni1:bfh2rr",
+  "uni1:bfh2fu",
+  "uni1:bfh3vr",
+  "uni1:bfh3fu",
+  "uni1:c25h2_rl",
+  "uni1:c25h3_rl",
+  "uni1:bfh3vr_rl",
+  "uni1:bfh3fu_rl",
+  "uni2:p95h3",
+  "uni2:p95h10",
+  "uni2:p99h3",
+  "uni2:p99h10",
+  "uni2:p99.9h3",
+  "uni2:p99.9h10",
+  "uni3:pprA",
+  "uni3:dA",
+  "uni3:dB",
+  "uni3:dC",
+  "uni3:dD",
+  "uni4:h100",
+  "uni4:h200",
+  "uni4:h350",
+  "uni4:fill",
+  "uni5:alt",
+  "uni5:rr60",
+  "uni5:rr600",
+  "uni5:rr3",
+  "uni5:altx",
+  "uni5:rr60x",
+  "uni6:r3x",
+  "uni6:r3k20",
+  "uni6:r3k600",
+  "uni6:r4c",
+  "uni6:r4d",
+  "uni6:r3n1000",
+  "uni6:r3n1500",
+  "uni7:dm20",
+  "uni7:fm10",
+  "uni7:fm20",
+  "uni7:fm50",
+  "uni7:fm20n2100",
+  "uni9:qlin",
+  "uni9:qexp",
+  "uni9:qrank",
+  "uni9:pB",
+  "uni9:pBlin",
+  "uni9:pBexp",
+  "uni9:pBrank",
+  "uni10:u6",
+  "uni10:u7",
+  "uni10:qf50",
+  "uni11:prank",
+  "uni11:pqrank",
+  "uni11:pBp",
+  "uni11:pBpq",
+  "uni12:u9",
+  "uni13:nr4",
+  "uni13:nqrank",
+  "uni13:u7n",
+  "uni13:pBn",
+  "uni13:pBnq"
+ ],
+ "aliases": {
+  "uni1:c100h2_rl": "uni1:c25h2_rl",
+  "uni1:bfh2vr_rl": "uni1:c25h2_rl",
+  "uni1:bfh2rr_rl": "uni1:c25h2_rl",
+  "uni1:bfh2fu_rl": "uni1:c25h2_rl",
+  "uni2:base": "uni1:bfh3fu",
+  "uni4:base": "uni1:bfh3fu",
+  "uni5:base": "uni1:bfh3fu",
+  "uni6:base": "uni1:bfh3fu",
+  "uni7:base": "uni1:bfh3fu",
+  "uni7:r4d": "uni6:r4d",
+  "uni9:base": "uni1:bfh3fu",
+  "uni9:r4d": "uni6:r4d",
+  "uni10:base": "uni1:bfh3fu",
+  "uni10:r4d": "uni6:r4d",
+  "uni10:fm50": "uni7:fm50",
+  "uni10:qrank": "uni9:qrank",
+  "uni11:base": "uni1:bfh3fu",
+  "uni11:r4d": "uni6:r4d",
+  "uni11:qrank": "uni9:qrank",
+  "uni11:pB": "uni9:pB",
+  "uni11:pBrank": "uni9:pBrank",
+  "uni12:base": "uni1:bfh3fu",
+  "uni12:u7": "uni10:u7",
+  "uni12:pqrank": "uni11:pqrank",
+  "uni13:base": "uni1:bfh3fu",
+  "uni13:r4d": "uni6:r4d",
+  "uni13:qrank": "uni9:qrank",
+  "uni13:u7": "uni10:u7",
+  "uni13:pB": "uni9:pB",
+  "uni13:pBrank": "uni9:pBrank"
+ },
+ "ineligible": [
+  "uni4:h700",
+  "uni4:h2000",
+  "uni6:r3n3500",
+  "uni6:r3n5000"
+ ],
+ "questions": {
+  "2wiki": 384,
+  "hotpotqa": 384,
+  "metaqa": 384,
+  "multihoprag": 384,
+  "musique": 384,
+  "squad": 384,
+  "webqsp": 384,
+  "prime": 369,
+  "mag": 384,
+  "amazon": 384
+ },
+ "families": {
+  "C1": {
+   "macro": 0.9443195291327914,
+   "minus_C1_points": 0.0,
+   "min_set_minus_C1": 0.0,
+   "carries": false,
+   "reads": {
+    "2wiki": 0.9765625,
+    "hotpotqa": 0.9895833333333334,
+    "metaqa": 0.9114583333333334,
+    "multihoprag": 1.0,
+    "musique": 0.8307291666666666,
+    "squad": 0.9947916666666666,
+    "webqsp": 0.9739583333333334,
+    "prime": 0.94579945799458,
+    "mag": 0.9635416666666666,
+    "amazon": 0.8567708333333334
+   },
+   "minus_C1": {
+    "2wiki": 0.0,
+    "hotpotqa": 0.0,
+    "metaqa": 0.0,
+    "multihoprag": 0.0,
+    "musique": 0.0,
+    "squad": 0.0,
+    "webqsp": 0.0,
+    "prime": 0.0,
+    "mag": 0.0,
+    "amazon": 0.0
+   },
+   "at_floor": 6,
+   "detail": {
+    "2wiki": {
+     "key": "uni13:u7n"
+    },
+    "hotpotqa": {
+     "key": "uni13:u7n"
+    },
+    "metaqa": {
+     "key": "uni13:nqrank"
+    },
+    "multihoprag": {
+     "key": "uni13:u7n"
+    },
+    "musique": {
+     "key": "uni13:u7n"
+    },
+    "squad": {
+     "key": "uni13:u7n"
+    },
+    "webqsp": {
+     "key": "uni13:u7n"
+    },
+    "prime": {
+     "key": "uni13:u7n"
+    },
+    "mag": {
+     "key": "uni13:u7n"
+    },
+    "amazon": {
+     "key": "uni13:u7n"
+    }
+   }
+  },
+  "C2": {
+   "macro": 0.9428798272357725,
+   "minus_C1_points": -0.1439701897018919,
+   "min_set_minus_C1": -3.5230352303523116,
+   "carries": false,
+   "reads": {
+    "2wiki": 0.9739583333333334,
+    "hotpotqa": 0.9869791666666666,
+    "metaqa": 0.9557291666666666,
+    "multihoprag": 1.0,
+    "musique": 0.8411458333333334,
+    "squad": 0.9947916666666666,
+    "webqsp": 0.9453125,
+    "prime": 0.9105691056910569,
+    "mag": 0.9635416666666666,
+    "amazon": 0.8567708333333334
+   },
+   "minus_C1": {
+    "2wiki": -0.26041666666666297,
+    "hotpotqa": -0.26041666666667407,
+    "metaqa": 4.427083333333326,
+    "multihoprag": 0.0,
+    "musique": 1.041666666666674,
+    "squad": 0.0,
+    "webqsp": -2.864583333333337,
+    "prime": -3.5230352303523116,
+    "mag": 0.0,
+    "amazon": 0.0
+   },
+   "at_floor": 6,
+   "detail": {
+    "2wiki": {
+     "key": "uni9:qexp",
+     "rule": "G_comp_count_log10 <= 2.29633: uni13:u7n; else uni9:qexp"
+    },
+    "hotpotqa": {
+     "key": "uni11:pqrank",
+     "rule": "G_comp_count_log10 <= 2.29633: uni13:u7n; else uni11:pqrank"
+    },
+    "metaqa": {
+     "key": "uni13:u7n",
+     "rule": "G_ner_empty <= 0.20407: uni9:qexp; else uni13:u7n"
+    },
+    "multihoprag": {
+     "key": "uni9:qexp",
+     "rule": "G_ner_empty <= 0.20407: uni9:qexp; else uni13:u7n"
+    },
+    "musique": {
+     "key": "uni9:qrank",
+     "rule": "G_ner_in_top1pct <= 0.0864113: uni9:qrank; else uni13:u7n"
+    },
+    "squad": {
+     "key": "uni9:qexp",
+     "rule": "G_ner_empty <= 0.272074: uni9:qexp; else uni13:u7n"
+    },
+    "webqsp": {
+     "key": "uni13:nqrank",
+     "rule": "G_ner_empty <= 0.819892: uni13:nqrank; else uni13:pBn"
+    },
+    "prime": {
+     "key": "uni13:pBn",
+     "rule": "G_ner_empty <= 0.660742: uni13:nqrank; else uni13:pBn"
+    },
+    "mag": {
+     "key": "uni13:u7n",
+     "rule": "G_ner_empty <= 0.20407: uni9:qexp; else uni13:u7n"
+    },
+    "amazon": {
+     "key": "uni13:u7n",
+     "rule": "G_ner_density_log10 <= -4.32817: uni13:u7n; else uni11:pqrank"
+    }
+   }
+  },
+  "C3k2": {
+   "macro": 0.9443195291327914,
+   "minus_C1_points": 0.0,
+   "min_set_minus_C1": 0.0,
+   "carries": false,
+   "reads": {
+    "2wiki": 0.9765625,
+    "hotpotqa": 0.9895833333333334,
+    "metaqa": 0.9114583333333334,
+    "multihoprag": 1.0,
+    "musique": 0.8307291666666666,
+    "squad": 0.9947916666666666,
+    "webqsp": 0.9739583333333334,
+    "prime": 0.94579945799458,
+    "mag": 0.9635416666666666,
+    "amazon": 0.8567708333333334
+   },
+   "minus_C1": {
+    "2wiki": 0.0,
+    "hotpotqa": 0.0,
+    "metaqa": 0.0,
+    "multihoprag": 0.0,
+    "musique": 0.0,
+    "squad": 0.0,
+    "webqsp": 0.0,
+    "prime": 0.0,
+    "mag": 0.0,
+    "amazon": 0.0
+   },
+   "at_floor": 6,
+   "detail": {
+    "2wiki": {
+     "clusters": {
+      "1": [
+       "hotpotqa",
+       "metaqa",
+       "musique",
+       "squad",
+       "webqsp",
+       "prime",
+       "mag",
+       "amazon"
+      ],
+      "2": [
+       "multihoprag"
+      ]
+     },
+     "assigned": 1,
+     "key": "uni13:u7n"
+    },
+    "hotpotqa": {
+     "clusters": {
+      "1": [
+       "2wiki",
+       "metaqa",
+       "musique",
+       "squad",
+       "webqsp",
+       "prime",
+       "mag",
+       "amazon"
+      ],
+      "2": [
+       "multihoprag"
+      ]
+     },
+     "assigned": 1,
+     "key": "uni13:u7n"
+    },
+    "metaqa": {
+     "clusters": {
+      "1": [
+       "2wiki",
+       "hotpotqa",
+       "musique",
+       "squad",
+       "webqsp",
+       "prime",
+       "mag",
+       "amazon"
+      ],
+      "2": [
+       "multihoprag"
+      ]
+     },
+     "assigned": 1,
+     "key": "uni13:nqrank"
+    },
+    "multihoprag": {
+     "clusters": {
+      "1": [
+       "2wiki",
+       "hotpotqa",
+       "musique",
+       "squad",
+       "prime",
+       "mag",
+       "amazon"
+      ],
+      "2": [
+       "metaqa",
+       "webqsp"
+      ]
+     },
+     "assigned": 1,
+     "key": "uni13:nqrank"
+    },
+    "musique": {
+     "clusters": {
+      "1": [
+       "2wiki",
+       "hotpotqa",
+       "metaqa",
+       "squad",
+       "webqsp",
+       "prime",
+       "mag",
+       "amazon"
+      ],
+      "2": [
+       "multihoprag"
+      ]
+     },
+     "assigned": 1,
+     "key": "uni13:u7n"
+    },
+    "squad": {
+     "clusters": {
+      "1": [
+       "2wiki",
+       "hotpotqa",
+       "metaqa",
+       "musique",
+       "webqsp",
+       "prime",
+       "mag",
+       "amazon"
+      ],
+      "2": [
+       "multihoprag"
+      ]
+     },
+     "assigned": 1,
+     "key": "uni13:u7n"
+    },
+    "webqsp": {
+     "clusters": {
+      "1": [
+       "2wiki",
+       "hotpotqa",
+       "metaqa",
+       "musique",
+       "squad",
+       "prime",
+       "mag",
+       "amazon"
+      ],
+      "2": [
+       "multihoprag"
+      ]
+     },
+     "assigned": 1,
+     "key": "uni13:u7n"
+    },
+    "prime": {
+     "clusters": {
+      "1": [
+       "2wiki",
+       "hotpotqa",
+       "metaqa",
+       "musique",
+       "squad",
+       "webqsp",
+       "mag",
+       "amazon"
+      ],
+      "2": [
+       "multihoprag"
+      ]
+     },
+     "assigned": 1,
+     "key": "uni13:u7n"
+    },
+    "mag": {
+     "clusters": {
+      "1": [
+       "2wiki",
+       "hotpotqa",
+       "metaqa",
+       "musique",
+       "squad",
+       "webqsp",
+       "prime",
+       "amazon"
+      ],
+      "2": [
+       "multihoprag"
+      ]
+     },
+     "assigned": 1,
+     "key": "uni13:u7n"
+    },
+    "amazon": {
+     "clusters": {
+      "1": [
+       "2wiki",
+       "hotpotqa",
+       "metaqa",
+       "musique",
+       "squad",
+       "webqsp",
+       "prime",
+       "mag"
+      ],
+      "2": [
+       "multihoprag"
+      ]
+     },
+     "assigned": 1,
+     "key": "uni13:u7n"
+    }
+   }
+  },
+  "C3k3": {
+   "macro": 0.9489752710027102,
+   "minus_C1_points": 0.46557418699187947,
+   "min_set_minus_C1": -0.8130081300813052,
+   "carries": false,
+   "reads": {
+    "2wiki": 0.9739583333333334,
+    "hotpotqa": 0.9921875,
+    "metaqa": 0.9557291666666666,
+    "multihoprag": 1.0,
+    "musique": 0.8229166666666666,
+    "squad": 0.9973958333333334,
+    "webqsp": 0.9739583333333334,
+    "prime": 0.9376693766937669,
+    "mag": 0.9609375,
+    "amazon": 0.875
+   },
+   "minus_C1": {
+    "2wiki": -0.26041666666666297,
+    "hotpotqa": 0.26041666666666297,
+    "metaqa": 4.427083333333326,
+    "multihoprag": 0.0,
+    "musique": -0.78125,
+    "squad": 0.26041666666667407,
+    "webqsp": 0.0,
+    "prime": -0.8130081300813052,
+    "mag": -0.26041666666666297,
+    "amazon": 1.822916666666663
+   },
+   "at_floor": 7,
+   "detail": {
+    "2wiki": {
+     "clusters": {
+      "1": [
+       "hotpotqa",
+       "musique",
+       "squad",
+       "prime",
+       "mag",
+       "amazon"
+      ],
+      "2": [
+       "metaqa",
+       "webqsp"
+      ],
+      "3": [
+       "multihoprag"
+      ]
+     },
+     "assigned": 1,
+     "key": "uni13:nqrank"
+    },
+    "hotpotqa": {
+     "clusters": {
+      "1": [
+       "2wiki",
+       "musique",
+       "squad",
+       "prime",
+       "mag",
+       "amazon"
+      ],
+      "2": [
+       "metaqa",
+       "webqsp"
+      ],
+      "3": [
+       "multihoprag"
+      ]
+     },
+     "assigned": 1,
+     "key": "uni13:nqrank"
+    },
+    "metaqa": {
+     "clusters": {
+      "1": [
+       "2wiki",
+       "hotpotqa",
+       "musique",
+       "squad",
+       "prime",
+       "mag",
+       "amazon"
+      ],
+      "2": [
+       "multihoprag"
+      ],
+      "3": [
+       "webqsp"
+      ]
+     },
+     "assigned": 3,
+     "key": "uni13:u7n"
+    },
+    "multihoprag": {
+     "clusters": {
+      "1": [
+       "2wiki",
+       "hotpotqa",
+       "squad"
+      ],
+      "2": [
+       "metaqa",
+       "webqsp"
+      ],
+      "3": [
+       "musique",
+       "prime",
+       "mag",
+       "amazon"
+      ]
+     },
+     "assigned": 1,
+     "key": "uni7:dm20"
+    },
+    "musique": {
+     "clusters": {
+      "1": [
+       "2wiki",
+       "hotpotqa",
+       "squad"
+      ],
+      "2": [
+       "metaqa",
+       "webqsp",
+       "prime",
+       "mag",
+       "amazon"
+      ],
+      "3": [
+       "multihoprag"
+      ]
+     },
+     "assigned": 1,
+     "key": "uni7:dm20"
+    },
+    "squad": {
+     "clusters": {
+      "1": [
+       "2wiki",
+       "hotpotqa",
+       "musique",
+       "prime",
+       "mag",
+       "amazon"
+      ],
+      "2": [
+       "metaqa",
+       "webqsp"
+      ],
+      "3": [
+       "multihoprag"
+      ]
+     },
+     "assigned": 1,
+     "key": "uni13:nqrank"
+    },
+    "webqsp": {
+     "clusters": {
+      "1": [
+       "2wiki",
+       "hotpotqa",
+       "musique",
+       "squad"
+      ],
+      "2": [
+       "metaqa",
+       "prime",
+       "mag",
+       "amazon"
+      ],
+      "3": [
+       "multihoprag"
+      ]
+     },
+     "assigned": 2,
+     "key": "uni13:u7n"
+    },
+    "prime": {
+     "clusters": {
+      "1": [
+       "2wiki",
+       "hotpotqa",
+       "musique",
+       "squad",
+       "mag",
+       "amazon"
+      ],
+      "2": [
+       "metaqa",
+       "webqsp"
+      ],
+      "3": [
+       "multihoprag"
+      ]
+     },
+     "assigned": 1,
+     "key": "uni13:nqrank"
+    },
+    "mag": {
+     "clusters": {
+      "1": [
+       "2wiki",
+       "hotpotqa",
+       "musique",
+       "squad",
+       "prime",
+       "amazon"
+      ],
+      "2": [
+       "metaqa",
+       "webqsp"
+      ],
+      "3": [
+       "multihoprag"
+      ]
+     },
+     "assigned": 1,
+     "key": "uni13:nqrank"
+    },
+    "amazon": {
+     "clusters": {
+      "1": [
+       "2wiki",
+       "hotpotqa",
+       "musique",
+       "squad"
+      ],
+      "2": [
+       "metaqa",
+       "webqsp",
+       "prime",
+       "mag"
+      ],
+      "3": [
+       "multihoprag"
+      ]
+     },
+     "assigned": 1,
+     "key": "uni11:pqrank"
+    }
+   }
+  },
+  "C4k1": {
+   "macro": 0.944628641598916,
+   "minus_C1_points": 0.030911246612463916,
+   "min_set_minus_C1": -5.420054200542013,
+   "carries": false,
+   "reads": {
+    "2wiki": 0.9791666666666666,
+    "hotpotqa": 0.9947916666666666,
+    "metaqa": 0.9557291666666666,
+    "multihoprag": 1.0,
+    "musique": 0.8177083333333334,
+    "squad": 0.9947916666666666,
+    "webqsp": 0.9739583333333334,
+    "prime": 0.8915989159891599,
+    "mag": 0.9635416666666666,
+    "amazon": 0.875
+   },
+   "minus_C1": {
+    "2wiki": 0.26041666666666297,
+    "hotpotqa": 0.5208333333333259,
+    "metaqa": 4.427083333333326,
+    "multihoprag": 0.0,
+    "musique": -1.302083333333326,
+    "squad": 0.0,
+    "webqsp": 0.0,
+    "prime": -5.420054200542013,
+    "mag": 0.0,
+    "amazon": 1.822916666666663
+   },
+   "at_floor": 7,
+   "detail": {
+    "2wiki": {
+     "neighbours": [
+      "hotpotqa"
+     ],
+     "key": "uni7:dm20"
+    },
+    "hotpotqa": {
+     "neighbours": [
+      "2wiki"
+     ],
+     "key": "uni7:dm20"
+    },
+    "metaqa": {
+     "neighbours": [
+      "mag"
+     ],
+     "key": "uni13:u7n"
+    },
+    "multihoprag": {
+     "neighbours": [
+      "hotpotqa"
+     ],
+     "key": "uni7:dm20"
+    },
+    "musique": {
+     "neighbours": [
+      "squad"
+     ],
+     "key": "uni5:rr3"
+    },
+    "squad": {
+     "neighbours": [
+      "musique"
+     ],
+     "key": "uni11:pqrank"
+    },
+    "webqsp": {
+     "neighbours": [
+      "mag"
+     ],
+     "key": "uni13:u7n"
+    },
+    "prime": {
+     "neighbours": [
+      "musique"
+     ],
+     "key": "uni11:pqrank"
+    },
+    "mag": {
+     "neighbours": [
+      "prime"
+     ],
+     "key": "uni13:u7n"
+    },
+    "amazon": {
+     "neighbours": [
+      "musique"
+     ],
+     "key": "uni11:pqrank"
+    }
+   }
+  },
+  "C4k2": {
+   "macro": 0.95053777100271,
+   "minus_C1_points": 0.6218241869918595,
+   "min_set_minus_C1": -0.8130081300813052,
+   "carries": false,
+   "reads": {
+    "2wiki": 0.9765625,
+    "hotpotqa": 0.9869791666666666,
+    "metaqa": 0.9557291666666666,
+    "multihoprag": 1.0,
+    "musique": 0.84375,
+    "squad": 0.9947916666666666,
+    "webqsp": 0.9739583333333334,
+    "prime": 0.9376693766937669,
+    "mag": 0.9609375,
+    "amazon": 0.875
+   },
+   "minus_C1": {
+    "2wiki": 0.0,
+    "hotpotqa": -0.26041666666667407,
+    "metaqa": 4.427083333333326,
+    "multihoprag": 0.0,
+    "musique": 1.302083333333337,
+    "squad": 0.0,
+    "webqsp": 0.0,
+    "prime": -0.8130081300813052,
+    "mag": -0.26041666666666297,
+    "amazon": 1.822916666666663
+   },
+   "at_floor": 7,
+   "detail": {
+    "2wiki": {
+     "neighbours": [
+      "hotpotqa",
+      "musique"
+     ],
+     "key": "uni11:pqrank"
+    },
+    "hotpotqa": {
+     "neighbours": [
+      "2wiki",
+      "musique"
+     ],
+     "key": "uni11:pqrank"
+    },
+    "metaqa": {
+     "neighbours": [
+      "mag",
+      "prime"
+     ],
+     "key": "uni13:u7n"
+    },
+    "multihoprag": {
+     "neighbours": [
+      "hotpotqa",
+      "2wiki"
+     ],
+     "key": "uni7:dm20"
+    },
+    "musique": {
+     "neighbours": [
+      "squad",
+      "amazon"
+     ],
+     "key": "uni9:qexp"
+    },
+    "squad": {
+     "neighbours": [
+      "musique",
+      "2wiki"
+     ],
+     "key": "uni11:pqrank"
+    },
+    "webqsp": {
+     "neighbours": [
+      "mag",
+      "prime"
+     ],
+     "key": "uni13:u7n"
+    },
+    "prime": {
+     "neighbours": [
+      "musique",
+      "mag"
+     ],
+     "key": "uni13:nqrank"
+    },
+    "mag": {
+     "neighbours": [
+      "prime",
+      "amazon"
+     ],
+     "key": "uni13:nqrank"
+    },
+    "amazon": {
+     "neighbours": [
+      "musique",
+      "2wiki"
+     ],
+     "key": "uni11:pqrank"
+    }
+   }
+  },
+  "C4k3": {
+   "macro": 0.9484544376693768,
+   "minus_C1_points": 0.413490853658538,
+   "min_set_minus_C1": -0.8130081300813052,
+   "carries": false,
+   "reads": {
+    "2wiki": 0.9739583333333334,
+    "hotpotqa": 0.9869791666666666,
+    "metaqa": 0.9557291666666666,
+    "multihoprag": 1.0,
+    "musique": 0.84375,
+    "squad": 0.9947916666666666,
+    "webqsp": 0.9739583333333334,
+    "prime": 0.9376693766937669,
+    "mag": 0.9609375,
+    "amazon": 0.8567708333333334
+   },
+   "minus_C1": {
+    "2wiki": -0.26041666666666297,
+    "hotpotqa": -0.26041666666667407,
+    "metaqa": 4.427083333333326,
+    "multihoprag": 0.0,
+    "musique": 1.302083333333337,
+    "squad": 0.0,
+    "webqsp": 0.0,
+    "prime": -0.8130081300813052,
+    "mag": -0.26041666666666297,
+    "amazon": 0.0
+   },
+   "at_floor": 7,
+   "detail": {
+    "2wiki": {
+     "neighbours": [
+      "hotpotqa",
+      "musique",
+      "amazon"
+     ],
+     "key": "uni9:qexp"
+    },
+    "hotpotqa": {
+     "neighbours": [
+      "2wiki",
+      "musique",
+      "amazon"
+     ],
+     "key": "uni11:pqrank"
+    },
+    "metaqa": {
+     "neighbours": [
+      "mag",
+      "prime",
+      "webqsp"
+     ],
+     "key": "uni13:u7n"
+    },
+    "multihoprag": {
+     "neighbours": [
+      "hotpotqa",
+      "2wiki",
+      "squad"
+     ],
+     "key": "uni7:dm20"
+    },
+    "musique": {
+     "neighbours": [
+      "squad",
+      "amazon",
+      "2wiki"
+     ],
+     "key": "uni9:qexp"
+    },
+    "squad": {
+     "neighbours": [
+      "musique",
+      "2wiki",
+      "hotpotqa"
+     ],
+     "key": "uni11:pqrank"
+    },
+    "webqsp": {
+     "neighbours": [
+      "mag",
+      "prime",
+      "metaqa"
+     ],
+     "key": "uni13:u7n"
+    },
+    "prime": {
+     "neighbours": [
+      "musique",
+      "mag",
+      "amazon"
+     ],
+     "key": "uni13:nqrank"
+    },
+    "mag": {
+     "neighbours": [
+      "prime",
+      "amazon",
+      "musique"
+     ],
+     "key": "uni13:nqrank"
+    },
+    "amazon": {
+     "neighbours": [
+      "musique",
+      "2wiki",
+      "prime"
+     ],
+     "key": "uni13:u7n"
+    }
+   }
+  },
+  "C5": {
+   "macro": 0.9450690210027102,
+   "minus_C1_points": 0.07494918699187947,
+   "min_set_minus_C1": -2.864583333333337,
+   "carries": false,
+   "reads": {
+    "2wiki": 0.9765625,
+    "hotpotqa": 0.9895833333333334,
+    "metaqa": 0.9557291666666666,
+    "multihoprag": 1.0,
+    "musique": 0.8307291666666666,
+    "squad": 0.9973958333333334,
+    "webqsp": 0.9453125,
+    "prime": 0.9376693766937669,
+    "mag": 0.9609375,
+    "amazon": 0.8567708333333334
+   },
+   "minus_C1": {
+    "2wiki": 0.0,
+    "hotpotqa": 0.0,
+    "metaqa": 4.427083333333326,
+    "multihoprag": 0.0,
+    "musique": 0.0,
+    "squad": 0.26041666666667407,
+    "webqsp": -2.864583333333337,
+    "prime": -0.8130081300813052,
+    "mag": -0.26041666666666297,
+    "amazon": 0.0
+   },
+   "at_floor": 6,
+   "detail": {
+    "2wiki": {
+     "rule": "q_gap <= 0.0877925 (decile 30): uni13:nqrank; else uni13:u7n"
+    },
+    "hotpotqa": {
+     "rule": "q_gap <= 0.0883581 (decile 30): uni13:nqrank; else uni13:u7n"
+    },
+    "metaqa": {
+     "rule": "q_gap <= 0.0864349 (decile 30): uni13:nqrank; else uni13:u7n"
+    },
+    "multihoprag": {
+     "rule": "q_gap <= 0.0864685 (decile 30): uni13:nqrank; else uni13:u7n"
+    },
+    "musique": {
+     "rule": "q_gap <= 0.0591552 (decile 10): uni13:nqrank; else uni13:u7n"
+    },
+    "squad": {
+     "rule": "q_gap <= 0.0886928 (decile 30): uni13:nqrank; else uni13:u7n"
+    },
+    "webqsp": {
+     "rule": "reach3 <= 4.87369 (decile 40): uni13:u7n; else uni13:nqrank"
+    },
+    "prime": {
+     "rule": "q_gap <= 0.0818131 (decile 20): uni13:nqrank; else uni13:u7n"
+    },
+    "mag": {
+     "rule": "q_gap <= 0.0966613 (decile 30): uni13:nqrank; else uni13:u7n"
+    },
+    "amazon": {
+     "rule": "walk_n <= 3.30471 (decile 20): uni11:prank; else uni13:u7n"
+    }
+   }
+  },
+  "C6": {
+   "macro": 0.9467860772357725,
+   "minus_C1_points": 0.2466548102981081,
+   "min_set_minus_C1": -3.5230352303523116,
+   "carries": false,
+   "reads": {
+    "2wiki": 0.9739583333333334,
+    "hotpotqa": 0.9895833333333334,
+    "metaqa": 0.9505208333333334,
+    "multihoprag": 1.0,
+    "musique": 0.8385416666666666,
+    "squad": 0.9947916666666666,
+    "webqsp": 0.9739583333333334,
+    "prime": 0.9105691056910569,
+    "mag": 0.9635416666666666,
+    "amazon": 0.8723958333333334
+   },
+   "minus_C1": {
+    "2wiki": -0.26041666666666297,
+    "hotpotqa": 0.0,
+    "metaqa": 3.90625,
+    "multihoprag": 0.0,
+    "musique": 0.78125,
+    "squad": 0.0,
+    "webqsp": 0.0,
+    "prime": -3.5230352303523116,
+    "mag": 0.0,
+    "amazon": 1.5625
+   },
+   "at_floor": 7,
+   "detail": {
+    "2wiki": {
+     "graph": "G_comp_count_log10 <= 2.29633",
+     "side": "gt",
+     "branch": {
+      "rule": "b_top100 <= 0.562611 (decile 10): uni1:bfh3vr_rl; else uni9:qexp"
+     }
+    },
+    "hotpotqa": {
+     "graph": "G_comp_count_log10 <= 2.29633",
+     "side": "gt",
+     "branch": {
+      "rule": "b_top100 <= 0.560141 (decile 10): uni1:bfh3vr_rl; else uni9:qexp"
+     }
+    },
+    "metaqa": {
+     "graph": "G_ner_empty <= 0.20407",
+     "side": "gt",
+     "branch": {
+      "rule": "q_top1 <= 0.772732 (decile 10): uni7:dm20; else uni13:u7n"
+     }
+    },
+    "multihoprag": {
+     "graph": "G_comp_count_log10 <= 2.29633",
+     "side": "le",
+     "branch": {
+      "rule": "q_gap <= 0.0990513 (decile 40): uni13:u7n; else uni13:pBn"
+     }
+    },
+    "musique": {
+     "graph": "G_comp_count_log10 <= 2.29633",
+     "side": "gt",
+     "branch": {
+      "rule": "q_gap <= 0.0753676 (decile 20): uni13:nqrank; else uni10:u6"
+     }
+    },
+    "squad": {
+     "graph": "G_comp_count_log10 <= 2.44094",
+     "side": "gt",
+     "branch": {
+      "rule": "q_gap <= 0.0580377 (decile 10): uni13:nqrank; else uni11:pqrank"
+     }
+    },
+    "webqsp": {
+     "graph": "G_comp_count_log10 <= 2.29633",
+     "side": "le",
+     "branch": {
+      "rule": "q_gap <= 0.101078 (decile 40): uni13:u7n; else uni13:pBn"
+     }
+    },
+    "prime": {
+     "graph": "G_ner_in_top1pct <= 0.0864113",
+     "side": "gt",
+     "branch": {
+      "rule": "reach3 <= 5.03202 (decile 40): uni13:pBn; else uni13:u7n"
+     }
+    },
+    "mag": {
+     "graph": "G_comp_count_log10 <= 2.29633",
+     "side": "le",
+     "branch": {
+      "rule": "q_gap <= 0.109763 (decile 40): uni13:u7n; else uni13:pBn"
+     }
+    },
+    "amazon": {
+     "graph": "G_comp_count_log10 <= 2.29633",
+     "side": "gt",
+     "branch": {
+      "rule": "walk_n <= 3.32899 (decile 80): uni11:pqrank; else uni7:dm20"
+     }
+    }
+   }
+  }
+ },
+ "in_sample": {
+  "C1": 0.9487466124661246,
+  "C2": 0.953173695799458,
+  "C5": 0.9518398543360433,
+  "C6": 0.9562881097560976
+ },
+ "question_numbers": [
+  "q_top1",
+  "q_gap",
+  "b_top100",
+  "d_top100",
+  "walk_n",
+  "cb_overlap",
+  "seed_row",
+  "seed_rel",
+  "reach1",
+  "reach2",
+  "reach3",
+  "cut"
+ ],
+ "graph_columns": [
+  "G_comp_count_log10",
+  "G_comp_isolated",
+  "G_comp_largest",
+  "G_ner_density_log10",
+  "G_ner_empty",
+  "G_ner_entries_log10",
+  "G_ner_gini",
+  "G_ner_hub25",
+  "G_ner_hub50",
+  "G_ner_in_max_log10",
+  "G_ner_in_top1pct",
+  "G_ner_mean_degree_log10",
+  "G_ner_p99_log10",
+  "G_ner_row_mean_log10",
+  "G_overlap_ner_in_struct",
+  "G_overlap_struct_in_ner",
+  "G_pool_density_log10",
+  "G_pool_entries_log10",
+  "G_pool_gini",
+  "G_pool_hub25",
+  "G_pool_hub50",
+  "G_pool_in_max_log10",
+  "G_pool_in_top1pct",
+  "G_pool_mean_degree_log10",
+  "G_pool_p99_log10",
+  "G_pool_row_mean_log10",
+  "G_struct_density_log10",
+  "G_struct_empty",
+  "G_struct_entries_log10",
+  "G_struct_gini",
+  "G_struct_hub25",
+  "G_struct_hub50",
+  "G_struct_in_max_log10",
+  "G_struct_in_top1pct",
+  "G_struct_mean_degree_log10",
+  "G_struct_p99_log10",
+  "G_struct_row_mean_log10",
+  "N_nodes_log10",
+  "T_chars_mean_log10",
+  "T_short_nodes",
+  "T_words_mean_log10",
+  "T_words_median_log10",
+  "T_words_p90_log10",
+  "T_words_p99_log10",
+  "G_struct_rel_types_log10",
+  "G_struct_rel_entropy",
+  "G_struct_rel_top_share",
+  "Q_words_per_question",
+  "D_seed_row_ratio_log10"
+ ]
+}
