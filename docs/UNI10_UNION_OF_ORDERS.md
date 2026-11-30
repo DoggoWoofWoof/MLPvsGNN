@@ -89,3 +89,136 @@ The result is written to `outputs/uni10/choice.json`. If the choice is `r4d`, `f
 - MultiHop-RAG: on the laptop.
 
 The streams queue beside UNI7 Amendment 2's, UNI8's and UNI9 Amendment 1's held-out streams. Then `read` runs per set, then `choose`. All variants share one walk, one even PPR search, one rank-split search and one E search per question. No link is changed here.
+
+## 7. Results (read 30 Nov 2026 21:55 IST)
+
+The three development chunks of all ten sets ran through `zfastx.py run` (module sha256 prefix `59dec4492f8d68a6`; MAG in three shards, MultiHop-RAG on the laptop); then `read` per set and `choose`.
+
+### 7.1 Gates
+
+- **G-U0**, **G-F0**, **G-F1**, **G-Q0** and **G-Q1** hold on all 30 development chunks; every gate file says PASS. **G-D1** holds on every set (the screen stops at a failure, and every stream finished).
+- **G-W1** holds on every development question of the ten sets, and so do **G-R1**, **G-R2** and **G-R3**: this page's `r4d`, `fm50` and `qrank` equal the recorded pools of UNI6, UNI7 and UNI9 (golds and nodes) on every question. **G-V3** holds.
+- Development questions whose E search stopped at the cap: 2Wiki 98, HotpotQA 3, MetaQA 0, MultiHop-RAG 0, MuSiQue 0, SQuAD 0, WebQSP 0, Prime 0, MAG 376, Amazon 0; whose first PPR search did: 2Wiki 0, HotpotQA 0, MetaQA 0, MultiHop-RAG 0, MuSiQue 0, SQuAD 0, WebQSP 0, Prime 0, MAG 2, Amazon 0.
+
+### 7.2 The choice
+
+| variant | lists fused | eligible | macro ALL | macro nodes | min ALL | sets at 0.95 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `r4d` | A B C D | True | 93.14 | 2311 | 82.3 | 5 |
+| `fm50` | A B C D E | True | 93.48 | 2311 | 82.3 | 5 |
+| `qrank` | A Br C Dr | True | 93.46 | 2311 | 84.1 | 4 |
+| `u6` | A B Br C D Dr | True | 93.69 | 2311 | 83.1 | 5 |
+| **`u7`** | A B Br C D Dr E | True | **93.77** | 2311 | 83.1 | 5 |
+| `qf50` | A Br C Dr E | True | 93.59 | 2311 | 84.1 | 5 |
+
+The choice is **`u7`**: macro ALL 93.77 against `r4d`'s 93.14 (+0.63 points) and `fm50`'s 93.48 (+0.29), at the same pool.
+
+### 7.3 Per set (development ALL in percent; in brackets the difference from `r4d` in points)
+
+| set | `base` | `r4d` | `fm50` | `qrank` | `u6` | `u7` | `qf50` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2Wiki | 97.1 @2126 | 97.4 @2500 | 97.9 (+0.5) | 97.4 (+0.0) | 97.7 (+0.3) | 97.7 (+0.3) | 97.9 (+0.5) |
+| HotpotQA | 97.9 @2122 | 98.7 @2500 | 99.2 (+0.5) | 99.2 (+0.5) | 99.2 (+0.5) | 99.0 (+0.3) | 99.2 (+0.5) |
+| MetaQA | 81.5 @2124 | 91.4 @2500 | 91.4 (+0.0) | 88.0 (-3.4) | 91.7 (+0.3) | 92.2 (+0.8) | 88.8 (-2.6) |
+| MultiHop-RAG | 100.0 @608 | 100.0 @609 | 100.0 (+0.0) | 100.0 (+0.0) | 100.0 (+0.0) | 100.0 (+0.0) | 100.0 (+0.0) |
+| MuSiQue | 78.6 @2042 | 82.3 @2500 | 82.3 (+0.0) | 84.1 (+1.8) | 83.1 (+0.8) | 83.1 (+0.8) | 84.1 (+1.8) |
+| SQuAD | 99.5 @2036 | 99.5 @2500 | 99.5 (+0.0) | 99.7 (+0.3) | 99.5 (+0.0) | 99.5 (+0.0) | 99.5 (+0.0) |
+| WebQSP | 87.0 @2095 | 91.1 @2500 | 92.7 (+1.6) | 91.7 (+0.5) | 93.0 (+1.8) | 93.5 (+2.3) | 92.7 (+1.6) |
+| Prime | 85.6 @2070 | 89.4 @2500 | 90.8 (+1.4) | 91.3 (+1.9) | 91.1 (+1.6) | 91.6 (+2.2) | 91.6 (+2.2) |
+| MAG | 90.9 @2042 | 95.1 @2500 | 95.6 (+0.5) | 94.5 (-0.5) | 95.8 (+0.8) | 95.8 (+0.8) | 95.1 (+0.0) |
+| Amazon | 79.4 @2065 | 86.5 @2496 | 85.4 (-1.0) | 88.5 (+2.1) | 85.9 (-0.5) | 85.4 (-1.0) | 87.0 (+0.5) |
+| **macro** | 89.76 | **93.14** | **93.48** | **93.46** | **93.69** | **93.77** | **93.59** |
+
+Sets at 0.95 with `u7`: 5 (2Wiki, HotpotQA, MultiHop-RAG, SQuAD, MAG).
+
+### 7.4 What adding a list does (points, development)
+
+| set | `u6` - `r4d` | `u6` - `qrank` | `u7` - `u6` | `u7` - `fm50` | `qf50` - `qrank` |
+| --- | --- | --- | --- | --- | --- |
+| 2Wiki | +0.3 | +0.3 | +0.0 | -0.3 | +0.5 |
+| HotpotQA | +0.5 | +0.0 | -0.3 | -0.3 | +0.0 |
+| MetaQA | +0.3 | +3.6 | +0.5 | +0.8 | +0.8 |
+| MultiHop-RAG | +0.0 | +0.0 | +0.0 | +0.0 | +0.0 |
+| MuSiQue | +0.8 | -1.0 | +0.0 | +0.8 | +0.0 |
+| SQuAD | +0.0 | -0.3 | +0.0 | +0.0 | -0.3 |
+| WebQSP | +1.8 | +1.3 | +0.5 | +0.8 | +1.0 |
+| Prime | +1.6 | -0.3 | +0.5 | +0.8 | +0.3 |
+| MAG | +0.8 | +1.3 | +0.0 | +0.3 | +0.5 |
+| Amazon | -0.5 | -2.6 | -0.5 | +0.0 | -1.6 |
+| **macro** | **+0.55** | **+0.23** | **+0.08** | **+0.29** | **+0.13** |
+
+The columns, in order: `u6` - `r4d` = rank-split B, D beside the even ones; `u6` - `qrank` = even B, D beside the rank-split ones; `u7` - `u6` = E added to u6; `u7` - `fm50` = rank-split B, D added to fm50; `qf50` - `qrank` = E added to qrank.
+
+### 7.5 Seconds per development chunk
+
+| set | UNI9 s / chunk | UNI10 s / chunk | node scores | rank-split walk | E | ratio |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2Wiki | 1412 | 1556 | 234 | 333 | 528 | 1.10 |
+| HotpotQA | 904 | 1239 | 209 | 218 | 506 | 1.37 |
+| MetaQA | 37 | 53 | 2 | 2 | 3 | 1.42 |
+| MultiHop-RAG | 13 | 6 | 0 | 1 | 0 | 0.48 |
+| MuSiQue | 223 | 283 | 5 | 59 | 31 | 1.27 |
+| SQuAD | 93 | 126 | 1 | 13 | 6 | 1.35 |
+| WebQSP | 998 | 1087 | 106 | 279 | 315 | 1.09 |
+| Prime | 210 | 269 | 5 | 69 | 22 | 1.28 |
+| MAG | 2888 | 2101 | 57 | 691 | 574 | 0.73 |
+| Amazon | 377 | 483 | 39 | 100 | 167 | 1.28 |
+
+### 7.6 Priors
+
+| prior | called | the number |
+| --- | --- | --- |
+| P1 gates hold on all ten sets | held | section 7.1 |
+| P2 the choice is a new variant | held | `u7` |
+| P3 the choice's macro is at least 93.8 | not held | 93.77 |
+| P4 on MetaQA the choice is within 1 point of `r4d` | held | +0.78 points |
+| P5 the choice reaches 0.95 on at least five sets | held | 5 sets |
+| P6 `u7` above `u6` | held | 93.77 against 93.69 |
+| P7 the choice no more than 0.5 below `r4d` on any set | not held | lowest -1.04 (Amazon) |
+| P8 a chunk at most 1.25 times UNI9's on every host set | not held | largest ratio 1.42 (MetaQA) |
+
+Of the eight priors, 5 held and 3 did not.
+
+### 7.7 Reading
+
+- **One fusion of every order is the best development read of the UNI line.** `u7` reads 93.77, +0.63 points above `r4d` and +0.29 above `fm50` at the same pool, and reaches 0.95 on the same five sets. It falls short of P3's 93.8.
+- **Most of the gain comes from putting the rank-split orders beside the even ones.** `u6` - `r4d` is +0.55. E adds only +0.08 on top of `u6`, against +0.34 when it is added to `r4d` (`fm50`). On most sets the feedback list and the rank split reach the same golds.
+- **The union keeps MetaQA.** The rank split alone lost 3.4 points there (`qrank`). With the even orders beside it, `u6` is +0.3 and `u7` +0.8 (92.2), so P4 held. MetaQA's even orders keep their votes in the fusion, so its ranking is not lost.
+- **WebQSP and Prime gain the most:** `u7` is +2.3 on WebQSP (93.5) and +2.2 on Prime (91.6), the largest gains among this page's variants (`qf50` ties on Prime).
+- **The cost falls on Amazon.** There `qrank` gained +2.1, and `u7` reads -1.0 against `r4d` (P7 not held). MuSiQue keeps +0.8 of `qrank`'s +1.8. A likely reading, not measured here: with seven lists in one fusion, the even B, D and the E list outvote the rank-split lists. They put back the crowded neighbours the rank split had pushed out, and on the sets with the longest rows those neighbours displace golds.
+- **Seconds:** a development chunk took 1.09 to 1.42 times UNI9's on the host sets (P8 not held; largest on MetaQA, HotpotQA and SQuAD). UNI10 also runs E, which UNI9 did not, and the two pages shared the host with different streams. The ratios are indicative, not controlled. MAG ran faster than under UNI9 (0.73).
+- **The margins are small.** `u7` is +0.29 above `fm50` on 384 development questions per set. From development to held-out, `fm50` fell 0.37 points and `qrank` 0.61. Whether `u7` stays above `fm50` (93.11) on the held-out questions is the question of Amendment 1 (section 8), declared here before any held-out row.
+- Nothing is adopted.
+
+## 8. Amendment 1 (30 Nov 2026 21:55 IST, declared after the choice of section 7 and before any held-out chunk): the held-out run of `u7`
+
+Section 4 puts the held-out run of a new choice in an amendment declared after the choice; this is it. The module is unchanged (sha256 prefix `59dec4492f8d68a6`), and so are the variant, the lists, the constants and the gates.
+
+**Rows.** `zuni10.py screen --only u7 --chunks 0` runs on every set through `zfastx.py run` (5811c36c), on every chunk outside the development positions 0, 1, 2. It computes the walk alone (`base`) beside `u7`, which needs every list (A, B, Br, C, D, Dr, E). The rows are sharded by chunk position:
+- on the host: 2Wiki six shards, MAG five, HotpotQA four, SQuAD two, and MetaQA, MuSiQue, WebQSP, Prime and Amazon one each;
+- MultiHop-RAG on the laptop.
+
+The memory asks follow the development rows' measured peaks: 2Wiki 17 GB, HotpotQA 15, MAG 9, WebQSP 8, Amazon 5 and 2 elsewhere. The chunk files go to `outputs/uni10/<set>/scr_u7_c*.npz`, the gate files to `gate_u7_*.json`.
+
+**Gates.** G-U0, G-F0, G-F1, G-Q0 and G-Q1 on every held-out chunk (the screen stops at the first failure); G-W1 on every held-out question (the walk-alone column against UNI1's recorded whole-split `bfh3fu`).
+
+**Read.**
+- Per set: `read` gives ALL and the mean pool of `base` and `u7` on the held-out questions and on the whole split.
+- Per set on the held-out questions, four paired differences, on the same questions:
+  - `u7` minus `r4d`, with `r4d` from UNI6 Amendment 1's held-out chunk files;
+  - `u7` minus `fm50`, with `fm50` from UNI7 Amendment 2's;
+  - `u7` minus `qrank`, with `qrank` from UNI9 Amendment 1's;
+  - `u7` minus `base`.
+- Each difference gets an interval: a paired bootstrap over questions, by the formula of `zpl2g.paired`, with 2,000 resamples from a generator seeded 20261130 for each set and each comparison. Each also gets the call of the 1.0-point line (`zdrp2.gain_call`): ABOVE when the lower end is above +1.0 point, BELOW when the upper end is below −1.0 point, else LEVEL.
+- Over the ten sets: the macro held-out ALL of `base`, `r4d`, `fm50`, `qrank` and `u7`, and the number of sets at 0.95 on the whole split.
+
+Nothing is adopted here: the read is the held-out figure of the development choice.
+
+**Priors (written before any held-out row of `u7`).**
+- **H1.** G-U0, G-F0, G-F1, G-Q0, G-Q1 and G-W1 hold on every held-out chunk of the ten sets.
+- **H2.** The held-out macro ALL of `u7` is above `fm50`'s (93.11, the highest held-out macro so far; development: +0.29 points).
+- **H3.** The held-out macro ALL of `u7` is within 1.0 point of its development macro ALL (93.77).
+- **H4.** Against `r4d` the call is BELOW on no set (development: Amazon −1.0).
+- **H5.** Against `r4d` the call is ABOVE on at least one of WebQSP and Prime (development: +2.3 and +2.2).
+- **H6.** On MetaQA `u7` is within 1.0 point of `r4d` on the held-out questions (`qrank` was −3.5).
+- **H7.** On the whole split `u7` reaches 0.95 on at least five of the ten sets (development: five).
