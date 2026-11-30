@@ -363,3 +363,56 @@ Section 4 puts the held-out run of a chosen variant other than `base` or `r4d` i
 - **H4.** On the whole split `fm50` reaches 0.95 on at least five of the ten sets (development: five).
 - **H5.** Against `r4d` the call is LEVEL on every set (development differences are at most 1.6 points).
 - **H6.** Against `base` the call is ABOVE on at least four sets and BELOW on none.
+
+## 9. Results of Amendment 2 (read 30 Nov 2026 21:33 IST)
+
+Every held-out chunk of the ten sets was run with `fm50` and the walk beside it (module sha256 prefix `817bc1ccd4863ee4`, through `zfastx.py run`; MultiHop-RAG on the laptop), then `read` per set. Held-out = every chunk at a position after 0, 1, 2. `r4d` on the same questions is UNI6 Amendment 1's held-out record. The interval is the paired bootstrap over held-out questions of section 8 (the resampling of `zpl2g.paired`, 2,000 resamples, a generator seeded 20261128 for each set); the call is the 1.0-point line of `zdrp2.gain_call`.
+
+### 9.1 Gates
+
+- **G-U0**, **G-F0** and **G-F1** hold on every held-out chunk of the ten sets: every held-out position is in the gate files (2Wiki 96, HotpotQA 55, MetaQA 74, MultiHop-RAG 6, MuSiQue 16, SQuAD 90, WebQSP 9, Prime 19, MAG 18, Amazon 10 chunks), every gate file says PASS, and no chunk entry carries a failure.
+- **G-W1** holds on every question of the ten sets: the walk-alone column equals UNI1's recorded `bfh3fu`, and on the held-out questions it equals the walk column of UNI6's held-out record question by question.
+- Held-out questions whose first PPR search stopped at the cap: 2Wiki 0, HotpotQA 0, MetaQA 0, MultiHop-RAG 0, MuSiQue 0, SQuAD 0, WebQSP 0, Prime 0, MAG 3, Amazon 0; where an E search stopped at the cap: 2Wiki 3059, HotpotQA 50, MetaQA 0, MultiHop-RAG 0, MuSiQue 0, SQuAD 0, WebQSP 0, Prime 0, MAG 2234, Amazon 0.
+
+### 9.2 Held-out and whole split per set
+
+ALL in percent; differences in points on the held-out questions with their 95 percent intervals; mean pools are 2,500 for `r4d` and `fm50` except where a set has fewer nodes.
+
+| set | held-out questions | `base` | `r4d` | `fm50` | `fm50` - `r4d` | interval | call | `fm50` - `base` | interval | call | `fm50` development | whole split `fm50` |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2Wiki | 12,192 | 96.0 | 96.1 | 97.4 | +1.3 | [+1.1, +1.6] | ABOVE | +1.5 | [+1.3, +1.7] | ABOVE | 97.9 | 97.5 |
+| HotpotQA | 7,021 | 98.5 | 98.8 | 99.0 | +0.3 | [+0.1, +0.4] | LEVEL | +0.5 | [+0.3, +0.7] | LEVEL | 99.2 | 99.0 |
+| MetaQA | 9,401 | 81.6 | 92.2 | 92.2 | +0.0 | [-0.1, +0.2] | LEVEL | +10.7 | [+10.1, +11.3] | ABOVE | 91.4 | 92.2 |
+| MultiHop-RAG | 746 | 100.0 | 100.0 | 100.0 | +0.0 | [+0.0, +0.0] | LEVEL | +0.0 | [+0.0, +0.0] | LEVEL | 100.0 | 100.0 |
+| MuSiQue | 2,033 | 83.1 | 85.9 | 85.6 | -0.2 | [-0.7, +0.2] | LEVEL | +2.6 | [+1.8, +3.4] | ABOVE | 82.3 | 85.1 |
+| SQuAD | 11,489 | 99.5 | 99.6 | 99.5 | -0.1 | [-0.1, -0.0] | LEVEL | +0.1 | [+0.0, +0.2] | LEVEL | 99.5 | 99.5 |
+| WebQSP | 1,119 | 85.8 | 89.7 | 90.3 | +0.5 | [-0.2, +1.3] | LEVEL | +4.5 | [+3.0, +6.0] | ABOVE | 92.7 | 90.9 |
+| Prime | 2,432 | 83.7 | 86.8 | 88.0 | +1.3 | [+0.7, +1.9] | LEVEL | +4.4 | [+3.5, +5.3] | ABOVE | 90.8 | 88.4 |
+| MAG | 2,281 | 90.2 | 95.9 | 96.1 | +0.2 | [-0.2, +0.7] | LEVEL | +6.0 | [+4.9, +7.0] | ABOVE | 95.6 | 96.1 |
+| Amazon | 1,258 | 75.6 | 83.3 | 82.8 | -0.6 | [-1.2, +0.1] | LEVEL | +7.2 | [+5.7, +8.7] | ABOVE | 85.4 | 83.4 |
+| **macro** | | 89.38 | 92.83 | 93.11 | +0.28 | | | +3.73 | | | 93.48 | 93.20 |
+
+Sets at 0.95 with `fm50` on the whole split: 5 (2Wiki, HotpotQA, MultiHop-RAG, SQuAD, MAG).
+
+### 9.3 Priors
+
+| prior | called | the number |
+| --- | --- | --- |
+| H1 gates hold on every held-out chunk of the ten sets | held | section 9.1 |
+| H2 held-out macro of `fm50` above `r4d`'s | held | 93.11 against 92.83 (+0.28 points; development +0.34) |
+| H3 held-out macro of `fm50` within 1.0 point of its development macro (93.48) | held | 93.11 (-0.37 points) |
+| H4 on the whole split `fm50` reaches 0.95 on at least five sets | held | 5 sets |
+| H5 against `r4d` the call is LEVEL on every set | not held | ABOVE 1, LEVEL 9, BELOW 0 |
+| H6 against `base` ABOVE on at least four sets and BELOW on none | held | ABOVE 7 (2Wiki, MetaQA, MuSiQue, WebQSP, Prime, MAG, Amazon), BELOW 0 |
+
+Of the six priors, 5 held and 1 did not.
+
+### 9.4 Reading
+
+- **The held-out run keeps most of the development gain.** `fm50`'s held-out macro is 93.11 against `r4d`'s 92.83 on the same questions (+0.28 points; development +0.34). It is 0.37 points below its own development macro, close to `r4d`'s held-out drop (0.31). On the held-out questions it is the highest macro read so far: UNI8's full switch reads 93.05, and UNI9's `qrank` has not finished.
+- **2Wiki is the one set above the 1.0-point line.** It gains +1.3 [+1.1, +1.6] and reaches 97.5 on the whole split. Prime gains the same +1.3, and its interval [+0.7, +1.9] lies wholly above zero, but it crosses the line, so the call is LEVEL. A likely reading, not measured here: on these sets the fused head finds the right region and the even PPR from five dense seeds does not, so a second walk seeded from the fused top 50 reaches golds the first walk spread too thin to rank.
+- **No set loses beyond the line.** Amazon reads -0.6 [-1.2, +0.1], MuSiQue -0.2 and SQuAD -0.1; MetaQA is level (+0.0). Amazon's small loss fits section 7's crowded-path reading (a fifth list adds nodes from crowded neighbourhoods and pushes some golds past 2,500), but this read does not measure that.
+- **The same five sets reach 0.95** on the whole split as with `r4d` (2Wiki, HotpotQA, MultiHop-RAG, SQuAD, MAG). The five below stay below: MetaQA 92.2, MuSiQue 85.1, WebQSP 90.9, Prime 88.4 and Amazon 83.4. Feedback seeds move the order; they do not lift the ceilings section 7 measured (MuSiQue 88.0, Amazon 90.1, Prime 92.4 under F).
+- **The E searches stopped at the cap** on 3,059 held-out 2Wiki questions and 2,234 MAG questions (as declared, the cap bounds the search). Both sets still gain (2Wiki) or hold (MAG) against `r4d`.
+- **Five of the six priors held.** H5 expected LEVEL against `r4d` on every set, and 2Wiki is ABOVE.
+- Nothing is adopted. UNI10 runs `fm50`'s feedback list in one fusion with UNI9's rank-split orders (`u7`, `qf50`), and UNI11 splits the walk by link precision. The choice among them is made on the development chunks and read on held-out, as here.
