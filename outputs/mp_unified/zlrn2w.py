@@ -503,6 +503,25 @@ def state_loss(net, st, gvec, use_e):
     return out
 
 
+def batch_grads(net, batch, gvt, use_e, tl=None, cnt=None):
+    """The gradients of a batch of recorded walks, state by state: each state's terms over len(batch) go backward on their own, so the gradients add up to the batch loss's
+    (sum over questions and states, over len(batch)) while only one state's graph is held. Adds each term to tl/cnt; returns the number of terms."""
+    nterm = 0
+    for s, states in batch:
+        for st in states:
+            tot = None
+            for j, x in enumerate(state_loss(net, st, gvt[s], use_e and st["t"] < ROUNDS)):
+                if x is not None:
+                    tot = x if tot is None else tot + x
+                    nterm += 1
+                    if tl is not None:
+                        tl[j] += float(x.detach())
+                        cnt[j] += 1
+            if tot is not None:
+                (tot / len(batch)).backward()
+    return nterm
+
+
 def hits_of(order, golds):
     """Golds inside the first K of the walk's order for K in KS (the order holds at most 10,000 nodes; a gold outside it is not found)."""
     hit = np.cumsum(np.isin(order, golds).astype(np.int64))
@@ -620,19 +639,8 @@ def cmd_train(a):
                 state["cuts"] += int(stt["label_cut"])
                 batch.append((s, states))
             net.train()
-            loss, nterm = 0.0, 0
-            for s, states in batch:
-                for st in states:
-                    terms = state_loss(net, st, gvt[s], use_e and st["t"] < ROUNDS)
-                    for j, x in enumerate(terms):
-                        if x is not None:
-                            loss = loss + x
-                            nterm += 1
-                            state["tl"][j] += float(x.detach())
-                            state["cnt"][j] += 1
-            if nterm:
-                opt.zero_grad()
-                (loss / len(batch)).backward()
+            opt.zero_grad()
+            if batch_grads(net, batch, gvt, use_e, state["tl"], state["cnt"]):
                 opt.step()
             state["step"] += 1
             if _TEST_STOP is not None and (state["ep"], state["step"]) == _TEST_STOP:
@@ -977,6 +985,19 @@ def cmd_selftest(a=None):
             o2, ids2, _s, _st = rollout(net, g, qs.qvec[1], qs.dense[1], gv, fam, "fixfront" if fam == "wm" else "noedge")
             check(o2.size == ids2.size, f"{fam}: the control arm walks")
         check(n_weights(WNet(0)) == 70178 and n_weights(WNet(2)) == 70178 + 2 * 60001, f"weights {n_weights(WNet(0))} {n_weights(WNet(2))}")
+        # a step's gradients taken state by state equal those of the batch loss taken whole
+        for fam, layers in (("wm", 0), ("wg", 2)):
+            net = WNet(layers)
+            batch = [("toy", rollout(net, g, qs.qvec[qi], qs.dense[qi], gv, fam, "true", golds=qs.golds(qi), oracle=True, record=True)[2]) for qi in (0, 1)]
+            net.zero_grad()
+            whole = sum(x for _s, sts in batch for st in sts for x in state_loss(net, st, gv, st["t"] < ROUNDS) if x is not None) / len(batch)
+            whole.backward()
+            g1 = [None if p.grad is None else p.grad.clone() for p in net.parameters()]
+            net.zero_grad()
+            nt = batch_grads(net, batch, {"toy": gv}, True)
+            same = all((a1 is None and p.grad is None) or (a1 is not None and p.grad is not None and torch.allclose(a1, p.grad, rtol=1e-5, atol=1e-7))
+                       for a1, p in zip(g1, net.parameters()))
+            check(nt > 0 and same and any(a1 is not None and bool(a1.abs().sum() > 0) for a1 in g1), f"{fam}: state-by-state gradients equal the whole batch's")
         h = hits_of(np.asarray([7, 20, 3, 25]), np.asarray([20, 25]))
         check(h.tolist() == [2, 2, 2, 2, 2], f"hits {h.tolist()}")
         h2 = hits_of(np.asarray([7, 3]), np.asarray([20]))

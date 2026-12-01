@@ -1,6 +1,6 @@
 # LRN2: the learned walker, from the dense list over S and R
 
-Declared 1 Dec 2026 17:55 IST, before any pack or model row. Nothing is adopted here.
+Declared 1 Dec 2026 17:51 IST, before any pack or model row. Nothing is adopted here.
 
 ## 1. What LRN2 is
 
@@ -86,9 +86,11 @@ The calls are LRN1's (its section 3.5): the unit is the question; for each set a
 
 Modules: `zlrn2p.py` (sha 42922f3741a29e45, self-test PASS 5 checks), `zlrn2w.py` (sha 7169c6a35d62e7cf, self-test PASS 33 checks on a toy graph: the frontier's two budgets, expansion, labels, keep by r then e, the oracle's forced keep, compaction, both families' rollouts and gradients, the weight counts, the reads and the report's carry).
 
-**Checkpoints (added 1 Dec 2026 18:00 IST, before any row; the method is unchanged).** A row saves its model, optimizer, random states and place every 25 steps (200 walks) and after each epoch, and writes each set's read file whole; rerun under the same command it resumes there and keeps the reads it finished. `zlrn2w.py` sha 112abb3c6980dfab, self-test PASS 40 checks (the 33 above; training end to end on the toy; a run stopped in its second epoch and resumed ends with weights equal to an unbroken run's).
+**Checkpoints (added 1 Dec 2026 17:53 IST, before any row; the method is unchanged).** A row saves its model, optimizer, random states and place every 25 steps (200 walks) and after each epoch, and writes each set's read file whole; rerun under the same command it resumes there and keeps the reads it finished. `zlrn2w.py` sha 112abb3c6980dfab, self-test PASS 40 checks (the 33 above; training end to end on the toy; a run stopped in its second epoch and resumed ends with weights equal to an unbroken run's).
 
-**Short dense lists (1 Dec 2026 18:10 IST, before any row).** MultiHop-RAG's graph has fewer than 1,000 nodes, so its dense list holds every node (609). The question pack pads such a list with -1 and G-W2 asks for min(1,000, nodes) distinct nodes; the walk drops the padding. Packs of full lists are unchanged (the nine built under `zlrn2p.py` 42922f3741a29e45 stand). `zlrn2p.py` sha 6159e9c0b4c26b1a (PASS 5 checks), `zlrn2w.py` sha de16f064c0001381 (PASS 41 checks: adds a padded start).
+**Short dense lists (1 Dec 2026 17:56 IST, before any row).** MultiHop-RAG's graph has fewer than 1,000 nodes, so its dense list holds every node (609). The question pack pads such a list with -1 and G-W2 asks for min(1,000, nodes) distinct nodes; the walk drops the padding. A pack of full lists is the same under either version (the first sets' packs were built under `zlrn2p.py` 42922f3741a29e45). `zlrn2p.py` sha 6159e9c0b4c26b1a (PASS 5 checks), `zlrn2w.py` sha de16f064c0001381 (PASS 41 checks: adds a padded start).
+
+**Gradients state by state (1 Dec 2026 18:25 IST, before any row; the method is unchanged).** A step's gradients are taken one recorded state at a time: each state's terms, divided by the batch's 8 questions, go backward on their own and the gradients add up in the weights, instead of one backward over the loss of all 8 questions' 32 states. The gradient is the same up to floating-point rounding (the self-test compares both on the toy for both families with `allclose`, rtol 1e-5); only one state's graph is held at a time. Its cause: a first smoke run (GNN walker, five sets, 80 training questions) peaked at 8.01 GB private with the whole-batch backward; the same run on eight sets with this change peaked at 2.90 GB (load of all ten sets: 2.89 GB held, 4.11 GB at its peak while WebQSP's relation arrays load). Row asks: wm 6 GB, wg 7 GB. `zlrn2w.py` sha 5edbf031093d6205, self-test PASS 43 checks (adds this equality and the two rollouts' gradients). The smoke runs are trials, not records (`outputs/lrn2_trial`, not committed): a GNN row's training walk with its loss cost 2.4 s a question on the busy host with 4 threads (about 2 hours for 3,000 questions an epoch), a read 0.2 to 2.1 s a question (2Wiki slowest).
 
 ## 9. The trial probe (not a record)
 
@@ -103,5 +105,8 @@ Modules: `zlrn2p.py` (sha 42922f3741a29e45, self-test PASS 5 checks), `zlrn2w.py
 | SQuAD | 32 | 90.6% | 9.4% | 0.0% | 0.0% | 14,440 |
 | WebQSP | 169 | 21.9% | 76.9% | 1.2% | 0.0% | 1,918 |
 | Prime | 58 | 63.8% | 27.6% | 8.6% | 0.0% | 6,894 |
+| MultiHop-RAG | 82 | 100.0% | 0.0% | 0.0% | 0.0% | 10,864 |
+| Amazon | 144 | 93.1% | 6.2% | 0.7% | 0.0% | 2,618 |
+| MAG | 102 | 78.4% | 17.6% | 3.9% | 0.0% | 6,118 |
 
-Every gold of these 224 questions lies within 3 hops of the dense top 1,000. MultiHop-RAG's probe stopped on a laptop-only input (now pushed for its pack); Amazon's and MAG's were still running at declaration. Reach alone is not a pool: on MetaQA the median new nodes at hops 1, 2 and 3 are 8,048, 21,142 and 13,238 of 43,234, so three unpruned hops hold nearly the whole graph and what the walk keeps and how it orders it decide. The trial files stay in `outputs/lrn2_trial/` and are not committed.
+Every gold of these 320 questions lies within 3 hops of the dense top 1,000. MultiHop-RAG's dense list holds all 609 nodes, so its golds are all in it and its gain can only come from the order; Amazon and MAG reach every gold within 2 hops. The last three rows were probed after the declaration (MultiHop-RAG's first try stopped on a laptop-only input, since pushed). Reach alone is not a pool: on MetaQA the median new nodes at hops 1, 2 and 3 are 8,048, 21,142 and 13,238 of 43,234, so three unpruned hops hold nearly the whole graph and what the walk keeps and how it orders it decide. The trial files stay in `outputs/lrn2_trial/` and are not committed.
