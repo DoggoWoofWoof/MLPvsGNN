@@ -85,3 +85,59 @@ The reading is written after the figures, as UNI13 section 9.4 and UNI14 section
 
 - **`screen --chunks 3`** on the three development chunks of every set: through `zfastx.py run` on the host, `--host`; MultiHop-RAG on the laptop. MAG in three shards by chunk position (10 GB each). Memory asks from UNI12 to UNI14's measured peaks: 2Wiki 18 GB, HotpotQA 16, WebQSP 10, Amazon 6, Prime 3, MetaQA 3, MuSiQue 3, SQuAD 3; one job each. The module's new state (the walker's three node-sized arrays, the chunk golds' in-edges, the 11 lists and the union) is small beside the walks'.
 - Then `read` per set and `table`, and a section of this page written from them.
+
+## 7. Amendment 1: the training questions and their first-stage lists (part (c))
+
+Declared 1 Dec 2026 06:25 IST, before any row of it and before any result of the L0 rows (sections 1 to 6) was read. Module: `outputs/mp_unified/zlrn0c.py` (new; sha256 prefix `f5a7e6fac3b3ded7`; self-test PASS, 12 checks; edit only through an amendment on this page). It imports `zpl2g.py`, `zpl6g.py`, `zstk1.py`, `zstk2.py`, `zstk3.py`, `zspv1.py`, `zspl1.py`, `zenc.py`, `zenc3v.py`, `zworld.py`, `zlrn0.py` and the modules of section 2, and edits none of them. Nothing here trains a weight, reads an eval or test question's list for anything but gate G-T1, or adds a link.
+
+**Why.** Section 2 of the plan: the learned model trains on the M3b fit carves and STaRK's train split and stops on the select carves and STaRK's dev split, never on the eval carve (the development and held-out chunks are chunks of it) or on a STaRK test row. The package's e3v lists (`outputs/enc/e0/e3v`) and STaRK's `first.npz` exist for the eval carve only, so the training questions' first-stage lists are built here, by the builder that made the eval carve's. L1 declares what it computes from them.
+
+**Trial runs before this declaration.** `pops` on all nine sets, `first` on MuSiQue and Prime, and `cost` on MuSiQue, Prime and MultiHop-RAG ran in folders outside the record (`outputs/lrn0_trial` on the host, `outputs/lrn0_trial_laptop` on the laptop; deleted once this page is filed). What was read from them, so that the priors below are written for what was not:
+- the populations' counts: every carve keeps at least 97.0% of its questions (WebQSP drops 37 of 1,239 fit and 5 of 310 select for having no gold node; MetaQA drops one fit question for a text equal to an eval question; the other seven sets drop none);
+- G-T1 on MuSiQue and Prime passed (the same questions in the filed batch of 2,417 equal E0 bit for bit; the first 128 re-built as a batch of 128 equal it as sets: top-5 sets 100%, depth sets 100%, scores within one fp16 step (0.00049); exact rows 88% (MuSiQue) and 86% (Prime), the rest swapped at near-equal scores: BLAS rounds a different batch differently), and the stored SPLADE vectors' lists agree with the filed lists of Prime's first 128 test questions at 99.5% (k = 5) to 99.7% (k = 1,000);
+- the seconds per question of the 11 lists and the walker on training questions: 1.08 s (MuSiQue, 64 questions in four blocks), 1.54 s (Prime), 0.087 s (MultiHop-RAG).
+The first version of G-T1 asked for bit equality of the first 128 lists and stopped on the batch-size effect above; the gate below is the measured one.
+
+### 7.1 What is built
+
+**Populations.** Never the eval carve, never a STaRK test row.
+- The six package sets with a train split (MetaQA, SQuAD, MuSiQue, HotpotQA, 2Wiki, WebQSP): M3b's fit and select carves, `m3b_pools.carve_ids(sorted(train), select_cap=1500, select_fraction=5, fit_cap=6000)` (WebQSP over `sorted(train)[1::2]`: the held-out half of train is never read for a label). Fit trains, select stops.
+- Prime, MAG, Amazon: the benchmark's train split (fit) and dev split (select), rows of its own index files.
+- MultiHop-RAG: the 224 s1sel questions that `zpl2g.load_source(.., "dev", "e3v")` reads; nothing is built for it.
+- A question is dropped when it has no gold node, or when its text (lower-cased, spaces collapsed) equals the text of a question outside the train side: any eval or test question, and WebQSP's held-out half of train. Identical strings occur across splits, so disjoint ids do not make disjoint questions. Counts are recorded per carve.
+
+**Lists.**
+- Dense: the e3v top 1,000 by the exact float32 inner product over the e3v node vectors, ties to the lower id (`zenc.search`, 8 BLAS threads, the builder of `outputs/enc/e0/e3v` and of STaRK's `first.npz`).
+- SPLADE: the package sets read the package's `splade_top1000.npz` at the question's row, as `zpl2g.load_source` does for s1sel; Prime, MAG and Amazon score SPV1's stored vectors with SPLADE's inner product to the top 1,000 (the replay of `zspv1.cmd_replay`; the lists replayed from stored vectors are not bit-identical to the filed ones: information only).
+- Files: `outputs/lrn0/c/<set>/pop_<label>.npz`, `first_<label>.npz`, `pops.json`, `first_<label>.json`, `cost_<label>.json`. Labels: fit and select (packages), train and dev (STaRK).
+
+**The cost read.** `cost`: 64 questions of the fit (train) population in four blocks spread over it, through `zlrn0.census_range`, the code of section 2: the 11 lists, the union and the walker, on training questions, so the learned stage knows what the lists of one training question cost. A training source is the engine's own `Source` (`finish_source`) over the training population and the lists above. The gates of section 3 that need no recorded figure of an eval chunk run on every block (G-U0, G-F0, G-F1, G-Q0, G-N2, G-C1, G-C2, G-D1); G-W1 and G-R1 compare against UNI records of development questions and do not apply to training questions. MultiHop-RAG runs on the laptop, the nine others on the host.
+
+### 7.2 Gates (a failed gate stops that set's stream and nothing of it is read)
+
+- **G-T0.** Package sets: the carves' digests (sha256 of the comma-joined ids) equal `outputs/m3b/carves.json`'s source, fit and select digests; fit and select are disjoint; neither meets the set's eval carve. STaRK sets: the three splits' query rows and ids are disjoint.
+- **G-T1.** The builder first re-builds the filed lists of the first 128 eval (test) questions and compares: top-5 as sets equal on at least 99.5% of the questions, the 1,000 as sets on at least 99.95%, scores at their stored fp16 within 1e-3 (`lists_close`); the exact-row share is recorded as information. Only this check reads an eval or test list, and only to compare.
+- **G-T2.** Every list has 1,000 distinct node ids inside the graph, ordered by (-score, id), scores not increasing; the file's questions equal the population's, in order.
+- **G-D1, G-U0 to G-N2 (cost blocks).** As in section 3.
+
+### 7.3 The read (description; it chooses nothing)
+
+Per set: carve size, kept, no gold node, text duplicates; G-T1's figures; the SPLADE agreement (STaRK); seconds of `first`; seconds per question of the 11 lists (node scores apart) and the CPU-hours the set's training population would need on one CPU; the total over the ten sets. The cost read sets how many training questions L1 can afford per hour; it adopts nothing.
+
+### 7.4 Priors (written before any row; only for what the trial did not read)
+
+- **T1.** G-T0 to G-T2 and every cost gate hold on every set not tried (2Wiki, HotpotQA, SQuAD, MetaQA, WebQSP, MAG, Amazon).
+- **T2.** G-T1's top-5 set equality is at least 99.5% on those seven sets, and exact-row equality is below 100% on at least five of the ten sets.
+- **T3.** The stored SPLADE vectors' lists agree with the filed lists of the first 128 test questions at k = 5 and 20 at 99% or more on MAG and Amazon.
+- **T4.** On every set the seconds per training question are within a factor of 2 of that set's seconds per development question in section 6's rows (the code is the same).
+- **T5.** The 11 lists of all training questions of the ten sets cost at most 80 CPU-hours on one CPU.
+
+### 7.5 Rows
+
+`pops` per set (1 CPU, 6 GB), then `first` per set (8 CPUs, `--threads 8`: 16 GB for the package sets, 24 GB for Prime, 24 GB for Amazon, 32 GB for MAG), then `cost` per set (1 CPU, through `zfastx.py run`), then a section of this page written from them.
+
+```
+python tools/rx/rx.py run -n lrn0c-pops-X --cpus 1 --mem 6 --no-push -- python outputs/host_ops/pylib_run.py outputs/mp_unified/zlrn0c.py pops --ds|--kb X --host
+python tools/rx/rx.py run -n lrn0c-first-X --cpus 8 --mem 16 --no-push -- python outputs/host_ops/pylib_run.py outputs/mp_unified/zlrn0c.py first --ds|--kb X --host --threads 8
+python tools/rx/rx.py run -n lrn0c-cost-X --cpus 1 --mem 10 --no-push -- python outputs/host_ops/pylib_run.py outputs/mp_unified/zfastx.py run outputs/mp_unified/zlrn0c.py cost --ds|--kb X --label fit|train --host
+```
