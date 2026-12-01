@@ -1,6 +1,6 @@
 # LRN1: the joint model of each family on V0 (L1 of docs/LRN0_LEARNED_STAGE_PLAN.md)
 
-Declared 1 Dec 2026 07:20 IST, in parts. **Part (b), the candidate tables, and what is built from them were declared before any model existed (section 2). Parts (c) to (g), the models, the loss, the controls, the three reads and the calls, are one amendment per family, committed before that family's first model row: section 3 is the MLP's (declared 07:38 IST); the GNN's follows as section 4.** Nothing is adopted here.
+Declared 1 Dec 2026 07:20 IST, in parts. **Part (b), the candidate tables, and what is built from them were declared before any model existed (section 2). Parts (c) to (g), the models, the loss, the controls, the three reads and the calls, are one amendment per family, committed before that family's first model row: section 3 is the MLP's (declared 07:38 IST); section 4 is the GNN's (declared 07:52 IST).** Nothing is adopted here.
 
 ## 1. What L1 is, and what these parts leave to it
 
@@ -121,3 +121,51 @@ MultiHop-RAG trains on its 224 fit questions in every fold that holds it and has
 ### 3.7 Rows
 
 One row per run: `lrn1m-<fold>-<arm>-s<seed>`, 4 CPUs, a size asked from the measured peak of the first (in the files `outputs/lrn1/m/<fold>/<arm>_s<seed>/`: `model.pt`, `record.json`, `read_<set>.npz`). They start when the tables of every training set and of the select and development reads they use exist on the host (the tables' own gates have passed: a shard that failed has no file). The report is `zlrn1m.py report --fold in|logo|stress`.
+
+## 4. Amendment 2: the GNN (L1a), declared 1 Dec 2026 07:52 IST, before any GNN row
+
+The GNN scores the same candidates with the same inputs as the MLP and adds message passing over the edges among them. What separates the two families is message passing and nothing else, so the arm `noedge` (the GNN with its edges deleted) is the control that isolates it.
+
+**Modules.** `outputs/mp_unified/zlrn1e.py` (sha256 prefix `a9326f2561e13180`, self-test PASS, 11 checks): the edges. `outputs/mp_unified/zlrn1g.py` (`a7edb7c5b2e1bca0`, self-test PASS, 8 checks): the model, the training loop, the report. It imports `zlrn1d.py` (`d5f8853df4758934`) and `zlrn1m.py` (`5115a1de9e886826`) as declared in section 3 and edits neither.
+
+### 4.1 The edges
+
+For a full table (a question's first 10,000 candidates), every entry (u, v) of one of the walk's three stores (the stores of `zlrn0`'s walk, in the engine's order) with both ends among the question's candidates is an edge. Then:
+- **one edge per pair:** a pair found in several stores is one edge whose numbers are the largest of each;
+- **the cap:** each node keeps its **8** incoming edges from the candidates that stand first in the fused order (a candidate's row index is its position, so the smallest source); a node with fewer keeps all.
+
+**An edge's 8 numbers** (float16), from the graph and the question vector alone, never a gold: three store flags (several-hot); 0.5 · log(1 + the relation ids on the entry); the mean over the entry's relation ids of three relation numbers (0.1 · log(1 + the relation's entries), 0.1 · log(1 + entries per distinct source), 0.1 · log(1 + entries per distinct target), from the graph's typed store); the largest cosine between the question vector and the name vector of the entry's relations. A graph with one relation type has 0.5 · log 2 on a typed entry and zero for the other four; an entry of a structural store has no relation and zeros. The model adds a ninth number, the direction (every edge is read both ways).
+
+**Probe** (the measurement that sized the cap, 16 development questions each, run before this declaration; no table was changed). Before the cap, the pairs among a question's candidates: MetaQA 71,357 (9,558 candidates; 7.5 a node), SQuAD 784,052 (7,562 candidates; 104 a node), MultiHop-RAG 50,160 (609 candidates; 82 a node). After it: 46,582, 58,478 and 4,856; 0.93, 1.17 and 0.10 MB a question; 0.04, 0.47 and 0.01 seconds a question; the share of candidates with an incoming edge 98.9%, 98.0%, 99.8%. The other seven sets are probed with the same module when their tables exist and are read in the results.
+
+### 4.2 The GNN's tables
+
+The MLP's training tables are sampled (about 550 rows a question), which cuts the graph a message crosses, so the GNN trains on **full** tables:
+- **training:** the first 512 questions of each training population (the fit carve; STaRK's train split; MultiHop-RAG's 224 whole; WebQSP's 512 of 1,202), 5,120 questions built full by `zlrn1b.py build --full --out outputs/lrn1g`, in shards of 128 questions;
+- **select and development:** the select/dev tables of section 2 (3,377 questions) and the development chunk tables (3,825), which are already full, in `outputs/lrn1`.
+
+Their edges are files `<root>/e/<set>/<stem>.npz` (the questions' ids, `eoff`, `src` and `dst` as int16, `ef` float16) next to the table of the same stem. **G-E1** (every edge file): the question ids equal the table's, every edge end is inside its question's rows, and the weights of the GNN's training tables are 1 (the builder's own gates G-B1 and G-F0 hold on every shard). A shard or edge file that fails a gate has no file.
+
+### 4.3 The model, the loss, the training
+
+**Inputs** are the MLP's: a row's 31 numbers and a question's 83 (section 3.1). **Network:** the row and the question gate go through the MLP's first stage (a linear layer to 128 units and a ReLU, the question-gated scale and shift) to give each node's state; then **two rounds** of message passing. In a round the message from u to v is a linear map of u's state, weighted by a gate in (0, 1) from a 32-unit layer on u's state, v's state, the edge's 9 numbers and v's question context; v's new state is the ReLU of its old state plus a linear map of its old state and the gate-weighted mean of the messages (their sum over 1 plus the sum of the gates). The score is the MLP's last two layers on the final state. 191,331 weights. The scores of the rows of a question read that question's edges, not another question's (the self-test checks a batch scores each question as it does alone, and that the scores follow a permutation of the nodes).
+
+**Loss** is section 3.2's, on a full table: every gold weight 1 and every non-gold weight 1, so the rank and pool terms are exact. **Training** is section 3.3's, with one question a draw: 4 draws a step, 1,000 steps an epoch, Adam at learning rate 1e-3, at most 12 epochs, best epoch by the macro ALL at 2,500 over the select/dev tables, patience 3. Fixed here, not searched. The GNN trains on 5,120 questions a pass against the MLP's 49,765, so a gap between the two families is read beside `noedge`, which has the GNN's training questions and no edges.
+
+### 4.4 Arms, folds, reads and calls
+
+Arms as section 3.4 and one more: **`noedge`**, the same network with every edge deleted in training and reading. Folds as section 3.4. Seeds: `true` and `noedge` 0, 1, 2; `shuf`, `nograph` and `swap` 0. Runs: `in` 3 + 3 + 1 + 1 + 1 = 9; `logo` `true` and `shuf` ten sets each, seed 0 = 20; `stress` 2. Reads and calls: section 3.5, plus two pairs, `noedge` against `true` (what message passing adds, set by set and as the macro) and the GNN's `true` against the MLP's `true` (the same 3 seeds' flags). The carry rule is section 3.5's, decided on `in` for the GNN on its own.
+
+### 4.5 Priors, written before the rows
+
+- **G1:** after the cap every set has at least 1.0 edge a candidate on average and at least 80% of its candidates with an incoming edge.
+- **G2:** extracting the edges takes at most 1 second a question on every set; the GNN's tables and edges together take at most 25 GB.
+- **N1:** `noedge` is within 1.0 of the MLP's `true` on the macro (it has the MLP's inputs and loss and a deeper network).
+- **N2:** `true` is at least 0.5 above `noedge` on the macro; the gain is largest on the sets whose candidate graphs are densest and most informative (the multi-hop sets), and no set loses more than 1.0.
+- **N3:** `shuf` is within 0.5 of the fused order's 94.62 on the macro, as the MLP's.
+- **N4:** `nograph` and `swap` are each within 0.5 of `true`.
+- **N5:** the GNN's `true` is not more than 2.0 above `u7n` on the macro of `in`.
+
+### 4.6 Rows
+
+Tables: `lrn1g-<set>-<label>-<lo>`, 1 CPU, memory asked from the sampled builder's measured peaks (2Wiki and HotpotQA 20 GB, WebQSP 10, MAG 11, Amazon 8, Prime 5, the others 4). Edges: `lrn1e-<set>`, 1 CPU, after every table of the set exists. Models: `lrn1g-<fold>-<arm>-s<seed>`, a quarter of the GPU, 20 GB of memory (each holds about 14 GB of tables and edges); files `outputs/lrn1/g/<fold>/<arm>_s<seed>/`. The report is `zlrn1g.py report --fold in|logo|stress`.
