@@ -173,3 +173,26 @@ Self-test PASS 19 checks on the toy (the set numbers on a hand case; the dump wa
 A final ranker cannot put a gold the walk lost into the pool, so the walk must hold every gold at least as often as `u7n`'s 2,500 less 1.0 on each set (MetaQA 94.57, WebQSP 96.40); only the last walk clears both (macro over the six 96.08, 0.17 s a question). **This choice was made on the development-chunk questions, the questions the version-3 rows are read on**; it reads coverage only (no ranker was fitted under it) and is disclosed as such.
 
 **The change.** WALK3 is KMAX 768, EBUD 30,000, keep 3,000 by r + 1,500 by e; nothing else in version 3 changes. The nine dumps under the declared walk are overwritten by ten new ones (same command and folder); `train` now refuses a dump whose walk or walker differs from WALK3 and the walker it is given (the dump's record holds both). Every rename of a dump, checkpoint, model and read retries while Windows holds the file (2Wiki's failure). Self-test PASS 21 checks (adds: the retried rename; train refuses a dump under another walk). `zlrn2r.py` sha 10520334aec720d4.
+
+### 11.2 Amendment 2: the ranker's inputs and its epoch pick (2 Dec 2026 03:20 IST, before any version-3 ranker row)
+
+**Why.** Two lessons from this project's earlier trained models apply to the ranker as declared.
+
+1. *An input scored by a model that trained on the same questions is read in sample.* GNS's first pass read R@5 0.8190 on WebQSP's training carve against 0.6632 on its s1eval carve (docs/GNS_SELF_ANCHORED_ATTENTION_GNN.md); LTG's next-hop scorer fitted its own training questions' golds and was filed NOT_ADOPTED, and its successor LTX cross-fitted the scorer by gold components (docs/STK_GNN_STACK.md). The declared ranker reads the walker's r as 2 inputs on training questions the walker trained on. Replaying the walker's draws (seed 0, 3,000 a epoch, a set drawn uniformly, then a trainable question of it; its weights are those of epoch 2), the share of the 1,000 dumped training questions a set (224 on MultiHop-RAG) that the walker had trained on:
+
+| 2Wiki | HotpotQA | MetaQA | MultiHop-RAG | MuSiQue | SQuAD | WebQSP | Prime | MAG | Amazon |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 14.7 | 12.5 | 14.2 | 97.3 | 16.3 | 14.1 | 53.3 | 13.5 | 10.4 | 12.2 |
+
+On those questions the walker's r is better than it is on the questions the ranker is read on, so the ranker would learn to lean on it more than it should (most on MultiHop-RAG and WebQSP, the set that fails `u7n`'s floor). The r inputs bought nothing on the bench from scratch (96.10 without, 96.00 with, section 11), and the ranker still starts from the walker's own weights, which is where its r enters.
+
+2. *The epoch pick needs more questions, and no shared golds with the fit.* The declared pick is the last 50 questions of each set; version 2's select, on 128 questions a set, moves 0.35 to 0.43 macro points between neighbouring epochs (wg 96.27, 95.92, 95.49), and a set's ALL@2500 on 50 questions moves in steps of 2 points. Questions that share a gold put the same answer on both sides of a positional split (MetaQA's 1,000 dumped questions form 310 gold-sharing groups, the largest 216 questions; WebQSP's 555, the largest 202).
+
+**The change** (module `zlrn2r.py`; the walk, the walker, the dumps, the model's form, its start, its loss and the reads unchanged):
+1. NRIN = 0: the walker's r is not an input. The ranker reads the walker's 22 numbers and the 10 set numbers (32); the walker's r stays in the dumps and in the read's report.
+2. The pick questions of each set are whole gold-sharing groups (questions joined when they share a gold), drawn in a fixed random order seeded by the set's name while they fit 20% of the set's dumped questions, at most 200 (`gold_components`, `pick_split`); the rest fit. The pick key is unchanged (ALL@2500 + 0.01 R@20, macro over the sets with pick questions). Per set (fit / pick): 800 / 200 on every set but MultiHop-RAG (179 / 45: its 224 questions form 68 groups, the largest 100).
+3. The record adds `pick_questions` per set and the constants VAL_FRAC 0.2 and VAL_CAP 200 (NVAL removed).
+
+Node vectors are not added here: on the bench (300 training questions a set), the walker's numbers + set numbers + r + each node's e3v vector through a learned 64-wide projection times the question's read development macro ALL@2500 95.71 to 95.94, R@20 76.92 to 78.22, MRR 65.80 to 65.91, against 96.13 / 78.06 / 65.19 without them: higher at the very top (Prime Hit@1 17.3 to 21.7) and no gain in the pool.
+
+Self-test PASS 25 checks (adds: the gold-sharing groups on a hand case; the pick takes whole groups, is disjoint from the fit and fixed; a set of one group has no pick questions). `zlrn2r.py` sha c0c201bfe2d058ef on `zlrn2w.py` 777e33b61f5a883b and `zlrn2v.py` a7f5d795808d9065.

@@ -7,13 +7,16 @@ belongs to the GNN family only.
 - Inputs per node of the final set: the walker's 22 node numbers at its final state (as its r saw them); 10 set numbers (set_numbers): the cosine standardised and
   ranked within the set; in and out degree over the walk's edges; the neighbours' cosine (mean, max, standardised max); the best in-edge (parent cosine + the edge's
   question-relation score); a relation path score (dense nodes 0, then along walk edges adding the edge's question-relation score, best of 3 steps) and that score per
-  hop; and the walker's own r as NRIN = 2 numbers (r_feats: standardised within the set / 3, log rank / log 10,001).
+  hop. Amendment 2 (section 11.2): the walker's own r is not an input (NRIN = 0; it was 2 numbers, r_feats, standardised within the set / 3 and log rank /
+  log 10,001): on the questions the walker trained on, its r is an in-sample score.
 - Context as zlrn2w.WNet: FiLM by (question projection, 3 question numbers, graph vector); LAYERS rounds of zlrn1g message passing over the walk's edges (both ways, the
   8 edge numbers and the direction); one score.
-- Start: the walker's own weights (init_from_walker): every weight of its r path; the input weights of the 12 new numbers start at zero; the output is its r row.
+- Start: the walker's own weights (init_from_walker): every weight of its r path; the input weights of the NEXT + NRIN new numbers start at zero; the output is its r row.
 - Loss: zlrn1m.question_loss (rank + pool) on the final set's gold marks.
-- Data: the final sets of NTRAIN fixed random trainable training questions a set (dump); the last NVAL of each set's (sorted) questions pick the epoch; EPOCHS epochs of
-  Adam (LR), BATCH questions a step, questions in a seeded random order; the picked epoch has the best ALL@2500 + 0.01 R@20 macro over the held-out questions.
+- Data: the final sets of NTRAIN fixed random trainable training questions a set (dump). Amendment 2: the pick questions are whole gold-sharing groups (questions
+  joined when they share a gold, gold_components), drawn in a fixed seeded order while they fit VAL_FRAC of the set's dumped questions, at most VAL_CAP (pick_split);
+  the rest fit. EPOCHS epochs of Adam (LR), BATCH questions a step, questions in a seeded random order; the picked epoch has the best ALL@2500 + 0.01 R@20 macro over
+  the pick questions.
 - Read: every development-chunk question; read_<set>.npz as zlrn2w writes it (the report of zlrn2w reads it; extra's expanded and entries columns are 0 here).
 Arms: true (seeds 0, 1, 2); shuf (seed 0): a training question's marks are the golds of another trainable training question of its set (zlrn2w.shuffled_golds) found
 in its final set; a question without such a gold adds no loss.
@@ -49,9 +52,10 @@ import zlrn2w as Z  # noqa: E402
 G, M, D, E = Z.G, Z.M, Z.D, Z.E
 V3_DIR = "v3"
 WALK3 = {"KMAX": 768, "EBUD": 30000, "BR": 3000, "BE": 1500}       # the walker's walk in version 3 (N0, ROUNDS and the frontier as version 2); amended 2 Dec from KMAX 1024, EBUD 40000
-NTRAIN, NVAL = 1000, 50
+NTRAIN = 1000
+VAL_FRAC, VAL_CAP = 0.2, 200       # amendment 2: the pick set is whole gold-sharing components, VAL_FRAC of a set's dumped training questions, at most VAL_CAP (was the last 50)
 LAYERS, EPOCHS, LR, BATCH = 2, 8, 3e-4, 8
-NEXT, NRIN = 10, 2
+NEXT, NRIN = 10, 0                  # amendment 2: the walker's r is no longer an input (NRIN was 2): it is in-sample on the questions the walker trained on
 DSALT = 20261202
 ARMS3 = ("true", "shuf")
 
@@ -284,7 +288,10 @@ def load_dump(od, s, kind):
     for j in range(no.size - 1):
         X = a["X"][no[j]:no[j + 1]].astype(np.float32)
         es, ed, ef = a["es"][eo[j]:eo[j + 1]], a["ed"][eo[j]:eo[j + 1]], a["ef"][eo[j]:eo[j + 1]]
-        d["X"].append(np.concatenate([X, set_numbers(X, es, ed, ef.astype(np.float32)), r_feats(a["r"][no[j]:no[j + 1]])], axis=1).astype(np.float16))
+        parts = [X, set_numbers(X, es, ed, ef.astype(np.float32))]
+        if NRIN:
+            parts.append(r_feats(a["r"][no[j]:no[j + 1]]))
+        d["X"].append(np.concatenate(parts, axis=1).astype(np.float16))
         d["y"].append(a["y"][no[j]:no[j + 1]])
         d["ids"].append(a["ids"][no[j]:no[j + 1]])
         d["r"].append(a["r"][no[j]:no[j + 1]])
@@ -308,20 +315,69 @@ def q_all_r20(score, y, ng):
 
 
 def val_key(net, val, gvs):
-    """(ALL@2500 macro, R@20 macro) over the held-out questions, in percent."""
+    """(ALL@2500 macro, R@20 macro) over the pick questions, in percent."""
     net.eval()
     a, r = [], []
     with torch.no_grad():
         for s, d in val.items():
+            if not d["X"]:
+                continue                       # a set whose questions form one gold-sharing component has no pick questions
             rows = [q_all_r20(net(*tens(d, j, gvs[s])).cpu().numpy(), d["y"][j], d["ng"][j]) for j in range(len(d["X"]))]
             a.append(np.mean([x[0] for x in rows]) * 100)
             r.append(np.mean([x[1] for x in rows]) * 100)
     return float(np.mean(a)), float(np.mean(r))
 
 
-def split(d, k):
-    return {key: (v[:k] if isinstance(v, (list, np.ndarray)) and key not in () else v) for key, v in d.items()}, \
-           {key: (v[k:] if isinstance(v, (list, np.ndarray)) else v) for key, v in d.items()}
+def take(d, pos):
+    """The dump's questions at positions `pos` (per-question lists and arrays; an array that is not per question, such as a train dump's empty u7n, is kept)."""
+    n = len(d["X"])
+    return {k: ([v[int(i)] for i in pos] if isinstance(v, list) else (v[np.asarray(pos, dtype=np.int64)] if isinstance(v, np.ndarray) and v.shape[:1] == (n,) else v))
+            for k, v in d.items()}
+
+
+def gold_components(golds_list):
+    """Each question's component label: questions that share a gold are joined (union-find)."""
+    par = list(range(len(golds_list)))
+
+    def root(x):
+        while par[x] != x:
+            par[x] = par[par[x]]
+            x = par[x]
+        return x
+    owner = {}
+    for i, gl in enumerate(golds_list):
+        for gid in np.asarray(gl).tolist():
+            j = owner.setdefault(int(gid), i)
+            a_, b_ = root(i), root(j)
+            if a_ != b_:
+                par[a_] = b_
+    return np.asarray([root(i) for i in range(len(golds_list))], dtype=np.int64)
+
+
+def pick_split(s, golds_list, frac=None, cap=None):
+    """(fit positions, pick positions) of a set's dumped training questions: whole gold-sharing components join the pick set in a fixed random order (seeded by the
+    set's name) while they fit under frac * n (at most cap; at least 1 when n > 1). If no component fits, the smallest component that leaves a question to fit."""
+    frac = VAL_FRAC if frac is None else frac
+    cap = VAL_CAP if cap is None else cap
+    n = len(golds_list)
+    if n < 2:
+        return np.arange(n), np.zeros(0, dtype=np.int64)
+    target = min(int(cap), max(1, int(round(frac * n))))
+    comp = gold_components(golds_list)
+    labels, sizes = np.unique(comp, return_counts=True)
+    rng = np.random.default_rng([DSALT, 7, zlib.crc32(s.encode("utf-8"))])
+    val = []
+    for k in rng.permutation(labels.size):
+        if len(val) + sizes[k] <= target:
+            val.extend(np.flatnonzero(comp == labels[k]).tolist())
+        if len(val) >= target:
+            break
+    if not val:
+        small = [k for k in np.argsort(sizes, kind="stable") if sizes[k] < n]
+        if small:
+            val = np.flatnonzero(comp == labels[small[0]]).tolist()
+    val = np.sort(np.asarray(val, dtype=np.int64))
+    return np.setdiff1d(np.arange(n), val), val
 
 
 def cmd_train(a):
@@ -349,15 +405,18 @@ def cmd_train(a):
     have_train =[s for s in D.SETS if (Z.OUT / "q" / s / "train.json").is_file()]
     gv = D.graph_vectors(have_train if len(have_train) > 1 else D.SETS)
     gvs = {s: torch.from_numpy(gv[s]).to(Z.DEV) for s in sets}
-    fit, val = {}, {}
+    fit, val, npick = {}, {}, {}
     for s in sets:
         d = load_dump(od, s, "train")
+        qs = Z.QSet(s, "train")
+        fpos, vpos = pick_split(s, [qs.golds(int(i)) for i in d["qidx"].tolist()])
         if a.arm == "shuf":
-            qs = Z.QSet(s, "train")
             perm = Z.shuffled_golds(qs, a.seed)
             d["y"] = [np.isin(d["ids"][j], qs.golds(perm[int(i)])) for j, i in enumerate(d["qidx"].tolist())]
-        k = max(len(d["X"]) - NVAL, 0)
-        fit[s], val[s] = split(d, k)
+        fit[s], val[s] = take(d, fpos), take(d, vpos)
+        npick[s] = int(vpos.size)
+    if not any(npick.values()):
+        Z.stop("no set has pick questions")
     items = [(s, j) for s, d in fit.items() for j in range(len(d["X"])) if d["y"][j].any()]
     net = init_from_walker(Ranker(), a.walker).to(Z.DEV)
     opt = torch.optim.Adam(net.parameters(), lr=LR)
@@ -412,7 +471,8 @@ def cmd_train(a):
     net.eval()
     rec = {"version": 3, "family": "wg", "fold": "in", "arm": a.arm, "seed": int(a.seed), "walker": walker_tag(a.walker), "weights": Z.n_weights(net),
            "best_epoch": state["best_ep"], "history": state["hist"], "module": module_sha(), "zlrn2w": Z.module_sha(), "doc": Z.DOC, "doc_section": 11,
-           "constants": {"NTRAIN": NTRAIN, "NVAL": NVAL, "LAYERS": LAYERS, "EPOCHS": int(a.epochs), "LR": LR, "BATCH": BATCH, "NEXT": NEXT, "NRIN": NRIN,
+           "pick_questions": npick,
+           "constants": {"NTRAIN": NTRAIN, "VAL_FRAC": VAL_FRAC, "VAL_CAP": VAL_CAP, "LAYERS": LAYERS, "EPOCHS": int(a.epochs), "LR": LR, "BATCH": BATCH, "NEXT": NEXT, "NRIN": NRIN,
                          "init": "walker", "walk": WALK3}, "sets": sets}
     for s in sets:
         d = load_dump(od, s, "eval")
@@ -461,7 +521,7 @@ def cmd_report(a):
 def cmd_selftest(a=None):
     import shutil
     import tempfile
-    global NTRAIN, NVAL
+    global NTRAIN
     ok = [0]
 
     def check(c, msg):
@@ -470,7 +530,7 @@ def cmd_selftest(a=None):
         ok[0] += 1
 
     saved = (Z.OUT, Z.N0, Z.ROUNDS, Z.KMAX, Z.EBUD, Z.BR, Z.BE)
-    sv = (NTRAIN, NVAL)
+    sv = NTRAIN
     w3 = dict(WALK3)
     sets0, gv0 = D.SETS, D.graph_vectors
     tmp = Path(tempfile.mkdtemp(prefix="zlrn2r_", dir=str(Z.ROOT / "outputs")))
@@ -478,7 +538,7 @@ def cmd_selftest(a=None):
         Z.OUT, Z.N0, Z.ROUNDS, Z.KMAX, Z.EBUD, Z.BR, Z.BE = tmp, 6, 3, 3, 6, 3, 2
         WALK3.clear()
         WALK3.update({"KMAX": 2, "EBUD": 5, "BR": 2, "BE": 1})
-        NTRAIN, NVAL = 2, 1
+        NTRAIN = 2
         Z._toy(tmp)
         D.SETS = ("toy",)
         D.graph_vectors = lambda ts, root=None: {"toy": np.zeros(D.DG, dtype=np.float32)}
@@ -563,6 +623,17 @@ def cmd_selftest(a=None):
         (tmp / "b.txt").write_text("y", encoding="utf-8")
         replace_retry(tmp / "a.tmp", tmp / "b.txt")
         check((tmp / "b.txt").read_text(encoding="utf-8") == "x" and not (tmp / "a.tmp").exists(), "the retried rename replaces the target")
+        # 7. the pick set: whole gold-sharing components, disjoint from the fit, about VAL_FRAC of the questions
+        gls = [np.asarray([1, 2]), np.asarray([3]), np.asarray([2, 4]), np.asarray([5]), np.asarray([4]), np.asarray([6]), np.asarray([7, 3])]
+        cp = gold_components(gls)
+        check(cp[0] == cp[2] == cp[4] and cp[1] == cp[6] and len({cp[0], cp[1], cp[3], cp[5]}) == 4, f"gold components {cp.tolist()}")
+        fp, vp = pick_split("toyset", gls, frac=0.3, cap=200)
+        whole = all(set(np.flatnonzero(cp == c).tolist()) <= set(vp.tolist()) for c in set(cp[vp].tolist()))
+        check(whole and not set(fp.tolist()) & set(vp.tolist()) and len(fp) + len(vp) == len(gls) and 1 <= len(vp) <= 2, f"pick split {vp.tolist()}")
+        fp2, vp2 = pick_split("toyset", gls, frac=0.3, cap=200)
+        check(np.array_equal(vp, vp2), "the pick split is fixed")
+        fp3, vp3 = pick_split("toyset", [np.asarray([1]), np.asarray([1, 2]), np.asarray([2])], frac=0.3, cap=200)
+        check(vp3.size == 0 and fp3.size == 3, "one component: nothing to pick, everything fits")
         # 6. a dump walked under another budget is refused
         WALK3["EBUD"] = 6
         try:
@@ -577,7 +648,7 @@ def cmd_selftest(a=None):
         Z.OUT, Z.N0, Z.ROUNDS, Z.KMAX, Z.EBUD, Z.BR, Z.BE = saved
         WALK3.clear()
         WALK3.update(w3)
-        NTRAIN, NVAL = sv
+        NTRAIN = sv
         D.SETS, D.graph_vectors = sets0, gv0
         shutil.rmtree(tmp, ignore_errors=True)
     print(f"zlrn2r selftest PASS ({ok[0]} checks); module {module_sha()}; zlrn2w {Z.module_sha()}; zlrn2v {V.module_sha()}")
