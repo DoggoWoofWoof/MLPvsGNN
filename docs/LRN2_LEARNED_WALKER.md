@@ -88,6 +88,8 @@ Modules: `zlrn2p.py` (sha 42922f3741a29e45, self-test PASS 5 checks), `zlrn2w.py
 
 **Checkpoints (added 1 Dec 2026 18:00 IST, before any row; the method is unchanged).** A row saves its model, optimizer, random states and place every 25 steps (200 walks) and after each epoch, and writes each set's read file whole; rerun under the same command it resumes there and keeps the reads it finished. `zlrn2w.py` sha 112abb3c6980dfab, self-test PASS 40 checks (the 33 above; training end to end on the toy; a run stopped in its second epoch and resumed ends with weights equal to an unbroken run's).
 
+**Short dense lists (1 Dec 2026 18:10 IST, before any row).** MultiHop-RAG's graph has fewer than 1,000 nodes, so its dense list holds every node (609). The question pack pads such a list with -1 and G-W2 asks for min(1,000, nodes) distinct nodes; the walk drops the padding. Packs of full lists are unchanged (the nine built under `zlrn2p.py` 42922f3741a29e45 stand). `zlrn2p.py` sha 6159e9c0b4c26b1a (PASS 5 checks), `zlrn2w.py` sha de16f064c0001381 (PASS 41 checks: adds a padded start).
+
 ## 9. The trial probe (not a record)
 
 `outputs/lrn2_trial/probe_hops.py`, 32 questions of development chunk 0 per set, nothing trained: the shortest distance over the S+R stores from the dense top 1,000 to each gold.

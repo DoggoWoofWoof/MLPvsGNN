@@ -237,6 +237,7 @@ class Walk:
         self.qv = np.asarray(qv, dtype=np.float32)
         self.rs = (np.asarray(g.rel.RV, dtype=np.float32) @ self.qv).astype(np.float64) if g.rel is not None else None
         ids = np.asarray(dense[:N0], dtype=np.int64)
+        ids = ids[ids >= 0]                                                 # a graph of fewer than N0 nodes: the pack pads its dense list with -1
         m = ids.size
         self.ids = ids
         self.cos = g.vec.cos(ids, self.qv)
@@ -920,6 +921,8 @@ def cmd_selftest(a=None):
         check(np.allclose(c, V[[17, 3, 20]].astype(np.float32) @ qv, atol=1e-6), "the cosine across shards")
         W = Walk(g, qs.qvec[0], qs.dense[0])
         check(W.ids.tolist() == [0, 1, 2, 3, 4, 5] and W.inP.all(), "the start set")
+        Wp = Walk(g, qs.qvec[0], np.asarray([4, 2, 0, -1, -1, -1], dtype=np.int32))
+        check(Wp.ids.tolist() == [4, 2, 0] and Wp.features().shape == (3, DXW), "a short dense list padded with -1")
         # frontier: by score 5 (row 7 > budget 5: passed over), then 0 (1 entry), then 1 (1 entry): KMAX 2 stops there
         F = W.frontier(np.asarray([5.0, 4.0, 1.0, 0.0, 0.0, 9.0]))
         check(F.tolist() == [0, 1], f"frontier {F.tolist()}")

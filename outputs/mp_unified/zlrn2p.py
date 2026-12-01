@@ -232,7 +232,8 @@ def cmd_questions(a, ctx, kind):
             bad.append("the LRN1 eval tables do not hold the development chunks order[0:3]")
     t0 = time.time()
     nq = int(qids.size)
-    dense = np.zeros((nq, N0), dtype=np.int32)
+    dlen = min(N0, int(d.n))                                                # a graph of fewer than N0 nodes: the dense list holds every node, the rest is -1
+    dense = np.full((nq, N0), -1, dtype=np.int32)
     dcos = np.zeros((nq, N0), dtype=np.float16)
     qvec = np.zeros((nq, 1152), dtype=np.float16)
     golds = []
@@ -244,10 +245,10 @@ def cmd_questions(a, ctx, kind):
         for j, i in enumerate(run):
             q = lo + j
             dn = np.asarray(d.dense[q], dtype=np.int64)[:N0]
-            if dn.size != N0 or np.unique(dn).size != N0:
-                bad.append(f"q{q}: the dense list is not {N0} distinct nodes")
-            dense[i] = dn
-            dcos[i] = (np.asarray(d.dvec(dn), dtype=np.float32) @ np.asarray(qv[j], dtype=np.float32)).astype(np.float16)     # zuni9.NodeScores' cosine: float32 dot of the stored fp16 vectors
+            if dn.size != dlen or np.unique(dn).size != dlen or (dn.size and (dn.min() < 0 or dn.max() >= int(d.n))):
+                bad.append(f"q{q}: the dense list is not {dlen} distinct nodes")
+            dense[i, :dn.size] = dn
+            dcos[i, :dn.size] = (np.asarray(d.dvec(dn), dtype=np.float32) @ np.asarray(qv[j], dtype=np.float32)).astype(np.float16)     # zuni9.NodeScores' cosine: float32 dot of the stored fp16 vectors
             qvec[i] = qv[j]
             golds.append(d.golds[q])
             if len(bad) > 5:
