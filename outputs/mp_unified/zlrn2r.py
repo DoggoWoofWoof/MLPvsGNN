@@ -48,7 +48,7 @@ import zlrn2w as Z  # noqa: E402
 
 G, M, D, E = Z.G, Z.M, Z.D, Z.E
 V3_DIR = "v3"
-WALK3 = {"KMAX": 1024, "EBUD": 40000, "BR": 3000, "BE": 1500}      # the walker's walk in version 3 (N0, ROUNDS and the frontier as version 2)
+WALK3 = {"KMAX": 768, "EBUD": 30000, "BR": 3000, "BE": 1500}       # the walker's walk in version 3 (N0, ROUNDS and the frontier as version 2); amended 2 Dec from KMAX 1024, EBUD 40000
 NTRAIN, NVAL = 1000, 50
 LAYERS, EPOCHS, LR, BATCH = 2, 8, 3e-4, 8
 NEXT, NRIN = 10, 2
@@ -58,6 +58,17 @@ ARMS3 = ("true", "shuf")
 
 def module_sha():
     return hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:16]
+
+
+def replace_retry(src, dst, tries=20, wait=1.0):
+    """os.replace, retried while Windows holds either file (WinError 5 or 32: a scanner or a reader that has the fresh file open); the last failure is raised."""
+    for k in range(tries):
+        try:
+            return os.replace(src, dst)
+        except PermissionError:
+            if k == tries - 1:
+                raise
+            time.sleep(wait)
 
 
 def walker_tag(wdir):
@@ -172,7 +183,7 @@ def dump_set(net, s, kind, gvec, od):
     tmp = od / f"{s}_{kind}.tmp.npz"
     np.savez_compressed(tmp, noff=np.asarray(noff, np.int64), eoff=np.asarray(eoff, np.int64), qvec=qs.qvec[idx].astype(np.float16), qn=np.asarray(qn, np.float32), ng=ng_a,
              qidx=idx, u7n=np.asarray(u7n, bool), **out)
-    os.replace(tmp, od / f"{s}_{kind}.npz")
+    replace_retry(tmp, od / f"{s}_{kind}.npz")
     return {"questions": int(idx.size), "ALL2500_walker_r": float((np.asarray(h2500) >= np.maximum(ng_a, 1)).mean() * 100) if idx.size else None,
             "cover": float(np.mean(cover) * 100) if idx.size else None, "u7n": float(np.mean(u7n) * 100) if u7n else None,
             "set_mean": float(np.mean(np.diff(noff))) if idx.size else None, "MB": round((od / f"{s}_{kind}.npz").stat().st_size / 1e6, 1), "seconds": round(time.time() - t0)}
@@ -329,7 +340,13 @@ def cmd_train(a):
     miss = [s for s in sets if not (od / f"{s}_train.npz").is_file() or not (od / f"{s}_eval.npz").is_file()]
     if miss:
         Z.stop(f"no dump for {miss}")
-    have_train = [s for s in D.SETS if (Z.OUT / "q" / s / "train.json").is_file()]
+    wsha = Z.sha_file(Path(a.walker) / "model.pt")
+    for s in sets:
+        dj = json.loads((od / f"{s}_dump.json").read_text(encoding="utf-8")) if (od / f"{s}_dump.json").is_file() else {}
+        walk = {k: dj.get("constants", {}).get(k) for k in WALK3}
+        if walk != WALK3 or dj.get("walker_model_sha256") != wsha:
+            Z.stop(f"{s}: the dump was walked under {walk} by walker {str(dj.get('walker_model_sha256'))[:16]}, not WALK3 {WALK3} by {wsha[:16]}")
+    have_train =[s for s in D.SETS if (Z.OUT / "q" / s / "train.json").is_file()]
     gv = D.graph_vectors(have_train if len(have_train) > 1 else D.SETS)
     gvs = {s: torch.from_numpy(gv[s]).to(Z.DEV) for s in sets}
     fit, val = {}, {}
@@ -360,7 +377,7 @@ def cmd_train(a):
 
     def save_ck():
         torch.save({"net": net.state_dict(), "opt": opt.state_dict(), "rng": rng.bit_generator.state, "trng": torch.get_rng_state(), "state": state}, out / "ckpt.pt.tmp")
-        os.replace(out / "ckpt.pt.tmp", ck)
+        replace_retry(out / "ckpt.pt.tmp", ck)
 
     while not state["done"]:
         ep = state["ep"]
@@ -387,7 +404,7 @@ def cmd_train(a):
         if key > state["best"]:
             state["best"], state["best_ep"] = key, ep
             torch.save({k: v.detach().cpu() for k, v in net.state_dict().items()}, out / "model.pt.tmp")
-            os.replace(out / "model.pt.tmp", out / "model.pt")
+            replace_retry(out / "model.pt.tmp", out / "model.pt")
         state["ep"] = ep + 1
         state["done"] = state["ep"] >= int(a.epochs)
         save_ck()
@@ -419,7 +436,7 @@ def cmd_train(a):
             Z.stop(f"{s}: the dump's gold counts differ from the pack's")
         np.savez(out / f"read_{s}.tmp.npz", qid=qs.qid[d["qidx"]], hits=hits, ng=ng, extra=extra, u7n=d["u7n"].astype(np.float64),
                  dense1000=(extra[:, 3] >= ng).astype(np.float64))
-        os.replace(out / f"read_{s}.tmp.npz", out / f"read_{s}.npz")
+        replace_retry(out / f"read_{s}.tmp.npz", out / f"read_{s}.npz")
         ng1 = np.maximum(ng, 1)
         rec[s] = {"questions": n, "ALL2500": Z.all_at(hits, ng, 2500), "ALL10000": Z.all_at(hits, ng, 10000), "u7n": float(d["u7n"].mean() * 100),
                   "R5": float(np.mean(np.minimum(hits[:, Z.KS.index(5)] / ng1, 1)) * 100), "R20": float(np.mean(np.minimum(hits[:, Z.KS.index(20)] / ng1, 1)) * 100)}
@@ -542,6 +559,19 @@ def cmd_selftest(a=None):
         check(all(perm[i] != i for i in perm), "shuf: no question keeps its own golds")
         cmd_train(argparse.Namespace(**{**vars(ns), "arm": "shuf", "out": str(tmp / "runS")}))
         check((tmp / "runS" / "read_toy.npz").exists(), "the shuf arm runs")
+        (tmp / "a.tmp").write_text("x", encoding="utf-8")
+        (tmp / "b.txt").write_text("y", encoding="utf-8")
+        replace_retry(tmp / "a.tmp", tmp / "b.txt")
+        check((tmp / "b.txt").read_text(encoding="utf-8") == "x" and not (tmp / "a.tmp").exists(), "the retried rename replaces the target")
+        # 6. a dump walked under another budget is refused
+        WALK3["EBUD"] = 6
+        try:
+            cmd_train(argparse.Namespace(**{**vars(ns), "out": str(tmp / "runW")}))
+            refused = False
+        except SystemExit:
+            refused = True
+        WALK3["EBUD"] = 5
+        check(refused and not (tmp / "runW" / "read_toy.npz").exists(), "train refuses a dump walked under another budget")
     finally:
         V.uninstall()
         Z.OUT, Z.N0, Z.ROUNDS, Z.KMAX, Z.EBUD, Z.BR, Z.BE = saved

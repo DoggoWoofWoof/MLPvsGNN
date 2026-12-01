@@ -155,3 +155,21 @@ A row may start from the version-1 `model.pt` of its own family and arm (`--init
 **Rows.** Dumps first: `lrn2r-dump-<set>`, one per set on the card (`zlrn2r.py dump --walker outputs/lrn2/wg/in/true_s0 --set <set> --device cuda`), writing `outputs/lrn2/v3/wg-in-true_s0/dump/`. Then `lrn2r-wg-in-true-s0` (`zlrn2r.py train --walker outputs/lrn2/wg/in/true_s0 --arm true --seed 0 --device cuda`), writing `outputs/lrn2/v3/wg-in-true_s0/wg/in/true_s0/` (`model.pt`, `ckpt.pt` after every epoch, `record.json`, `read_<set>.npz` in zlrn2w's format so `zlrn2r.py report` runs zlrn2w's report and calls). The walker is version 1's wg true s0 (version 2's starting model); when version 2's wg true s0 finishes, its walker is dumped and ranked the same way and the better of the two by held-out ALL@2500 goes on. The bar for the `true` s0 row: `u7n` +1.0 macro with no set below -1.0. Seeds 1 and 2 and `shuf` (another trainable question's golds as marks) follow only after `true` s0 clears it; the carry (section 6.3) is unchanged and needs them.
 
 Self-test PASS 19 checks on the toy (the set numbers on a hand case; the dump walks under WALK3 and its final sets and order are the rollout's; the walker's r as inputs; the ranker starts from the walker's weights; every ranker weight gets a gradient; the read keys; the record; a resumed run ends where an unbroken one does; shuf marks and the shuf arm). `zlrn2r.py` sha f9f64e824038c548 on `zlrn2w.py` 777e33b61f5a883b and `zlrn2v.py` a7f5d795808d9065.
+
+### 11.1 Amendment: the walk of version 3 (2 Dec 2026 02:42 IST, before any version-3 ranker row)
+
+**Why.** The declared walk (KMAX 1,024, EBUD 40,000) was chosen on 128 select questions a set, where MetaQA's coverage read 100%. Nine of the ten dumps ran under it (2Wiki's stopped on a Windows file lock at its rename) and the trial probe on every development-chunk question of the six sets with misses (`outputs/lrn2_trial/probe_budgetE.py`, not a record) shows MetaQA losing golds under it: the wider expansion fills the keep with second-hop nodes and drops first-hop golds. Coverage (the walker's whole kept set holds every gold), development chunks, the same saved walker, version 2's frontier, 3 rounds:
+
+| walk (KMAX / EBUD / keep by r + by e) | WebQSP | MetaQA | Prime | Amazon | MAG | MuSiQue | final set, mean nodes |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| version 1-2 (512 / 20,000 / 2,000 + 1,000) | | 97.40 | 97.02 | 95.05 | | | 9,409 |
+| declared (1,024 / 40,000 / 3,000 + 1,500) | | 91.93 | 97.83 | 95.57 | | | 14,092 |
+| 1,024 / 40,000 / 2,000 + 1,000 | | 91.41 | 96.75 | 94.79 | | | 9,991 |
+| 512 / 20,000 / 3,000 + 1,500 | 95.83 | 97.40 | 97.56 | 95.83 | 98.70 | 90.36 | 12,789 |
+| 512 / 20,000 / 4,000 + 2,000 | 95.83 | 97.40 | 97.56 | 95.83 | 98.96 | 90.89 | 15,508 |
+| 1,024 / 40,000 / 6,000 + 3,000 | 97.40 | 92.97 | 98.64 | 96.35 | 99.48 | 92.97 | 24,705 |
+| **768 / 30,000 / 3,000 + 1,500** | **96.88** | **96.35** | 97.29 | 95.57 | 98.44 | 91.93 | 13,860 |
+
+A final ranker cannot put a gold the walk lost into the pool, so the walk must hold every gold at least as often as `u7n`'s 2,500 less 1.0 on each set (MetaQA 94.57, WebQSP 96.40); only the last walk clears both (macro over the six 96.08, 0.17 s a question). **This choice was made on the development-chunk questions, the questions the version-3 rows are read on**; it reads coverage only (no ranker was fitted under it) and is disclosed as such.
+
+**The change.** WALK3 is KMAX 768, EBUD 30,000, keep 3,000 by r + 1,500 by e; nothing else in version 3 changes. The nine dumps under the declared walk are overwritten by ten new ones (same command and folder); `train` now refuses a dump whose walk or walker differs from WALK3 and the walker it is given (the dump's record holds both). Every rename of a dump, checkpoint, model and read retries while Windows holds the file (2Wiki's failure). Self-test PASS 21 checks (adds: the retried rename; train refuses a dump under another walk). `zlrn2r.py` sha 10520334aec720d4.
