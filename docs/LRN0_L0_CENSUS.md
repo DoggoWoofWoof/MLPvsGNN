@@ -305,3 +305,75 @@ The words below were chosen after the figures above were read. Nothing here is a
 **Cost.** The 11 lists, the union and the walker cost 0.04 s per question on MultiHop-RAG, 0.19 on MetaQA, 0.38 on SQuAD, 0.88 on MuSiQue, 1.55 on Prime, 2.04 on Amazon, 3.75 on HotpotQA, 4.74 on 2Wiki, 4.78 on WebQSP and 12.44 on MAG. The five typed sets' chunks took 0.62 to 0.96 of UNI13's seconds for the same chunk (host load differs between runs, so this is not a speed-up of the code). Training on all of a set's questions at these costs is hours to a day on one CPU (MAG 8,000 questions: about 28 hours); Amendment 1's `cost` rows measure it on training questions.
 
 **What the priors say about the plan.** Five held (P1, P3, P4, P6, P9), four did not (P2, P5, P7, P8). The four misses are one claim each about how much sits outside every list (P2), how many golds have no path (P5) and how large a set must be (P7, P8); three of them (P2, P7, P8) were more pessimistic than the figures and one (P5, the paths) more optimistic. None changes the order of L1's three reads: the walk's coverage at 5,000, the pool at 2,500 against `u7n`, the rank at 5 and 20. The candidate set L1 scores, the union or a larger one, and the training pools are L1's declaration.
+
+## 9. Results of Amendment 1 (the training questions and their first-stage lists; nothing adopted)
+
+Rows run 1 Dec 2026 from 06:48 to 08:39 IST under module `outputs/mp_unified/zlrn0c.py` sha256 prefix `b11b3e9669c01fd1` (Amendment 1b): `pops` and `first` per set on the host (Prime, MAG, Amazon on the benchmark's train and dev splits; the six package sets on M3b's fit and select carves), `cost` per set (64 training questions in four blocks), MultiHop-RAG's cost block on the laptop. Every `pops`, `first` and `cost` file carries verdict PASS. Files: `outputs/lrn0/c/<set>/{pops,first_<label>,cost_<label>}.json`. MAG's `cost` row sat 30 minutes in the host's queue behind memory asks (nothing of it had started) and was cancelled and run through `rx exec` at 08:07, beside about twenty table builds of LRN1 part (b); its figures are below as they came and the reading says what that means.
+
+### 9.1 The populations and the first-stage lists
+
+G-T0 holds on all nine sets that have it, G-T2 on every list, and G-T1 on every set under Amendment 1b's line. The exact-row share is information.
+
+| set | carves (fit, select / train, dev) | kept | dropped | G-T1 top-5 sets equal | exact rows equal | depth nodes that differ | `first` seconds (fit, select / train, dev) |
+|---|---|---|---|---|---|---|---|
+| MetaQA | 5,960 / 1,497 | 5,959 / 1,497 | 1 (1 text duplicate) | 100.0% | 85.2% | 0 nodes in 0 questions | 4 / 1 |
+| SQuAD | 5,856 / 1,498 | 5,856 / 1,498 | 0 | 100.0% | 92.2% | 0 nodes in 0 questions | 2 / 1 |
+| MuSiQue | 4,601 / 1,534 | 4,601 / 1,534 | 0 | 100.0% | 88.3% | 0 nodes in 0 questions | 7 / 3 |
+| HotpotQA | 5,930 / 1,508 | 5,930 / 1,508 | 0 | 100.0% | 91.4% | 0 nodes in 0 questions | 442 / 111 |
+| 2Wiki | 5,928 / 1,496 | 5,928 / 1,496 | 0 | 100.0% | 82.8% | 0 nodes in 0 questions | 496 / 121 |
+| WebQSP | 1,239 / 310 | 1,202 / 305 | 42 (42 no gold node) | 100.0% | 56.2% | 138 nodes in 11 questions | 46 / 21 |
+| MultiHop-RAG | - (the 224 s1sel questions; nothing built here) | 224 | 0 | - | - | - | - |
+| Prime | 6,162 / 2,241 | 6,162 / 2,241 | 0 | 100.0% | 85.9% | 0 nodes in 0 questions | 116 / 38 |
+| MAG | 7,993 / 2,665 | 7,993 / 2,665 | 0 | 100.0% | 80.5% | 2 nodes in 1 questions | 1424 / 604 |
+| Amazon | 5,910 / 1,548 | 5,910 / 1,548 | 0 | 100.0% | 89.1% | 2 nodes in 1 questions | 900 / 185 |
+
+The training side of the ten sets is 49,765 questions (MetaQA 5,959, SQuAD 5,856, MuSiQue 4,601, HotpotQA 5,930, 2Wiki 5,928, WebQSP 1,202, MultiHop-RAG 224, Prime 6,162, MAG 7,993, Amazon 5,910) and the stopping side 14,292 (select and dev carves). 43 questions were dropped of the 63,876 in the nine sets' carves: one MetaQA fit question whose text equals that of a question outside the train side and 42 WebQSP questions with no gold node (37 fit, 5 select). MultiHop-RAG has no carve of its own: its 224 s1sel questions are read by `zpl2g.load_source` and built by LRN1 part (b)'s rows.
+
+The stored SPLADE vectors' lists against the filed lists of the first 128 test questions (information, STaRK sets only; share of the filed top-k found in the replay):
+
+| set | k = 5 | k = 20 | k = 100 | k = 1,000 |
+|---|---|---|---|---|
+| Prime | 99.53% | 99.57% | 99.74% | 99.74% |
+| MAG | 99.69% | 99.80% | 99.87% | 99.85% |
+| Amazon | 99.84% | 99.61% | 99.58% | 99.71% |
+
+### 9.2 What the lists cost on training questions
+
+64 training questions in four blocks of each set's population, the 11 lists, the union and the walker through `zlrn0.census_range` (MultiHop-RAG: its dev population, laptop). Section 8.3's seconds per question are those of the development chunks; the ratio is this section's over that one.
+
+| set | population costed | seconds per question | of it node scores | section 8.3 seconds per question | ratio | training population | CPU-hours on one CPU | lists: rank / rel / relq / E / walker / ranks |
+|---|---|---|---|---|---|---|---|---|
+| MetaQA | fit | 0.32 | 0.02 | 0.19 | 1.67 | 5,959 | 0.52 | 0.05 / 0.03 / 0.01 / 0.02 / 0.01 / 0.02 |
+| SQuAD | fit | 0.54 | 0.01 | 0.38 | 1.43 | 5,856 | 0.88 | 0.11 / 0.00 / 0.00 / 0.08 / 0.00 / 0.01 |
+| MuSiQue | fit | 1.25 | 0.04 | 0.88 | 1.42 | 4,601 | 1.59 | 0.29 / 0.00 / 0.00 / 0.28 / 0.00 / 0.02 |
+| HotpotQA | fit | 3.71 | 1.23 | 3.75 | 0.99 | 5,930 | 6.12 | 0.49 / 0.00 / 0.00 / 1.20 / 0.00 / 0.16 |
+| 2Wiki | fit | 4.64 | 1.35 | 4.74 | 0.98 | 5,928 | 7.64 | 0.72 / 0.00 / 0.00 / 1.42 / 0.00 / 0.17 |
+| WebQSP | fit | 6.20 | 0.75 | 4.78 | 1.30 | 1,202 | 2.07 | 0.95 / 0.87 / 1.22 / 0.99 / 0.01 / 0.18 |
+| MultiHop-RAG | dev | 0.09 | 0.00 | 0.04 | 2.16 | 224 | 0.01 | 0.04 / 0.00 / 0.00 / 0.00 / 0.00 / 0.00 |
+| Prime | train | 2.09 | 0.04 | 1.55 | 1.35 | 6,162 | 3.58 | 0.39 / 0.23 / 0.54 / 0.23 / 0.01 / 0.02 |
+| MAG | train | 27.98 | 0.78 | 12.44 | 2.25 | 7,993 | 62.13 | 4.99 / 3.54 / 6.41 / 4.68 / 0.00 / 0.47 |
+| Amazon | train | 1.75 | 0.21 | 2.04 | 0.86 | 5,910 | 2.87 | 0.23 / 0.16 / 0.25 / 0.49 / 0.01 / 0.05 |
+
+MAG: 62.13 CPU-hours of the 87.41 in all (25.28 for the other nine). Ratios above 2: MultiHop-RAG 2.16 and MAG 2.25; the other eight sets 0.86 to 1.67.
+
+### 9.3 Priors
+
+| prior | result | figures |
+|---|---|---|
+| T1 gates on the sets not tried | HELD (under Amendments 1a and 1b: WebQSP's row stopped twice on the first G-T1 line, section 7.6 and 7.7) | G-T0, G-T1 and G-T2 PASS on all nine sets with a carve; every cost gate PASS on all ten |
+| T2 top-5 sets equal on at least 99.5% on those seven sets; exact rows below 100% on at least five of the ten | HELD | top-5 sets equal on 100% of the 128 questions of every set; exact rows 56.2% (WebQSP) to 92.2% (SQuAD), below 100% on all nine sets with a build |
+| T3 SPLADE replay at k = 5 and 20 at 99% or more on MAG and Amazon | HELD | MAG 99.69% and 99.80%, Amazon 99.84% and 99.61% (Prime 99.53% and 99.57%) |
+| T4 seconds per training question within a factor of 2 of the development chunk's, on every set | DID NOT HOLD | MultiHop-RAG 2.16 (0.09 against 0.04 s) and MAG 2.25 (27.98 against 12.44 s); the other eight 0.86 to 1.67 |
+| T5 the 11 lists of all training questions at most 80 CPU-hours | DID NOT HOLD | 87.41 CPU-hours; MAG 62.13 of it |
+
+Three priors held (T1, T2, T3) and two did not (T4, T5).
+
+### 9.4 Reading
+
+The words below were chosen after the figures above were read. Nothing here is adopted.
+
+**The training data is built and it is the data the plan said.** Every carve passes G-T0, nothing of any eval or test carve is in a training question (the text check dropped one MetaQA question), the first-stage lists of the 1,000 nodes of every training and stopping question exist for the nine sets (MultiHop-RAG's are LRN1 part (b)'s to build) and they reproduce the filed lists of the same sets' first 128 test questions: top-5 sets on all 128, and the 1,000 sets up to ties at the cut (WebQSP 138 nodes in 11 questions, every one inside 1e-5 of the cut by Amendment 1b's line; MAG 2 and Amazon 2 nodes in one question each). The stored SPLADE vectors' replay agrees with the filed lists at 99.5% to 99.9%, so Prime, MAG and Amazon read the same SPLADE lists as the dev and test questions do, to within what a replay from vectors can do.
+
+**Both misses are about cost, and one set owns them.** T5 failed by 7.41 CPU-hours of 80; without MAG the nine sets cost 25.28, a third of the line. T4 failed on MultiHop-RAG (0.09 s a question on the laptop against 0.04: both are fractions of a second, from 64 questions in four blocks) and on MAG (27.98 against 12.44). The five lists that are searches took 1.9 to 3.0 times their dev-chunk seconds on MAG (E 3.0, rank 1.93, rel and relq 1.86, ranks 2.0), and the row ran beside about twenty table builds with the exact search at 8 BLAS threads: the figures fit load, they do not show it. That training questions' lists cost more than development questions' is not excluded either: this page did not re-time MAG alone, so which of 12.44 and 27.98 is nearer the code's own cost is open.
+
+**What it does to L1.** LRN1 part (b) builds MAG's 7,993 training questions in 54 rows of 150: at 28 s a question that is about 70 minutes a row and 62 CPU-hours in all, the longest tables of the program. The design does not change: the rows are sized, they run beside the other sets' rows, and the model rows wait for them. If MAG's rows prove shorter on the host's own timing, the 62 hours was load; if not, they are the cost of that set and the page of LRN1's results says so.
