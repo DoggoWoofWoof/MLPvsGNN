@@ -1,0 +1,198 @@
+{
+ "stage": "LRN0 L0 read",
+ "declared_in": "docs/LRN0_L0_CENSUS.md",
+ "utc": "2026-12-01T00:58:33Z",
+ "reference": "uni10 u7",
+ "G-W1": {
+  "questions": 384,
+  "equal": true
+ },
+ "G-R1": {
+  "questions": 384,
+  "equal": true
+ },
+ "G-N2": [],
+ "summary": {
+  "set": "squad",
+  "one_type": true,
+  "questions": 384,
+  "golds": 384,
+  "ALL_u7n": 0.9947916666666666,
+  "ALL_walk": 0.9947916666666666,
+  "mean_pool": 2500.0,
+  "missed_golds": 2,
+  "incomplete_questions": 2,
+  "gold_in_list_share": {
+   "A": {
+    "all_golds_5000": 0.9947916666666666,
+    "missed_golds_5000": 0.0,
+    "missed_golds_2500": 0.0
+   },
+   "B": {
+    "all_golds_5000": 0.9296875,
+    "missed_golds_5000": 0.0,
+    "missed_golds_2500": 0.0
+   },
+   "C": {
+    "all_golds_5000": 0.9895833333333334,
+    "missed_golds_5000": 0.5,
+    "missed_golds_2500": 0.5
+   },
+   "D": {
+    "all_golds_5000": 0.9270833333333334,
+    "missed_golds_5000": 0.0,
+    "missed_golds_2500": 0.0
+   },
+   "Br": {
+    "all_golds_5000": 0.9817708333333334,
+    "missed_golds_5000": 0.5,
+    "missed_golds_2500": 0.0
+   },
+   "Dr": {
+    "all_golds_5000": 0.9817708333333334,
+    "missed_golds_5000": 0.5,
+    "missed_golds_2500": 0.0
+   },
+   "E": {
+    "all_golds_5000": 0.9557291666666666,
+    "missed_golds_5000": 0.0,
+    "missed_golds_2500": 0.0
+   }
+  },
+  "missed_in_some_list": 1.0,
+  "missed_in_no_list": 0.0,
+  "class_golds": {
+   "ORDER": 0.0,
+   "CROWDED": 1.0,
+   "NO_PATH": 0.0,
+   "CUT": 0.0
+  },
+  "class_golds_in_no_list": {
+   "ORDER": 0.0,
+   "CROWDED": 0.0,
+   "NO_PATH": 0.0,
+   "CUT": 0.0
+  },
+  "class_golds_in_some_list": {
+   "ORDER": 0.0,
+   "CROWDED": 1.0,
+   "NO_PATH": 0.0,
+   "CUT": 0.0
+  },
+  "class_weighted": {
+   "ORDER": 0.0,
+   "CROWDED": 1.0,
+   "NO_PATH": 0.0,
+   "CUT": 0.0
+  },
+  "class_questions": {
+   "ORDER": 0.0,
+   "CROWDED": 1.0,
+   "NO_PATH": 0.0,
+   "CUT": 0.0
+  },
+  "reach_missed": 1.0,
+  "missed_best_rank_quantiles": {
+   "10": 1244.6,
+   "25": 1829.0,
+   "50": 2803.0,
+   "75": 3777.0,
+   "90": 4361.4
+  },
+  "fused_union": {
+   "2500": {
+    "gold_coverage": 0.9947916666666666,
+    "missed_coverage": 0.0,
+    "ALL": 0.9947916666666666
+   },
+   "5000": {
+    "gold_coverage": 0.9973958333333334,
+    "missed_coverage": 0.5,
+    "ALL": 0.9973958333333334
+   },
+   "10000": {
+    "gold_coverage": 1.0,
+    "missed_coverage": 1.0,
+    "ALL": 1.0
+   },
+   "20000": {
+    "gold_coverage": 1.0,
+    "missed_coverage": 1.0,
+    "ALL": 1.0
+   }
+  },
+  "union": {
+   "gold_coverage": 1.0,
+   "missed_coverage": 1.0,
+   "size_mean": 7351.734375,
+   "size_p50": 7322.0,
+   "size_p90": 7902.1,
+   "size_max": 8681,
+   "ALL": 1.0
+  },
+  "expansion": {
+   "20000": {
+    "gold_coverage": 1.0,
+    "missed_coverage": 1.0,
+    "ALL": 1.0,
+    "size_mean": 17895.533854166668,
+    "size_max": 18844
+   },
+   "50000": {
+    "gold_coverage": 1.0,
+    "missed_coverage": 1.0,
+    "ALL": 1.0,
+    "size_mean": 17895.533854166668,
+    "size_max": 18844
+   }
+  },
+  "reach": {
+   "gold_coverage": 0.9921875,
+   "ALL": 0.9921875,
+   "scored_nodes_mean": 17781.9765625
+  },
+  "cut_questions": 0,
+  "e_cut_questions": 0
+ },
+ "seconds_by_chunk": {
+  "74": {
+   "position": 0,
+   "seconds": 51.5,
+   "seconds_lists": {
+    "rank": 8.6,
+    "rel": 0.0,
+    "relq": 0.0,
+    "E": 4.0,
+    "walker": 0.2,
+    "ranks": 1.2
+   },
+   "seconds_node_scores": 0.5
+  },
+  "58": {
+   "position": 1,
+   "seconds": 48.3,
+   "seconds_lists": {
+    "rank": 7.5,
+    "rel": 0.0,
+    "relq": 0.0,
+    "E": 1.3,
+    "walker": 0.0,
+    "ranks": 1.2
+   },
+   "seconds_node_scores": 0.5
+  },
+  "54": {
+   "position": 2,
+   "seconds": 47.5,
+   "seconds_lists": {
+    "rank": 6.0,
+    "rel": 0.0,
+    "relq": 0.0,
+    "E": 1.3,
+    "walker": 0.0,
+    "ranks": 1.3
+   },
+   "seconds_node_scores": 0.5
+  }
+ }
+}

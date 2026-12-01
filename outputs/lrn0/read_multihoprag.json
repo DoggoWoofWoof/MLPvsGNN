@@ -1,0 +1,158 @@
+{
+ "stage": "LRN0 L0 read",
+ "declared_in": "docs/LRN0_L0_CENSUS.md",
+ "utc": "2026-12-01T00:59:18Z",
+ "reference": "uni10 u7",
+ "G-W1": {
+  "questions": 384,
+  "equal": true
+ },
+ "G-R1": {
+  "questions": 384,
+  "equal": true
+ },
+ "G-N2": [],
+ "summary": {
+  "set": "multihoprag",
+  "one_type": true,
+  "questions": 384,
+  "golds": 1010,
+  "ALL_u7n": 1.0,
+  "ALL_walk": 1.0,
+  "mean_pool": 609.0,
+  "missed_golds": 0,
+  "incomplete_questions": 0,
+  "gold_in_list_share": {
+   "A": {
+    "all_golds_5000": 1.0,
+    "missed_golds_5000": null,
+    "missed_golds_2500": null
+   },
+   "B": {
+    "all_golds_5000": 1.0,
+    "missed_golds_5000": null,
+    "missed_golds_2500": null
+   },
+   "C": {
+    "all_golds_5000": 1.0,
+    "missed_golds_5000": null,
+    "missed_golds_2500": null
+   },
+   "D": {
+    "all_golds_5000": 1.0,
+    "missed_golds_5000": null,
+    "missed_golds_2500": null
+   },
+   "Br": {
+    "all_golds_5000": 1.0,
+    "missed_golds_5000": null,
+    "missed_golds_2500": null
+   },
+   "Dr": {
+    "all_golds_5000": 1.0,
+    "missed_golds_5000": null,
+    "missed_golds_2500": null
+   },
+   "E": {
+    "all_golds_5000": 1.0,
+    "missed_golds_5000": null,
+    "missed_golds_2500": null
+   }
+  },
+  "fused_union": {
+   "2500": {
+    "gold_coverage": 1.0,
+    "missed_coverage": null,
+    "ALL": 1.0
+   },
+   "5000": {
+    "gold_coverage": 1.0,
+    "missed_coverage": null,
+    "ALL": 1.0
+   },
+   "10000": {
+    "gold_coverage": 1.0,
+    "missed_coverage": null,
+    "ALL": 1.0
+   },
+   "20000": {
+    "gold_coverage": 1.0,
+    "missed_coverage": null,
+    "ALL": 1.0
+   }
+  },
+  "union": {
+   "gold_coverage": 1.0,
+   "missed_coverage": null,
+   "size_mean": 609.0,
+   "size_p50": 609.0,
+   "size_p90": 609.0,
+   "size_max": 609,
+   "ALL": 1.0
+  },
+  "expansion": {
+   "20000": {
+    "gold_coverage": 1.0,
+    "missed_coverage": null,
+    "ALL": 1.0,
+    "size_mean": 609.0,
+    "size_max": 609
+   },
+   "50000": {
+    "gold_coverage": 1.0,
+    "missed_coverage": null,
+    "ALL": 1.0,
+    "size_mean": 609.0,
+    "size_max": 609
+   }
+  },
+  "reach": {
+   "gold_coverage": 1.0,
+   "ALL": 1.0,
+   "scored_nodes_mean": 608.0026041666666
+  },
+  "cut_questions": 0,
+  "e_cut_questions": 0
+ },
+ "seconds_by_chunk": {
+  "6": {
+   "position": 0,
+   "seconds": 7.3,
+   "seconds_lists": {
+    "rank": 2.7,
+    "rel": 0.0,
+    "relq": 0.0,
+    "E": 0.2,
+    "walker": 0.0,
+    "ranks": 0.2
+   },
+   "seconds_node_scores": 0.0
+  },
+  "0": {
+   "position": 1,
+   "seconds": 4.6,
+   "seconds_lists": {
+    "rank": 0.5,
+    "rel": 0.0,
+    "relq": 0.0,
+    "E": 0.1,
+    "walker": 0.0,
+    "ranks": 0.2
+   },
+   "seconds_node_scores": 0.0
+  },
+  "7": {
+   "position": 2,
+   "seconds": 4.2,
+   "seconds_lists": {
+    "rank": 0.5,
+    "rel": 0.0,
+    "relq": 0.0,
+    "E": 0.1,
+    "walker": 0.0,
+    "ranks": 0.2
+   },
+   "seconds_node_scores": 0.0
+  }
+ }
+}
