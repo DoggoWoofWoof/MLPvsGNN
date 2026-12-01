@@ -1,6 +1,6 @@
 # LRN1: the joint model of each family on V0 (L1 of docs/LRN0_LEARNED_STAGE_PLAN.md)
 
-Declared 1 Dec 2026 07:20 IST, in parts. **This commit declares part (b), the candidate tables, and what is built from them before any model exists. Parts (c) to (g), the models, the loss, the controls, the three reads and the calls, are one amendment each, committed before the first model row.** Nothing is trained and nothing is adopted here.
+Declared 1 Dec 2026 07:20 IST, in parts. **Part (b), the candidate tables, and what is built from them were declared before any model existed (section 2). Parts (c) to (g), the models, the loss, the controls, the three reads and the calls, are one amendment per family, committed before that family's first model row: section 3 is the MLP's (declared 07:38 IST); the GNN's follows as section 4.** Nothing is adopted here.
 
 ## 1. What L1 is, and what these parts leave to it
 
@@ -58,3 +58,66 @@ The select and dev rows (STaRK's `dev` split, the six package sets' select carve
 - **B5:** the held-in golds: on MuSiQue and Amazon fewer than 95% of the training questions have every gold inside 10,000 candidates, and on the other eight sets 95% or more (L0's figures were 90.4 and 93.2 against 98.4 to 100 for the other sets at the full union).
 
 **What is read from the rows.** Per set, per population: questions, rows, golds, the golds inside the first 2,500, 5,000 and 10,000 candidates and inside `u7n`'s pool, the share of questions with every gold inside each, the seconds per question and the CPU-hours. Nothing is trained and nothing is adopted: the figures say what the models can reach (the ceiling) and whether the training questions resemble the development ones.
+
+## 3. Amendment 1: the MLP (L1a), declared 1 Dec 2026 07:38 IST, before any model row
+
+**Modules.** `outputs/mp_unified/zlrn1d.py` (sha256 prefix `d5f8853df4758934`, self-test PASS, 28 checks): the tables per set, the 31 row numbers, the graph vector, the shuffled labels, the reads and the calls. `outputs/mp_unified/zlrn1m.py` (`5115a1de9e886826`, self-test PASS, 18 checks): the model, the loss, the training loop, the report. A code check ran on MultiHop-RAG's 224 training questions for 20 steps (one epoch, the true arm; its dev chunks sit at ALL 100.00 at every K, so it says nothing about the model); no figure of any other set was read. Nothing below was tuned.
+
+### 3.1 The model
+
+**Input of a row** (31 numbers, from the table and the row-level graph table; no node vector, no gold): for each of the 11 lists the log of 1 + the rank over the log of 65,536 (0 if absent) and a presence flag (22); the log of 1 + the position in the fused order over the log of 10,001; the e3v cosine of the question and the node; the seven row-level graph numbers of section 2, each scaled (the six logs and the entropy by 0.1, the share as it is).
+
+**Input of a question** (83 numbers): the e3v question vector's linear projection to 32; the four list numbers (top-1 and mean top-5 cosine, log walk size over 12, log fused size over 10); the graph's vector, 47 numbers = EXH1's G view (outputs/exh1/taxonomy.json) without its two question columns (`Q_words_per_question`, `D_seed_row_ratio_log10`), standardised by the mean and the standard deviation of the graphs the model is trained on. The row order of the ten graphs is read against three known values at load, and the load stops if it differs.
+
+**Network:** the row goes through a linear layer to 128 units and a ReLU; the question input goes through a linear layer to 64 and a ReLU and a linear layer to 256, which is read as a scale and a shift of the row's 128 units (the question gates the row); then 128 to 64, a ReLU and 64 to 1. 71,329 weights. The score of a row reads that row and its question's numbers only: no other candidate, no node state, **no message passing, no normalisation over the question's other rows** (the self-test changes one row and checks the others' scores do not move).
+
+### 3.2 The loss: one score, a rank term and a pool term
+
+For a question with golds G among its rows (a question with no gold among its candidates is not trained on), rows j with weight w_j (a gold 1; a sampled non-gold its band's non-gold count over the number kept, so the sampled sums estimate the full table's):
+- **rank term:** the mean over golds g of -log( e^{s_g} / ( sum over golds e^{s} + sum over non-golds w_j e^{s_j} ) ), the listwise softmax;
+- **pool term:** C_g = sum over non-golds w_j · sigmoid(s_j - s_g), the soft count of non-golds above gold g in the full table's units; the term is the mean over golds of max(0, log(1 + C_g) - log 2,500), zero for a gold whose soft rank is inside 2,500 and growing with the log of how far outside it is.
+
+The loss of a question is the sum of the two terms, of a batch the mean over its questions, with no other weight. The same score therefore ranks the candidates and cuts the pool.
+
+### 3.3 Training
+
+Set-balanced sampling: a draw picks one of the training sets uniformly, then one of its questions that holds a gold among its candidates; 64 draws a step, 800 steps an epoch (a question may repeat). Adam, learning rate 2e-3, no weight decay, at most 12 epochs, the best epoch kept by the macro ALL at 2,500 over the select tables (the nine sets' select/dev tables, full, true labels, 3,377 questions; a set without one adds none), stopping after three epochs without a rise. Torch seeds and the sampler's seed are the run's seed. The numbers in this paragraph and in 3.1 are fixed here and not searched.
+
+### 3.4 Arms and folds
+
+| arm | what differs from the true model |
+| --- | --- |
+| `true` | as above |
+| `shuf` | the labels of the kept rows are permuted within each question and position band, the gold count of each band kept and the weights following the labels (`zlrn1d.shuffled_labels`); the select reads use the true labels. It can learn only what the position bands alone say: the fused order's own prior |
+| `nograph` | the graph vector is zero in training and reading |
+| `swap` | every set's rows get the next set's graph vector (the ten sets in the order of D.SETS, cyclic) in training and reading |
+
+| fold | trained on | read on | runs |
+| --- | --- | --- | --- |
+| `in` | all ten sets' training tables | the ten development chunk tables | 4 arms x seeds 0, 1, 2 = 12 |
+| `logo-<set>` | the other nine | the held-out set | `true` and `shuf`, seed 0, ten sets = 20 |
+| `stress` | the eight sets without MetaQA and WebQSP | MetaQA and WebQSP | `true` and `shuf`, seed 0 = 2 |
+
+MultiHop-RAG trains on its 224 fit questions in every fold that holds it and has no select table. In `logo-multihoprag` it is read zero-shot. The graph vectors are standardised by the graphs of each fold's training sets.
+
+### 3.5 Reads and calls
+
+**Reads** (development chunks, full tables, the first K of the model's order, per set and as the macro over the sets read): the share of questions with every gold inside the first 2,500 (ALL, the pool read), 5,000 and 10,000; ALL and the mean share of golds (PR) inside the first 5 and 20; beside them `u7n`'s ALL, the fused order's ALL at 2,500 and 5,000 and the candidate set's ceiling at 10,000 (the table's own columns). In `in` a question's flag is the mean over the three seeds of the arm. The rank read against the MLP and the GNN of record (`zrckpn`, GNX) on their fixed pools is a later reading, made from these files.
+
+**Calls.** The unit is the question. For each set and for the macro (each set's questions resampled on their own, then the mean over sets): the paired difference in points with a paired bootstrap of 2,000 resamples (seed 0): ABOVE if the lower end of the interval is above +1.0, BELOW if the upper end is below -1.0, LEVEL otherwise (the JNT1 convention). Pairs read: `true` against `u7n`; `true` against the fused order; `shuf`, `nograph` and `swap` against `true`.
+
+**Carry** (the plan's section 4), decided on `in`: (a) the macro of `true` is at least +1.0 above `u7n`; (b) no set of `true` is more than 1.0 below `u7n`; (c) `shuf` is BELOW `true` on every set **with room**, a set with room being one whose candidate ceiling at 10,000 is at least 1.0 above `u7n` on the development chunks (on any other set a model has less than a point to gain and the call cannot be BELOW). The reading lists the sets without room. `nograph` and `swap` are read as the plan's section 3 says: if either is LEVEL with `true` the graph-level inputs carry nothing. `logo` and `stress` are the generalisation claim and are read beside it, without a carry of their own here. Held-out chunks are not read.
+
+### 3.6 Priors, written before the rows
+
+- **M1:** on the select tables, `true`'s best epoch beats the fused order's macro ALL at 2,500 (the select tables' own `cov` column).
+- **M2:** the macro of `in` `true` at 2,500 is at least 0.5 above `u7n` (94.87 on the development chunks) and less than 2.0 above it.
+- **M3:** `shuf` is within 0.5 of the fused order's 94.62 macro, because it can learn only the band prior.
+- **M4:** `nograph` and `swap` are each within 0.5 of `true` on the macro (a graph vector of 47 numbers on rows of 31 adds little at V0).
+- **M5:** `logo` `true` is within 1.0 of `in` `true` on the macro of the ten held-out sets.
+- **M6:** the gain over `u7n` sits on the sets with room (MuSiQue, Amazon, MetaQA, Prime, MAG), and no set outside them is more than 0.5 above `u7n`.
+- **M7:** the model's order at 5,000 is above the fused order's macro 96.52, and at 10,000 it equals the candidate ceiling, 97.60, by construction.
+
+### 3.7 Rows
+
+One row per run: `lrn1m-<fold>-<arm>-s<seed>`, 4 CPUs, a size asked from the measured peak of the first (in the files `outputs/lrn1/m/<fold>/<arm>_s<seed>/`: `model.pt`, `record.json`, `read_<set>.npz`). They start when the tables of every training set and of the select and development reads they use exist on the host (the tables' own gates have passed: a shard that failed has no file). The report is `zlrn1m.py report --fold in|logo|stress`.
