@@ -1,0 +1,103 @@
+# LRN2: the learned walker, from the dense list over S and R
+
+Declared 1 Dec 2026 17:55 IST, before any pack or model row. Nothing is adopted here.
+
+## 1. What LRN2 is
+
+LRN1 scores a fixed candidate table: the first 10,000 nodes of the 11 lists' fused order, built by the parameter-free walks. LRN2 takes that table away. The model starts from one list, the question's dense top 1,000 (e3v), and walks the S+R graph itself: each round it decides which nodes of its set to expand, scores what the expansion reached together with what it holds, keeps the best, and goes on. After the last round its set is ordered by its own score; the first 2,500 nodes are the pool and the order is the ranking. The walk, the pool and the order are one model's.
+
+What the model never sees: no rule-walk list, no fused order, no list of the 11 but the dense one, no rule pool and no stored walk. Its graph is the walk stores of the canonical layout (S, and R = rule links and rule NER); the kNN store K is empty and stays out. One configuration runs on all ten sets; nothing in the code names a dataset. Relation numbers of the typed store are inputs, as graph features.
+
+LRN1's rows go on as the reference: the same training, select and development questions, so the two compare question by question.
+
+## 2. The packs (module `zlrn2p.py`)
+
+The walker reads no engine at training time. `zlrn2p.py pack` builds, per set, from the engine's own arrays:
+
+- **The graph pack** `outputs/lrn2/g/<set>/`: each walk store's rows (`s<k>_indptr.npy`, `s<k>_col.npy`), the in-rows of their union (`t_*.npy`, for the training labels only), the relation name vectors of the typed store (`rv.npy`), and `graph.json`, which points by path and sha256 to the relation arrays (`outputs/uni13/<set>/rels.npz`), the e3v node vector shards and LRN1's row table (`outputs/lrn1/t/<set>/rowfeat.npy`, seven graph numbers per node, no gold). Node vectors are not copied. **Gate G-W0:** the kNN store holds 0 entries; the vector shards hold one row per node; the row table is [nodes, 7]; the relation file is the recorded one; every stored column is a node; each store reloads equal to the engine's.
+- **The question packs** `outputs/lrn2/q/<set>/{train,select,eval}.npz`: question ids, vectors (fp16), the dense top 1,000 and their cosines, the golds; `eval` also holds the gold count inside `u7n`'s pool (a comparison column, never an input). `train` and `select` are LRN1's training (fit/train) and select (select/dev) questions, in the order of LRN1's tables; `eval` is the development chunks (`order[0:3]` of the eval carve). **Gate G-W2:** `eval`'s questions are the three chunks' ranges; every population's questions, gold counts and vectors equal LRN1's tables'.
+
+## 3. The walk (module `zlrn2w.py`)
+
+A question's walk holds a set P, at first the dense top 1,000 (N0). Then three rounds (R = 3), each:
+
+1. **Frontier.** The unexpanded nodes of P with at least one store entry, ordered by the expansion head e (ties to the earlier node), are taken in turn up to 512 nodes (KMAX) and 20,000 store entries (EBUD); a node whose row does not fit what is left of the entry budget is passed over and stays unexpanded.
+2. **Expansion.** Every store entry of the frontier is followed. A reached node not in P joins the scored set S = P plus the reached nodes. Each reached node's walk numbers grow (below), and each followed entry becomes an edge of the walk (one per node pair; the largest of each edge number over the stores).
+3. **Score and keep.** The model scores S. P keeps all it held, then the 2,000 reached nodes with the highest r (BR) and the next 1,000 by e (BE). So P holds at most 1,000 + 3 x 3,000 = 10,000 nodes.
+
+After round 3 the model scores P once more; P ordered by r (ties to the earlier node) is the walk's answer: its first 2,500 nodes are the pool, its first 5 and 20 the rank reads.
+
+The budgets were set from a trial probe (section 9): on 32 questions of a set, the dense top 128 nodes cost a median of 1,360 store entries on MetaQA and 14,440 on SQuAD, and MetaQA's golds two hops out hang off dense seeds ranked 233 at the median. A node count binds on the sparse graphs and the entry budget on the dense ones.
+
+## 4. The model
+
+**A node's 22 numbers** (computed before scoring, from the node and from how the walk reached it): its e3v cosine with the question; in the dense list (flag) and log(1 + dense rank)/log(1,001) (1 when absent); the hop at which it was reached (one-hot 0 to 3); LRN1's seven row numbers (scaled as in LRN1); log(1 + entries reaching it)/5 in all and per store; the largest cosine and the largest dense flag among the nodes it was reached from; the largest question-relation cosine on the typed entries reaching it; expanded (flag).
+
+**The question context:** a projection of the question vector (1,152 to 32); three numbers (the dense top-1 cosine, the mean of the top 5, the round over 3); the set's graph vector (EXH1's 47 graph numbers, standardised over the training sets' graphs, as LRN1).
+
+**Two families, two heads each** (r: the node is a gold; e: expanding it leads to a gold the walk does not hold).
+- **wm**, no message passing: the node's numbers to 128 units, gated by the question context (a scale and a shift, LRN1's form), then 64 units, then the two heads. 70,178 weights.
+- **wg**, its own encoder and two rounds of LRN1's question-gated message passing (`zlrn1g.Layer`) over the walk's own edges, both directions, each edge with its 8 numbers (LRN1 section 4.1: store flags, relation count, the three relation numbers, the largest question-relation cosine) and a direction flag. 190,180 weights. It is trained from its own start, not from wm.
+
+## 5. Labels, losses and training
+
+**States.** A walk has four scored states, s_0 (the dense set) to s_3. Each training state keeps its numbers and two labels: y (the node is a gold) and ye (the node lies within 3 - t hops of a gold P does not hold after the keep, along the stores' edge directions; a search back from those golds over the in-rows, at most 2,000,000 entries a depth, a depth past that cut and counted). Labels are made from the training question's own golds and never enter a read.
+
+**Loss per state:** LRN1's rank and pool terms (`zlrn1m.question_loss`, every node of S weighted 1) on r; and, for t < 3, a listwise term on e over S's unexpanded nodes (minus the mean log-softmax of the ye nodes). A state with no gold in S has no rank or pool term; one with no ye node has no e term. The loss of a batch is the sum over its walks' states over the batch size.
+
+**Training** (DAgger-style, on-policy): a step walks 8 training questions with the current model and no gradient, recording each state; then the recorded states are scored again with the gradient and one Adam step is taken. In epoch k a walk is, with probability 0.5^(k+1), led by the labels: its frontier takes the ye nodes first and its keep keeps every gold and ye node reached. An epoch is 3,000 walks, sets drawn evenly, then a question at random among those with a gold. Learning rate 2e-3 (wm), 1e-3 (wg). At most 12 epochs; after each, 48 fixed select questions per set are walked by the model alone and the macro ALL@2500 picks the best epoch (patience 3). MultiHop-RAG trains on its fit questions and has no select questions, as in LRN1.
+
+## 6. Arms, folds, reads and calls
+
+### 6.1 Arms and folds
+
+- wm: `true` (seeds 0, 1, 2); `shuf` (each training question walks to the golds of another question of its set, a fixed derangement per seed: the walk and the score can learn only what does not depend on the question); `fixfront` (the frontier and the e part of the keep by e3v cosine, not learned; no e loss): is the learned frontier worth anything.
+- wg: `true` (seeds 0, 1, 2); `shuf`; `noedge` (the walk's edges removed: wg's encoder without message passing).
+
+Fold `in` (train on every set's training questions, read every set's development chunks). Leave-one-set-out is a later amendment, after `in` is read.
+
+### 6.2 Reads
+
+Development chunks of all ten sets (3,825 questions), each question walked by the trained model alone. Per set and as the macro over sets: ALL at 5, 20, 2,500, 5,000 and 10,000 of the walk's order (a gold outside the order is not found); PR at 5 and 20; beside them `u7n`'s ALL@2500 (macro 94.87), the dense top 1,000's ALL, seconds per question, and LRN1's MLP and GNN of record (fold `in`, `true`) on the same questions. In `in` a question's flag is the mean over the arm's seeds.
+
+### 6.3 Calls and the carry
+
+The calls are LRN1's (its section 3.5): the unit is the question; for each set and for the macro (each set's questions resampled on their own), the paired difference in points with a paired bootstrap of 2,000 resamples (seed 0): ABOVE if the lower end is above +1.0, BELOW if the upper end is below -1.0, LEVEL otherwise. Pairs: `true` against `u7n`; each control against `true`; `true` against LRN1's MLP and GNN (beside, not part of the carry).
+
+**Carry**, per family, decided on `in`: (a) the macro of `true` is at least +1.0 above `u7n`; (b) no set of `true` is more than 1.0 below `u7n`; (c) `shuf` is BELOW `true` on every set with room, a set with room being one where `u7n`'s ALL@2500 on the development chunks is at most 99.0 (elsewhere a model has less than a point to gain). The report lists the sets without room. Held-out chunks are not read.
+
+## 7. Priors, written before the rows
+
+- **W1:** wm `true`'s ALL@10000 (its whole kept set, which always holds the dense 1,000) is at least 3.0 above the dense top 1,000's ALL on MetaQA and WebQSP.
+- **W2:** wm `true`'s macro ALL@2500 lies between 93.87 and 96.87 (`u7n` -1.0 to +2.0).
+- **W3:** on WebQSP, wm `true` is ABOVE `u7n` (92% of its one-hop golds hang off a dense seed among the first 8).
+- **W4:** MuSiQue stays below 95 at 2,500 for both families (its misses are in the order among nodes the dense list already holds).
+- **W5:** `shuf` is BELOW `true` on every set with room, for both families.
+- **W6:** `fixfront` is BELOW wm `true` on MetaQA (its two-hop golds hang off seeds a cosine frontier ranks late).
+- **W7:** wg `true` is LEVEL with wm `true` on the macro; `noedge` is LEVEL with wg `true`.
+- **W8:** a read walk takes under 1 second a question on eight of the ten sets.
+
+## 8. Rows
+
+- **Packs:** `lrn2p-<set>`, one per set, 1 CPU, `zlrn2p.py pack --ds|--kb <set> --host`; MultiHop-RAG's needs its laptop-only first-stage file pushed first.
+- **Models:** `lrn2-<family>-in-<arm>-s<seed>`, 4 CPUs (4 torch threads), env `mpr-cpu`: wm `true` s0 to s2, `shuf`, `fixfront`; wg `true` s0 to s2, `shuf`, `noedge`. Files in `outputs/lrn2/<family>/in/<arm>_s<seed>/`: `model.pt`, `record.json` (epochs, losses, label cuts, select macro), `read_<set>.npz`. They start when every pack's gates have passed.
+- **Report:** `zlrn2w.py report --fold in` writes `outputs/lrn2/report_in.json`.
+- **Cost** (trial, untrained, 16 MetaQA training questions, 2 threads): wm reads a question in 0.19 s and a training walk with its loss costs 0.29 s (P 9,201 nodes, 1,391 nodes expanded, 23,574 entries followed); wg 0.31 s and 1.20 s. Gathering 20,000 node vectors costs 0.09 to 0.13 s on seven sets (section 9). So roughly 15 to 30 minutes an epoch for wm and 1 to 2 hours for wg, and 15 to 40 minutes for the read of 3,825 questions. The size of the first row is measured and the others asked from it.
+
+Modules: `zlrn2p.py` (sha 42922f3741a29e45, self-test PASS 5 checks), `zlrn2w.py` (sha 7169c6a35d62e7cf, self-test PASS 33 checks on a toy graph: the frontier's two budgets, expansion, labels, keep by r then e, the oracle's forced keep, compaction, both families' rollouts and gradients, the weight counts, the reads and the report's carry).
+
+## 9. The trial probe (not a record)
+
+`outputs/lrn2_trial/probe_hops.py`, 32 questions of development chunk 0 per set, nothing trained: the shortest distance over the S+R stores from the dense top 1,000 to each gold.
+
+| set | golds | in the dense 1,000 | 1 hop | 2 hops | 3 hops | top 128's entries (median) |
+|---|---:|---:|---:|---:|---:|---:|
+| 2Wiki | 78 | 74.4% | 23.1% | 2.6% | 0.0% | 3,584 |
+| HotpotQA | 64 | 93.8% | 6.2% | 0.0% | 0.0% | 2,446 |
+| MetaQA | 519 | 14.1% | 33.3% | 42.2% | 10.4% | 1,360 |
+| MuSiQue | 96 | 94.8% | 4.2% | 1.0% | 0.0% | 10,905 |
+| SQuAD | 32 | 90.6% | 9.4% | 0.0% | 0.0% | 14,440 |
+| WebQSP | 169 | 21.9% | 76.9% | 1.2% | 0.0% | 1,918 |
+| Prime | 58 | 63.8% | 27.6% | 8.6% | 0.0% | 6,894 |
+
+Every gold of these 224 questions lies within 3 hops of the dense top 1,000. MultiHop-RAG's probe stopped on a laptop-only input (now pushed for its pack); Amazon's and MAG's were still running at declaration. Reach alone is not a pool: on MetaQA the median new nodes at hops 1, 2 and 3 are 8,048, 21,142 and 13,238 of 43,234, so three unpruned hops hold nearly the whole graph and what the walk keeps and how it orders it decide. The trial files stay in `outputs/lrn2_trial/` and are not committed.
