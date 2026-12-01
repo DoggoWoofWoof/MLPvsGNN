@@ -128,7 +128,7 @@ A row may start from the version-1 `model.pt` of its own family and arm (`--init
 
 **Rows and the order of work (user, 2 Dec: no controls before the true model improves).** First `true` s0 of each family on the card, each from its own version-1 model: `lrn2v-wm-in-true-s0` and `lrn2v-wg-in-true-s0`. The bar for a version-2 row is its own starting point under change 1: the full-chunk probe above (wg 94.84, wm 92.76), and then `u7n` +1.0. A row whose select macro does not rise over its first three epochs is stopped. Seeds 1 and 2 and the controls (shuf, fixfront, noedge) are submitted only after a `true` row clears its bar; the carry (section 6.3) is unchanged and needs them.
 
-## 11. Version 3: the final ranker (declared 2 Dec 2026 02:13 IST, before any version-3 row)
+## 11. Version 3: the final ranker (declared 2 Dec 2026 02:12 IST, before any version-3 row)
 
 **Why.** Inside the walker's final kept set the order is the lever: under version 2's frontier the saved version-1 wg true s0 walker's whole kept set holds every gold on 97.18% of the development-chunk questions (macro ALL@10000) but its own r puts them in the first 2,500 on 94.84%. A trial ranking bench (`outputs/lrn2_trial/rank_dump.py`, `rank_bench.py`; not records, not committed) froze that walker's final sets (300 random trainable training questions a set; every development-chunk question) and fitted second models on them alone. Each fit picks its epoch on 50 held-out training questions a set (ALL@2500 + 0.01 R@20); the development chunks were read once per fit, so the choice below was also seen on the questions version 3 will be read on, and the version-3 row is read on more training data under a larger walk, not on the bench's numbers.
 
