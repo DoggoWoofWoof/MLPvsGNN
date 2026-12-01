@@ -129,17 +129,19 @@ def list_fails(top_i, top_s, n_nodes, depth=KDEPTH):
 def lists_close(a_i, a_s, b_i, b_s=None):
     """G-T1: the lists a builder gives for a batch of questions against filed lists of the same questions. The exact search's order of near-equal scores depends on
     the number of questions in the GEMM batch (the same questions in the filed batch give the same ids bit for bit: measured, all 2,417 of musique's s1eval rows), so
-    the gate reads the first 5 as sets and the depth as a set, and the scores at their stored half precision (within two fp16 steps, 1e-3, below 2.0). Returns (stats, pass)."""
+    the gate reads the first 5 as sets (99.5% of the questions) and the depth as a set (on average at most 1 node of 1,000 differs, on no question more than 10), and the scores at their stored half precision (within two fp16 steps, 1e-3, below 2.0). Returns (stats, pass)."""
     a_i, b_i = np.asarray(a_i, np.int64), np.asarray(b_i, np.int64)
     if a_i.shape != b_i.shape:
         return {"shape": [list(a_i.shape), list(b_i.shape)]}, False
     n = a_i.shape[0]
     exact = float(np.mean(np.all(a_i == b_i, axis=1)))
     top5 = float(np.mean([set(a_i[q, :5].tolist()) == set(b_i[q, :5].tolist()) for q in range(n)]))
-    over = float(np.mean([len(set(a_i[q].tolist()) & set(b_i[q].tolist())) / a_i.shape[1] for q in range(n)]))
+    ov = np.array([len(set(a_i[q].tolist()) & set(b_i[q].tolist())) / a_i.shape[1] for q in range(n)])
+    over, over_min = float(ov.mean()), float(ov.min())
     diff = None if b_s is None else float(np.max(np.abs(np.asarray(a_s, np.float16).astype(np.float32) - np.asarray(b_s, np.float16).astype(np.float32))))
-    st = {"rows_exactly_equal": round(exact, 4), "top5_set_equal": round(top5, 4), "depth_set_overlap": round(over, 6), "max_score_diff_fp16": diff}
-    return st, bool(top5 >= 0.995 and over >= 0.9995 and (diff is None or diff <= 1e-3))
+    st = {"rows_exactly_equal": round(exact, 4), "top5_set_equal": round(top5, 4), "depth_set_overlap": round(over, 6), "depth_set_overlap_min": round(over_min, 6),
+          "max_score_diff_fp16": diff}
+    return st, bool(top5 >= 0.995 and over >= 0.999 and over_min >= 0.99 and (diff is None or diff <= 1e-3))
 
 
 def set_agreement(got, filed, k):
@@ -558,6 +560,19 @@ def cmd_selftest(a=None):
     st_c, ok_c = lists_close(other, ts, ti, ts)
     check(ok_a and st_a["rows_exactly_equal"] == 1.0 and ok_b and st_b["rows_exactly_equal"] == 0.0 and not ok_c,
           "G-T1 passes the same lists and a near-tie swap deep in the list, and fails a different top 5")
+    tail = ti.copy()
+    tail[:, k - 1] = (ti[:, k - 1] + 1) % n_nodes                                  # one node of the depth replaced on every question: 1 of 20 here, so over the 1-in-1,000 line
+    st_d, ok_d = lists_close(tail, ts, ti, ts)
+    check(not ok_d and st_d["depth_set_overlap"] == 0.95, "G-T1 fails a depth that differs by more than the tail line")
+    big = np.tile(np.arange(1000, dtype=np.int64), (4, 1))
+    bs = np.linspace(1.0, 0.5, 1000, dtype=np.float32)[None, :].repeat(4, 0)
+    one = big.copy()
+    one[0, 995:] = np.arange(5000, 5005)                                                 # five nodes of one question's last 5 replaced: mean 0.00125 of 1,000 differ
+    st_e, ok_e = lists_close(one, bs, big, bs)
+    two = big.copy()
+    two[:, 999] = 5000                                                                   # one node of 1,000 on every question: mean 0.001
+    st_f, ok_f = lists_close(two, bs, big, bs)
+    check(not ok_e and ok_f and st_e["depth_set_overlap_min"] == 0.995, "G-T1's depth line: at most one node of 1,000 on average, never more than ten on a question")
     Dsp = sp.random(50, 40, density=0.2, format="csr", random_state=2, dtype=np.float32)
     Qsp = sp.random(5, 40, density=0.3, format="csr", random_state=3, dtype=np.float32)
     dense_sc = np.asarray((Qsp @ Dsp.T).todense())

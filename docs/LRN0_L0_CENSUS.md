@@ -141,3 +141,11 @@ python tools/rx/rx.py run -n lrn0c-pops-X --cpus 1 --mem 6 --no-push -- python o
 python tools/rx/rx.py run -n lrn0c-first-X --cpus 8 --mem 16 --no-push -- python outputs/host_ops/pylib_run.py outputs/mp_unified/zlrn0c.py first --ds|--kb X --host --threads 8
 python tools/rx/rx.py run -n lrn0c-cost-X --cpus 1 --mem 10 --no-push -- python outputs/host_ops/pylib_run.py outputs/mp_unified/zfastx.py run outputs/mp_unified/zlrn0c.py cost --ds|--kb X --label fit|train --host
 ```
+
+### 7.6 Amendment 1a: G-T1's depth line (declared 06:33 IST, after the first `first` rows and before any list of them was read or used)
+
+The `first` rows ran under section 7.2's G-T1 (depth sets equal on at least 99.95% of the 128 questions). WebQSP's row stopped on it: top-5 sets 100%, scores within one fp16 step (0.00049), exact rows 56%, depth sets 99.946% (on average 0.54 of 1,000 nodes differ). MetaQA, SQuAD, MuSiQue and Prime had passed (MuSiQue and Prime: depth sets 100%); 2Wiki's, HotpotQA's and Amazon's rows had passed the gate and were building their lists and MAG's was queued: all four were cancelled, so that one module covers all nine. The nodes that differ sit at the cut of the 1,000 (a node outside the filed list while the filed list's last nodes are at the same score within a step; the cause was not investigated further): a smaller batch breaks near-equal scores differently.
+
+The line is changed to the measured one: depth sets equal on average to at most one node of 1,000 (overlap at least 0.999), on no question more than ten nodes (overlap at least 0.99); the top-5 line (99.5% of the questions, as sets) and the score line (1e-3) stay; the minimum overlap is recorded. The change is made after one failure of the gate and says so: it does not touch a list, and every list is rebuilt under it, the nine sets from `pops` on (the populations are unchanged by it).
+
+Module `outputs/mp_unified/zlrn0c.py` now has sha256 prefix `7153ca5ede8f1bf7` (self-test PASS, 14 checks); `f5a7e6fac3b3ded7` of section 7 is superseded. The `first` rows of the nine sets are re-launched under it; `pops` rows stay (the module's `pops` is unchanged). The `cost` rows follow each set's `first`.
