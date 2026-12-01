@@ -12,7 +12,7 @@ A question is dropped from a population when it has no gold node, or when its te
 
 The first stage of a training question (what zpl2g.load_source reads for an eval question):
   dense: the e3v top 1,000 by an exact float32 inner product over the e3v node vectors, ties to the lower id (zenc.search at 8 BLAS threads, the builder of
-    outputs/enc/e0/e3v and of STaRK's first.npz); gate G-T1 rebuilds the filed lists of the first 128 eval (test) questions first with the same code (same top 5 as sets, same depth as sets, scores within two fp16 steps: the order of near-equal scores depends on the batch's size);
+    outputs/enc/e0/e3v and of STaRK's first.npz); gate G-T1 rebuilds the filed lists of the first 128 eval (test) questions first with the same code (same top 5 as sets; a node that differs at the 1,000's cut within 1e-5 of the cut's score; stored scores within two fp16 steps: the order of near-equal scores depends on the batch's size);
   splade: package sets read the package's splade_top1000.npz at the question's row (zpl2g.load_source does the same for s1sel); prime, mag, amazon score the stored SPV1
     vectors (fp16 round trips, 65,536-row shards) with SPLADE's inner product, the replay of zspv1.cmd_replay, to the top 1,000; information: its set agreement with the
     filed lists of the first 128 test questions.
@@ -126,22 +126,51 @@ def list_fails(top_i, top_s, n_nodes, depth=KDEPTH):
     return bad
 
 
-def lists_close(a_i, a_s, b_i, b_s=None):
-    """G-T1: the lists a builder gives for a batch of questions against filed lists of the same questions. The exact search's order of near-equal scores depends on
-    the number of questions in the GEMM batch (the same questions in the filed batch give the same ids bit for bit: measured, all 2,417 of musique's s1eval rows), so
-    the gate reads the first 5 as sets (99.5% of the questions) and the depth as a set (on average at most 1 node of 1,000 differs, on no question more than 10), and the scores at their stored half precision (within two fp16 steps, 1e-3, below 2.0). Returns (stats, pass)."""
+BAND = 1e-5                                                                         # G-T1: a node that differs at the depth's cut may differ from the cut's score by this much
+
+
+def doc_rows(paths, dim):
+    """A function ids -> the node vectors (float32) out of the node shards, whatever their row counts."""
+    mm = [np.load(p, mmap_mode="r") for p in paths]
+    starts = np.r_[0, np.cumsum([m.shape[0] for m in mm])]
+
+    def get(ids):
+        ids = np.asarray(ids, np.int64)
+        sh = np.searchsorted(starts, ids, side="right") - 1
+        out = np.empty((ids.size, dim), np.float32)
+        for u in np.unique(sh):
+            m = sh == u
+            out[m] = mm[u][ids[m] - starts[u]]
+        return out
+    return get
+
+
+def lists_close(a_i, a_s, b_i, b_s, Q, rows):
+    """G-T1: the lists a builder gives for a batch of questions (a_i, a_s: ids and float32 scores; Q: the questions' vectors) against filed lists of the same questions
+    (b_i; b_s their stored fp16 scores or None). The exact search's order of near-equal scores depends on the number of questions in the GEMM batch (the same questions in
+    the filed batch give the same ids bit for bit: measured, all 2,417 of musique's s1eval rows), so the gate reads: the first 5 as sets equal on 99.5% of the questions;
+    every node in the symmetric difference of the two 1,000-sets scores, recomputed in float32 from its vector (`rows`), within BAND of the built list's cut; the stored scores
+    within 1e-3 (two fp16 steps below 2.0). Returns (stats, pass)."""
     a_i, b_i = np.asarray(a_i, np.int64), np.asarray(b_i, np.int64)
     if a_i.shape != b_i.shape:
         return {"shape": [list(a_i.shape), list(b_i.shape)]}, False
     n = a_i.shape[0]
     exact = float(np.mean(np.all(a_i == b_i, axis=1)))
     top5 = float(np.mean([set(a_i[q, :5].tolist()) == set(b_i[q, :5].tolist()) for q in range(n)]))
-    ov = np.array([len(set(a_i[q].tolist()) & set(b_i[q].tolist())) / a_i.shape[1] for q in range(n)])
-    over, over_min = float(ov.mean()), float(ov.min())
+    diffs = [np.fromiter(set(a_i[q].tolist()) ^ set(b_i[q].tolist()), np.int64) for q in range(n)]
+    nd = [int(d.size) for d in diffs]
+    worst = 0.0
+    if any(nd):
+        allid = np.unique(np.concatenate(diffs))
+        V = rows(allid)
+        for q, d in enumerate(diffs):
+            if d.size:
+                dev = np.abs(V[np.searchsorted(allid, d)] @ np.asarray(Q[q], np.float32) - np.float32(a_s[q, -1]))
+                worst = max(worst, float(dev.max()))
     diff = None if b_s is None else float(np.max(np.abs(np.asarray(a_s, np.float16).astype(np.float32) - np.asarray(b_s, np.float16).astype(np.float32))))
-    st = {"rows_exactly_equal": round(exact, 4), "top5_set_equal": round(top5, 4), "depth_set_overlap": round(over, 6), "depth_set_overlap_min": round(over_min, 6),
-          "max_score_diff_fp16": diff}
-    return st, bool(top5 >= 0.995 and over >= 0.999 and over_min >= 0.99 and (diff is None or diff <= 1e-3))
+    st = {"rows_exactly_equal": round(exact, 4), "top5_set_equal": round(top5, 4), "questions_with_depth_difference": int(sum(1 for x in nd if x)),
+          "differing_nodes": int(sum(nd)), "depth_difference_worst_distance_to_cut": worst, "max_score_diff_fp16": diff}
+    return st, bool(top5 >= 0.995 and worst <= BAND and (diff is None or diff <= 1e-3))
 
 
 def set_agreement(got, filed, k):
@@ -333,7 +362,7 @@ def cmd_first(a):
             f_dense = z["top_dense_e3v"][:CHECK_Q, :KDEPTH].astype(np.int64)
             f_splade = z["top_splade"][:CHECK_Q, :KDEPTH].astype(np.int64)
         gi, gs, _ = E.search(Qall[trows], dp, KDEPTH)
-        e0st, e0ok = lists_close(gi, gs, f_dense)
+        e0st, e0ok = lists_close(gi, gs, f_dense, None, Qall[trows], doc_rows(dp, int(Qall.shape[1])))
         if not e0ok:
             stop(f"{name}: G-T1 failed on the first {CHECK_Q} filed dense lists (test rows): {e0st}")
         log(f"{name}: G-T1 PASS on the first {CHECK_Q} filed dense lists (test rows, read only for this check): {e0st}")
@@ -345,8 +374,9 @@ def cmd_first(a):
         import zpl2g as P2
         with np.load(P2.E0_DIR / f"{a.ds}.npz") as z:
             erows, ei, es = z["rows"].astype(np.int64)[:CHECK_Q], z["top_ids"][:CHECK_Q], z["top_scores"][:CHECK_Q]
-        gi, gs, _ = E.search(gather(qp, erows, E.SHARD, E.ENCODERS["e3v"]["dim"]), dp, KDEPTH)
-        e0st, e0ok = lists_close(gi, gs, ei, es)
+        Qc = gather(qp, erows, E.SHARD, E.ENCODERS["e3v"]["dim"])
+        gi, gs, _ = E.search(Qc, dp, KDEPTH)
+        e0st, e0ok = lists_close(gi, gs, ei, es, Qc, doc_rows(dp, E.ENCODERS["e3v"]["dim"]))
         if not e0ok:
             stop(f"{name}: G-T1 failed on the first {CHECK_Q} filed e3v lists (eval rows): {e0st}")
         log(f"{name}: G-T1 PASS on the first {CHECK_Q} filed e3v lists (eval rows, read only for this check): {e0st}")
@@ -551,28 +581,26 @@ def cmd_selftest(a=None):
     tie_s = np.zeros((1, 4), np.float32)
     check(bool(list_fails(np.array([[3, 1, 2, 0]]), tie_s, 5, 4)) and not list_fails(np.array([[0, 1, 2, 3]]), tie_s, 5, 4), "G-T2 wants ties broken to the lower id")
     check(bool(list_fails(ti + 10_000, ts, n_nodes, k)), "G-T2 flags an id outside the graph")
-    st_a, ok_a = lists_close(ti, ts, ti, ts)
+    rows0 = lambda ids: D[np.asarray(ids)]                                       # noqa: E731
+    st_a, ok_a = lists_close(ti, ts, ti, ts, Q, rows0)
     sw = ti.copy()
-    sw[:, 10], sw[:, 11] = ti[:, 11], ti[:, 10]                                 # two neighbours swapped deep in the list: a near-tie, the gate passes
-    st_b, ok_b = lists_close(sw, ts, ti, ts)
+    sw[:, 10], sw[:, 11] = ti[:, 11], ti[:, 10]                                 # two neighbours swapped deep in the list: the same set, the gate passes
+    st_b, ok_b = lists_close(sw, ts, ti, ts, Q, rows0)
     other = ti.copy()
     other[:, 2] = (ti[:, 2] + 1) % n_nodes
-    st_c, ok_c = lists_close(other, ts, ti, ts)
+    st_c, ok_c = lists_close(other, ts, ti, ts, Q, rows0)
     check(ok_a and st_a["rows_exactly_equal"] == 1.0 and ok_b and st_b["rows_exactly_equal"] == 0.0 and not ok_c,
-          "G-T1 passes the same lists and a near-tie swap deep in the list, and fails a different top 5")
-    tail = ti.copy()
-    tail[:, k - 1] = (ti[:, k - 1] + 1) % n_nodes                                  # one node of the depth replaced on every question: 1 of 20 here, so over the 1-in-1,000 line
-    st_d, ok_d = lists_close(tail, ts, ti, ts)
-    check(not ok_d and st_d["depth_set_overlap"] == 0.95, "G-T1 fails a depth that differs by more than the tail line")
-    big = np.tile(np.arange(1000, dtype=np.int64), (4, 1))
-    bs = np.linspace(1.0, 0.5, 1000, dtype=np.float32)[None, :].repeat(4, 0)
-    one = big.copy()
-    one[0, 995:] = np.arange(5000, 5005)                                                 # five nodes of one question's last 5 replaced: mean 0.00125 of 1,000 differ
-    st_e, ok_e = lists_close(one, bs, big, bs)
-    two = big.copy()
-    two[:, 999] = 5000                                                                   # one node of 1,000 on every question: mean 0.001
-    st_f, ok_f = lists_close(two, bs, big, bs)
-    check(not ok_e and ok_f and st_e["depth_set_overlap_min"] == 0.995, "G-T1's depth line: at most one node of 1,000 on average, never more than ten on a question")
+          "G-T1 passes the same lists and a swap inside the list, and fails a different top 5")
+    D2 = np.vstack([D, D[ti[0, k - 1]][None, :]])                                # node n_nodes repeats the vector of question 0's last listed node: an exact tie at the cut
+    rows2 = lambda ids: D2[np.asarray(ids)]                                      # noqa: E731
+    f_tie = ti[:1].copy()
+    f_tie[0, -1] = n_nodes
+    st_t, ok_t = lists_close(ti[:1], ts[:1], f_tie, None, Q[:1], rows2)
+    f_far = ti[:1].copy()
+    f_far[0, -1] = int(np.argsort(-S[0])[100])                                   # a node 100 places below the cut: its score is far from it
+    st_f, ok_f = lists_close(ti[:1], ts[:1], f_far, None, Q[:1], rows2)
+    check(ok_t and st_t["differing_nodes"] == 2 and st_t["depth_difference_worst_distance_to_cut"] <= BAND and not ok_f and st_f["depth_difference_worst_distance_to_cut"] > BAND,
+          "G-T1 passes a node that differs at the cut by an exact tie and fails one that differs by a score far from the cut")
     Dsp = sp.random(50, 40, density=0.2, format="csr", random_state=2, dtype=np.float32)
     Qsp = sp.random(5, 40, density=0.3, format="csr", random_state=3, dtype=np.float32)
     dense_sc = np.asarray((Qsp @ Dsp.T).todense())
@@ -591,15 +619,22 @@ def cmd_selftest(a=None):
         def __init__(self, x):
             self.x = x
 
+        @property
+        def shape(self):
+            return self.x.shape
+
         def __getitem__(self, i):
             return self.x[i]
     orig = np.load
     try:
         np.load = lambda p, mmap_mode=None: _M(p)
         g = gather(paths, np.array([11, 0, 6, 5]), sh, 3)
+        uneven = [A[0:3], A[3:10], A[10:12]]                                     # shards of 3, 7 and 2 rows
+        g2 = doc_rows(uneven, 3)(np.array([11, 0, 6, 3, 2, 10]))
     finally:
         np.load = orig
     check(np.array_equal(g, A[[11, 0, 6, 5]]), "gather reads package rows out of fixed-size shards")
+    check(np.array_equal(g2, A[[11, 0, 6, 3, 2, 10]]), "doc_rows reads node vectors out of shards of different sizes")
     check(set(LABELS["pkg"]) == {"fit", "select"} and set(LABELS["kb"]) == {"train", "dev"} and not any(s in " ".join(LABELS["pkg"] + LABELS["kb"]) for s in ("metaqa", "prime")),
           "the labels name no set")
     print(f"SELFTEST PASS ({ok[0]} checks)")
