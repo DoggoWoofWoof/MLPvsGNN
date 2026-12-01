@@ -54,6 +54,8 @@ H1, QP, HC, H2 = 128, 32, 64, 64
 LR = {"wm": 2e-3, "wg": 1e-3}
 BATCH_Q, Q_EPOCH, EPOCHS, PATIENCE, SELECT_Q = 8, 3000, 12, 3, 48
 BETA0 = 0.5
+CK_EVERY = 25                                                           # optimizer steps between checkpoints (200 walks)
+_TEST_STOP = None                                                       # selftest only: (epoch, step) at which a run stops as if the host restarted
 ARMS = {"wm": ("true", "shuf", "fixfront"), "wg": ("true", "shuf", "noedge")}
 SEEDS = {"true": (0, 1, 2), "shuf": (0,), "fixfront": (0,), "noedge": (0,)}
 KS = D.KS
@@ -582,12 +584,29 @@ def cmd_train(a):
     log(f"{fam} {a.fold} {arm} s{a.seed}: {n_weights(net)} weights; train {names} ({sum(trn[s].size for s in names)} questions), select {list(sel)}, read {read_sets}; "
         f"module {module_sha()}; loaded in {time.time() - t0:.0f} s")
     use_e = arm != "fixfront"
-    best, best_ep, bad, hist = -1.0, -1, 0, []
     epochs, qep = int(a.epochs), int(a.qepoch)
-    for ep in range(epochs):
+    nsteps = max(qep // BATCH_Q, 1)
+    ck = out / "ckpt.pt"
+    state = {"ep": 0, "step": 0, "best": -1.0, "best_ep": -1, "bad": 0, "hist": [], "tl": [0.0, 0.0, 0.0], "cnt": [0, 0, 0], "cuts": 0, "secs": 0.0, "done": False}
+    if ck.exists():                                                         # a rerun of the same row resumes where its last checkpoint left it
+        c = torch.load(ck, weights_only=False)
+        net.load_state_dict(c["net"])
+        opt.load_state_dict(c["opt"])
+        rng.bit_generator.state = c["rng"]
+        torch.set_rng_state(c["trng"])
+        state = c["state"]
+        log(f"resumed from the checkpoint: epoch {state['ep']}, step {state['step']} of {nsteps}{' (training done)' if state['done'] else ''}")
+
+    def save_ck():
+        tmp = out / "ckpt.pt.tmp"
+        torch.save({"net": net.state_dict(), "opt": opt.state_dict(), "rng": rng.bit_generator.state, "trng": torch.get_rng_state(), "state": state}, tmp)
+        os.replace(tmp, ck)
+
+    while not state["done"]:
+        ep = state["ep"]
         beta = BETA0 ** (ep + 1)
-        tl, cnt, cuts, te = np.zeros(3), np.zeros(3), 0, time.time()
-        for _step in range(max(qep // BATCH_Q, 1)):
+        te = time.time()
+        while state["step"] < nsteps:
             batch = []
             net.eval()
             for _ in range(BATCH_Q):
@@ -597,7 +616,7 @@ def cmd_train(a):
                 gl = tr[s].golds(gi)
                 oracle = bool(rng.random() < beta)
                 _o, _ids, states, stt = rollout(net, graphs[s], tr[s].qvec[i], tr[s].dense[i], gvt[s], fam, arm, golds=gl, oracle=oracle, record=True)
-                cuts += int(stt["label_cut"])
+                state["cuts"] += int(stt["label_cut"])
                 batch.append((s, states))
             net.train()
             loss, nterm = 0.0, 0
@@ -608,35 +627,56 @@ def cmd_train(a):
                         if x is not None:
                             loss = loss + x
                             nterm += 1
-                            tl[j] += float(x.detach())
-                            cnt[j] += 1
+                            state["tl"][j] += float(x.detach())
+                            state["cnt"][j] += 1
             if nterm:
                 opt.zero_grad()
                 (loss / len(batch)).backward()
                 opt.step()
-        tl = tl / np.maximum(cnt, 1)
+            state["step"] += 1
+            if _TEST_STOP is not None and (state["ep"], state["step"]) == _TEST_STOP:
+                save_ck()
+                raise RuntimeError("selftest: stopped on purpose")
+            if state["step"] % CK_EVERY == 0:
+                state["secs"] += time.time() - te
+                te = time.time()
+                save_ck()
+        state["secs"] += time.time() - te
+        tl = np.asarray(state["tl"]) / np.maximum(np.asarray(state["cnt"]), 1)
         net.eval()
+        tsel = time.time()
         macro = float(np.mean([all_at(*read_select(net, graphs[s], sel[s], sel_idx[s], gvt[s], fam, arm), 2500) for s in sel])) if sel else float("nan")
-        hist.append({"epoch": ep, "beta": beta, "rank": float(tl[0]), "pool": float(tl[1]), "expand": float(tl[2]), "label_cuts": cuts, "select_ALL2500_macro": macro,
-                     "seconds": round(time.time() - t0), "epoch_seconds": round(time.time() - te)})
-        log(f"epoch {ep}: rank {tl[0]:.4f} pool {tl[1]:.4f} expand {tl[2]:.4f} (beta {beta:.3f}, label cuts {cuts}) select ALL@2500 {macro:.2f} ({time.time() - te:.0f} s)")
-        if not sel or macro > best:
-            best, best_ep, bad = macro, ep, 0
-            torch.save(net.state_dict(), out / "model.pt")
+        state["hist"].append({"epoch": ep, "beta": beta, "rank": float(tl[0]), "pool": float(tl[1]), "expand": float(tl[2]), "label_cuts": int(state["cuts"]),
+                              "select_ALL2500_macro": macro, "train_seconds": round(state["secs"]), "select_seconds": round(time.time() - tsel)})
+        log(f"epoch {ep}: rank {tl[0]:.4f} pool {tl[1]:.4f} expand {tl[2]:.4f} (beta {beta:.3f}, label cuts {state['cuts']}) select ALL@2500 {macro:.2f} "
+            f"({state['secs']:.0f} s training, {time.time() - tsel:.0f} s select)")
+        if not sel or macro > state["best"]:
+            state["best"], state["best_ep"], state["bad"] = macro, ep, 0
+            torch.save(net.state_dict(), out / "model.pt.tmp")
+            os.replace(out / "model.pt.tmp", out / "model.pt")
         else:
-            bad += 1
-            if bad >= PATIENCE:
-                break
+            state["bad"] += 1
+        state.update({"ep": ep + 1, "step": 0, "tl": [0.0, 0.0, 0.0], "cnt": [0, 0, 0], "cuts": 0, "secs": 0.0})
+        state["done"] = state["bad"] >= PATIENCE or state["ep"] >= epochs
+        save_ck()
     net.load_state_dict(torch.load(out / "model.pt"))
-    rec = {"family": fam, "fold": a.fold, "arm": arm, "seed": int(a.seed), "weights": n_weights(net), "best_epoch": best_ep, "select_ALL2500_macro": best, "history": hist,
-           "module": module_sha(), "train_sets": names, "read_sets": read_sets, "doc": DOC, "constants": {"N0": N0, "ROUNDS": ROUNDS, "KMAX": KMAX, "EBUD": EBUD, "BR": BR, "BE": BE}}
+    rec = {"family": fam, "fold": a.fold, "arm": arm, "seed": int(a.seed), "weights": n_weights(net), "best_epoch": state["best_ep"], "select_ALL2500_macro": state["best"],
+           "history": state["hist"], "module": module_sha(), "train_sets": names, "read_sets": read_sets, "doc": DOC,
+           "constants": {"N0": N0, "ROUNDS": ROUNDS, "KMAX": KMAX, "EBUD": EBUD, "BR": BR, "BE": BE}}
     for s in read_sets:
         qs = QSet(s, "eval")
-        hits, extra = read_qset(net, graphs[s], qs, gvt[s], fam, arm, a.read_limit)
-        n = hits.shape[0]
-        ng = qs.ng[:n]
-        np.savez(out / f"read_{s}.npz", qid=qs.qid[:n], hits=hits, ng=ng, extra=extra, u7n=(qs.pool_u7n[:n].astype(np.int64) >= ng).astype(np.float64),
-                 dense1000=(extra[:, 3] >= ng).astype(np.float64))
+        rp = out / f"read_{s}.npz"
+        if rp.exists():                                                     # read before a restart: kept (written whole or not at all)
+            with np.load(rp) as z:
+                hits, ng, extra = z["hits"], z["ng"], z["extra"]
+            n = hits.shape[0]
+        else:
+            hits, extra = read_qset(net, graphs[s], qs, gvt[s], fam, arm, a.read_limit)
+            n = hits.shape[0]
+            ng = qs.ng[:n]
+            np.savez(out / f"read_{s}.tmp.npz", qid=qs.qid[:n], hits=hits, ng=ng, extra=extra, u7n=(qs.pool_u7n[:n].astype(np.int64) >= ng).astype(np.float64),
+                     dense1000=(extra[:, 3] >= ng).astype(np.float64))
+            os.replace(out / f"read_{s}.tmp.npz", rp)
         rec[s] = {"questions": n, "ALL2500": all_at(hits, ng, 2500), "ALL5000": all_at(hits, ng, 5000), "ALL10000": all_at(hits, ng, 10000),
                   "u7n": float((qs.pool_u7n[:n] >= ng).mean() * 100), "dense1000": float((extra[:, 3] >= ng).mean() * 100),
                   "seconds_per_question": float(extra[:, 5].mean()), "P_mean": float(extra[:, 0].mean())}
@@ -852,6 +892,10 @@ def _toy(root):
     return V
 
 
+def rjson_ck(od):
+    return torch.load(Path(od) / "ckpt.pt", weights_only=False)
+
+
 def cmd_selftest(a=None):
     import shutil
     import tempfile
@@ -952,6 +996,37 @@ def cmd_selftest(a=None):
         F = report_family("wm", "in")
         check(abs(F["macro"]["true_vs_u7n"]["diff"] - 45.0) < 1e-9 and F["sets"]["squad"]["room"] is False and F["carry"]["carries"] is True, f"report {F['carry']}")
         check(F["sets"]["metaqa"]["shuf_vs_true"]["call"] == "BELOW" and abs(F["macro"]["true_ALL2500"] - 100.0) < 1e-9, "report: the control's call")
+        # training end to end on the toy, and a run stopped mid-epoch then resumed ends with the same weights as one never stopped
+        global _TEST_STOP, CK_EVERY
+        sets0, gv0, ck0 = D.SETS, D.graph_vectors, CK_EVERY
+        try:
+            D.SETS, CK_EVERY = ("toy",), 1
+            D.graph_vectors = lambda ts, root=None: {"toy": np.zeros(D.DG, dtype=np.float32)}
+
+            def run(od, stop_at=None):
+                global _TEST_STOP
+                _TEST_STOP = stop_at
+                ns = argparse.Namespace(family="wg", arm="true", seed=0, fold="in", threads=1, epochs=2, qepoch=24, sets="", read_limit=None, out=str(od))
+                try:
+                    cmd_train(ns)
+                    return True
+                except RuntimeError:
+                    return False
+                finally:
+                    _TEST_STOP = None
+
+            check(run(tmp / "runA"), "an unbroken training run")
+            ra = rjson(tmp / "runA" / "record.json")
+            check(len(ra["history"]) == 2 and ra["toy"]["questions"] == 2 and (tmp / "runA" / "read_toy.npz").exists(), f"the record {ra.get('history')}")
+            check(not run(tmp / "runB", (1, 2)), "the stop on purpose")
+            check(rjson_ck(tmp / "runB")["state"]["step"] == 2 and not (tmp / "runB" / "record.json").exists(), "a checkpoint at the stop")
+            check(run(tmp / "runB"), "the resumed run")
+            sa, sb = torch.load(tmp / "runA" / "model.pt"), torch.load(tmp / "runB" / "model.pt")
+            check(all(torch.equal(sa[k], sb[k]) for k in sa), "resumed weights equal the unbroken run's")
+            ca, cb = rjson_ck(tmp / "runA"), rjson_ck(tmp / "runB")
+            check(all(torch.equal(ca["net"][k], cb["net"][k]) for k in ca["net"]) and ca["state"]["hist"][1]["rank"] == cb["state"]["hist"][1]["rank"], "the last epochs agree")
+        finally:
+            D.SETS, D.graph_vectors, CK_EVERY = sets0, gv0, ck0
     finally:
         OUT, N0, ROUNDS, KMAX, EBUD, BR, BE = saved
         shutil.rmtree(tmp, ignore_errors=True)

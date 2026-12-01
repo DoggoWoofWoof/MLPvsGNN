@@ -86,6 +86,8 @@ The calls are LRN1's (its section 3.5): the unit is the question; for each set a
 
 Modules: `zlrn2p.py` (sha 42922f3741a29e45, self-test PASS 5 checks), `zlrn2w.py` (sha 7169c6a35d62e7cf, self-test PASS 33 checks on a toy graph: the frontier's two budgets, expansion, labels, keep by r then e, the oracle's forced keep, compaction, both families' rollouts and gradients, the weight counts, the reads and the report's carry).
 
+**Checkpoints (added 1 Dec 2026 18:00 IST, before any row; the method is unchanged).** A row saves its model, optimizer, random states and place every 25 steps (200 walks) and after each epoch, and writes each set's read file whole; rerun under the same command it resumes there and keeps the reads it finished. `zlrn2w.py` sha 112abb3c6980dfab, self-test PASS 40 checks (the 33 above; training end to end on the toy; a run stopped in its second epoch and resumed ends with weights equal to an unbroken run's).
+
 ## 9. The trial probe (not a record)
 
 `outputs/lrn2_trial/probe_hops.py`, 32 questions of development chunk 0 per set, nothing trained: the shortest distance over the S+R stores from the dense top 1,000 to each gold.
