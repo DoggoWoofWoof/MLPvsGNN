@@ -56,7 +56,17 @@ BATCH_Q, Q_EPOCH, EPOCHS, PATIENCE, SELECT_Q = 8, 3000, 12, 3, 48
 BETA0 = 0.5
 CK_EVERY = 25                                                           # optimizer steps between checkpoints (200 walks)
 _TEST_STOP = None                                                       # selftest only: (epoch, step) at which a run stops as if the host restarted
-ARMS = {"wm": ("true", "shuf", "fixfront"), "wg": ("true", "shuf", "noedge")}
+DEV = torch.device("cpu")                                               # where the model and its tensors live (--device); the walk itself is numpy on the CPU either way
+
+
+def set_device(name):
+    global DEV
+    if name == "cuda" and not torch.cuda.is_available():
+        stop("--device cuda but torch sees no card")
+    DEV = torch.device(name)
+
+
+ARMS ={"wm": ("true", "shuf", "fixfront"), "wg": ("true", "shuf", "noedge")}
 SEEDS = {"true": (0, 1, 2), "shuf": (0,), "fixfront": (0,), "noedge": (0,)}
 KS = D.KS
 LOG1001 = float(np.log(1001.0))
@@ -417,11 +427,11 @@ class WNet(nn.Module):
             c_row = c.expand(X.shape[0], -1)
             if src.numel():
                 s, t = torch.cat([src, dst]), torch.cat([dst, src])
-                z, o = torch.zeros(ef.shape[0], 1), torch.ones(ef.shape[0], 1)
+                z, o = torch.zeros(ef.shape[0], 1, device=ef.device), torch.ones(ef.shape[0], 1, device=ef.device)
                 e2 = torch.cat([torch.cat([ef, z], dim=1), torch.cat([ef, o], dim=1)], dim=0)
             else:
-                s = t = torch.zeros(0, dtype=torch.long)
-                e2 = torch.zeros(0, E.DE + 1)
+                s = t = torch.zeros(0, dtype=torch.long, device=X.device)
+                e2 = torch.zeros(0, E.DE + 1, device=X.device)
             for L in self.layers:
                 h = L(h, c_row, s, t, e2)
         out = self.o(torch.relu(self.h2(h)))
@@ -433,8 +443,7 @@ def n_weights(net):
 
 
 def run_net(net, st, gvec):
-    return net(torch.from_numpy(st["X"]), torch.from_numpy(st["qv"]), torch.from_numpy(st["qn"]), gvec,
-               torch.from_numpy(st["es"]), torch.from_numpy(st["ed"]), torch.from_numpy(st["ef"]))
+    return net(*(torch.from_numpy(st[k]).to(DEV) for k in ("X", "qv", "qn")), gvec, *(torch.from_numpy(st[k]).to(DEV) for k in ("es", "ed", "ef")))
 
 
 # ── a rollout: the walk of one question under the current model ──────────────
@@ -455,7 +464,7 @@ def rollout(net, g, qv, dense, gvec, family, arm, golds=None, oracle=False, reco
               "ef": W.ef if edges else np.zeros((0, E.DE), np.float32)}
         with torch.no_grad():
             r, e = run_net(net, st, gvec)
-        r, e = r.numpy(), e.numpy()
+        r, e = r.cpu().numpy(), e.cpu().numpy()
         front_score = e if learned_front else W.cos
         forced = None
         if t > 0 and oracle:
@@ -488,7 +497,7 @@ def rollout(net, g, qv, dense, gvec, family, arm, golds=None, oracle=False, reco
 def state_loss(net, st, gvec, use_e):
     """(rank, pool, expand) of one recorded state; None for a term without a positive."""
     r, e = run_net(net, st, gvec)
-    y = torch.from_numpy(st["y"].astype(np.float32))
+    y = torch.from_numpy(st["y"].astype(np.float32)).to(DEV)
     out = [None, None, None]
     if st["y"].any():
         rk, pl = M.question_loss(r, y, torch.ones_like(y))
@@ -497,9 +506,9 @@ def state_loss(net, st, gvec, use_e):
         me = st["me"]
         pos = st["ye"] & me
         if pos.any():
-            ee = e[torch.from_numpy(me)]
+            ee = e[torch.from_numpy(me).to(DEV)]
             lse = torch.logsumexp(ee, dim=0)
-            out[2] = -(e[torch.from_numpy(pos)] - lse).mean()
+            out[2] = -(e[torch.from_numpy(pos).to(DEV)] - lse).mean()
     return out
 
 
@@ -575,6 +584,7 @@ def all_at(hits, ng, k):
 
 
 def cmd_train(a):
+    set_device(getattr(a, "device", "cpu"))
     torch.set_num_threads(int(a.threads))
     torch.manual_seed(int(a.seed))
     rng = np.random.default_rng([int(a.seed), SALT])
@@ -588,7 +598,7 @@ def cmd_train(a):
         train_sets = [s for s in train_sets if s in keep]
         read_sets = [s for s in read_sets if s in keep]
     gv = D.graph_vectors(train_sets if len(train_sets) > 1 else D.SETS)
-    gvt = {s: torch.from_numpy(gv[s]) for s in D.SETS}
+    gvt = {s: torch.from_numpy(gv[s]).to(DEV) for s in D.SETS}
     out = Path(a.out) if a.out else OUT / fam / a.fold / f"{arm}_s{a.seed}"
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
@@ -599,9 +609,9 @@ def cmd_train(a):
     trn = {s: trainable(q) for s, q in tr.items()}
     names = [s for s in train_sets if trn[s].size]
     perm = {s: shuffled_golds(tr[s], a.seed) for s in names} if arm == "shuf" else None
-    net = WNet(2 if fam == "wg" else 0)
+    net = WNet(2 if fam == "wg" else 0).to(DEV)
     opt = torch.optim.Adam(net.parameters(), lr=LR[fam])
-    log(f"{fam} {a.fold} {arm} s{a.seed}: {n_weights(net)} weights; train {names} ({sum(trn[s].size for s in names)} questions), select {list(sel)}, read {read_sets}; "
+    log(f"{fam} {a.fold} {arm} s{a.seed} on {DEV}: {n_weights(net)} weights; train {names} ({sum(trn[s].size for s in names)} questions), select {list(sel)}, read {read_sets}; "
         f"module {module_sha()}; loaded in {time.time() - t0:.0f} s")
     use_e = arm != "fixfront"
     epochs, qep = int(a.epochs), int(a.qepoch)
@@ -609,7 +619,7 @@ def cmd_train(a):
     ck = out / "ckpt.pt"
     state = {"ep": 0, "step": 0, "best": -1.0, "best_ep": -1, "bad": 0, "hist": [], "tl": [0.0, 0.0, 0.0], "cnt": [0, 0, 0], "cuts": 0, "secs": 0.0, "done": False}
     if ck.exists():                                                         # a rerun of the same row resumes where its last checkpoint left it
-        c = torch.load(ck, weights_only=False)
+        c = torch.load(ck, map_location="cpu", weights_only=False)          # a row saved on the card resumes on the CPU and back
         net.load_state_dict(c["net"])
         opt.load_state_dict(c["opt"])
         rng.bit_generator.state = c["rng"]
@@ -656,19 +666,19 @@ def cmd_train(a):
         tsel = time.time()
         macro = float(np.mean([all_at(*read_select(net, graphs[s], sel[s], sel_idx[s], gvt[s], fam, arm), 2500) for s in sel])) if sel else float("nan")
         state["hist"].append({"epoch": ep, "beta": beta, "rank": float(tl[0]), "pool": float(tl[1]), "expand": float(tl[2]), "label_cuts": int(state["cuts"]),
-                              "select_ALL2500_macro": macro, "train_seconds": round(state["secs"]), "select_seconds": round(time.time() - tsel)})
+                              "select_ALL2500_macro": macro, "train_seconds": round(state["secs"]), "select_seconds": round(time.time() - tsel), "device": str(DEV)})
         log(f"epoch {ep}: rank {tl[0]:.4f} pool {tl[1]:.4f} expand {tl[2]:.4f} (beta {beta:.3f}, label cuts {state['cuts']}) select ALL@2500 {macro:.2f} "
             f"({state['secs']:.0f} s training, {time.time() - tsel:.0f} s select)")
         if not sel or macro > state["best"]:
             state["best"], state["best_ep"], state["bad"] = macro, ep, 0
-            torch.save(net.state_dict(), out / "model.pt.tmp")
+            torch.save({k: v.detach().cpu() for k, v in net.state_dict().items()}, out / "model.pt.tmp")
             os.replace(out / "model.pt.tmp", out / "model.pt")
         else:
             state["bad"] += 1
         state.update({"ep": ep + 1, "step": 0, "tl": [0.0, 0.0, 0.0], "cnt": [0, 0, 0], "cuts": 0, "secs": 0.0})
         state["done"] = state["bad"] >= PATIENCE or state["ep"] >= epochs
         save_ck()
-    net.load_state_dict(torch.load(out / "model.pt"))
+    net.load_state_dict(torch.load(out / "model.pt", map_location="cpu"))
     rec = {"family": fam, "fold": a.fold, "arm": arm, "seed": int(a.seed), "weights": n_weights(net), "best_epoch": state["best_ep"], "select_ALL2500_macro": state["best"],
            "history": state["hist"], "module": module_sha(), "train_sets": names, "read_sets": read_sets, "doc": DOC,
            "constants": {"N0": N0, "ROUNDS": ROUNDS, "KMAX": KMAX, "EBUD": EBUD, "BR": BR, "BE": BE}}
@@ -707,12 +717,13 @@ def read_select(net, g, qs, idx, gvec, family, arm):
 
 def cmd_time(a):
     """Seconds per question of an untrained walk and of one recorded training rollout on a set's training questions (a trial for the page's budget; writes nothing)."""
+    set_device(getattr(a, "device", "cpu"))
     torch.set_num_threads(int(a.threads))
     torch.manual_seed(0)
     g = Graph(a.set)
     qs = QSet(a.set, "train")
-    gv = torch.from_numpy(D.graph_vectors(D.SETS)[a.set])
-    net = WNet(2 if a.family == "wg" else 0)
+    gv = torch.from_numpy(D.graph_vectors(D.SETS)[a.set]).to(DEV)
+    net = WNet(2 if a.family == "wg" else 0).to(DEV)
     idx = trainable(qs)[: int(a.n)]
     rows = []
     for i in idx:
@@ -902,7 +913,7 @@ def _toy(root):
 
 
 def rjson_ck(od):
-    return torch.load(Path(od) / "ckpt.pt", weights_only=False)
+    return torch.load(Path(od) / "ckpt.pt", map_location="cpu", weights_only=False)
 
 
 def cmd_selftest(a=None):
@@ -998,6 +1009,27 @@ def cmd_selftest(a=None):
             same = all((a1 is None and p.grad is None) or (a1 is not None and p.grad is not None and torch.allclose(a1, p.grad, rtol=1e-5, atol=1e-7))
                        for a1, p in zip(g1, net.parameters()))
             check(nt > 0 and same and any(a1 is not None and bool(a1.abs().sum() > 0) for a1 in g1), f"{fam}: state-by-state gradients equal the whole batch's")
+        if torch.cuda.is_available():                                       # on a host with a card: one rollout's losses and gradients on the card equal the CPU's
+            import copy
+            for fam, layers in (("wm", 0), ("wg", 2)):
+                net = WNet(layers)
+                sts = rollout(net, g, qs.qvec[0], qs.dense[0], gv, fam, "true", golds=qs.golds(0), oracle=True, record=True)[2]
+                lc = [float(x) for st in sts for x in state_loss(net, st, gv, st["t"] < ROUNDS) if x is not None]
+                net.zero_grad()
+                sum(x for st in sts for x in state_loss(net, st, gv, st["t"] < ROUNDS) if x is not None).backward()
+                gc = [p.grad.clone() for p in net.parameters() if p.grad is not None]
+                try:
+                    set_device("cuda")
+                    netg = copy.deepcopy(net).to(DEV)
+                    netg.zero_grad()
+                    gvg = gv.to(DEV)
+                    lg = [float(x) for st in sts for x in state_loss(netg, st, gvg, st["t"] < ROUNDS) if x is not None]
+                    sum(x for st in sts for x in state_loss(netg, st, gvg, st["t"] < ROUNDS) if x is not None).backward()
+                    gg = [p.grad.cpu() for p in netg.parameters() if p.grad is not None]
+                finally:
+                    set_device("cpu")
+                check(np.allclose(lc, lg, rtol=1e-4, atol=1e-5) and len(gc) == len(gg) and all(torch.allclose(x, y, rtol=1e-3, atol=1e-5) for x, y in zip(gc, gg)),
+                      f"{fam}: the card's losses and gradients equal the CPU's")
         h = hits_of(np.asarray([7, 20, 3, 25]), np.asarray([20, 25]))
         check(h.tolist() == [2, 2, 2, 2, 2], f"hits {h.tolist()}")
         h2 = hits_of(np.asarray([7, 3]), np.asarray([20]))
@@ -1073,11 +1105,13 @@ def main(argv=None):
     p.add_argument("--sets", default="")
     p.add_argument("--read-limit", type=int, default=None)
     p.add_argument("--out", default="")
+    p.add_argument("--device", default="cpu", choices=("cpu", "cuda"))
     p = sub.add_parser("time")
     p.add_argument("--family", default="wm", choices=("wm", "wg"))
     p.add_argument("--set", required=True)
     p.add_argument("--n", type=int, default=16)
     p.add_argument("--threads", type=int, default=4)
+    p.add_argument("--device", default="cpu", choices=("cpu", "cuda"))
     p = sub.add_parser("report")
     p.add_argument("--fold", default="in")
     a = ap.parse_args(argv)
