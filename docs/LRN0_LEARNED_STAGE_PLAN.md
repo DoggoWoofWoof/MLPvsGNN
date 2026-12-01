@@ -8,8 +8,9 @@ This is a plan, not a declaration. Nothing runs from this page; each stage below
 
 **The parameter-free line, as filed.** One fixed configuration, no switch:
 - **Development:** `u7n`, macro ALL 94.87, with seven sets at 0.95 (UNI13).
-- **Held-out:** `u7`, 93.50 (UNI10 Amendment 1). `u7n`'s held-out run (UNI13 Amendment 2) and UNI14 are still running.
-- **Held-out, below 0.95 under `u7`:** MetaQA 92.7, WebQSP 91.7, Prime 89.2, MuSiQue 86.3, Amazon 82.9.
+- **Held-out:** `u7n` reads 94.43 (UNI13 Amendment 2, 88831f2f; `u7` reads 93.50, UNI10 Amendment 1). On the whole split `u7n` reads 94.56 with six sets at 0.95.
+- **Held-out, below 0.95 under `u7n`:** WebQSP 94.0, Prime 93.3, MuSiQue 86.3, Amazon 82.2. The distance to the target is 0.57 points of macro.
+- **UNI14 (585d0d9b)** changed nothing: a better fed-back list E leaves the pool where it was, so `u7n` stays the reference.
 
 **What EXH1 closed:**
 - **Choosing among the 65 recorded configurations per set,** by graph kind, cluster, nearest graph or feature threshold. Its ceiling is +0.83 over `u7n`, and left one graph out no rule carries (the best is +0.62).
@@ -159,7 +160,7 @@ These values come from outputs/exh1/taxonomy.json. It stores the type count as l
 
 - **L0, measure (no training; host CPU).**
   - **(a) EXH1 Part D, the census under `u7n`.**
-    - For every missed gold: its rank in each of the 13 lists (A, B, C, D, Br, Dr, Bn, Dn, Bnq, Dnq, E and UNI14's Ef, En), each as built and cut at 5,000.
+    - For every missed gold: its rank in each of the 11 lists of UNI10 and UNI13 (A, B, C, D, Br, Dr, Bn, Dn, Bnq, Dnq, E), each as built and cut at 5,000. UNI14's Ef and En are read too only if L0's measured seconds allow: they moved the pool by one question at most and cost the most per chunk, but a learned model may still find them useful as inputs.
     - Its LNK1 walk class under `u7n`'s pool. LNK1 hard-codes `r4d`'s pool, and a class depends on the pool through the walk from the golds inside it. L0 therefore imports `zlnk1`'s `Walker` and `classify` and does not edit `zlnk1`.
     - Whether the fused union of the lists holds it within 2,500, 5,000, 10,000 or 20,000 nodes.
     - On the five one-type sets `u7n` is `u7` (UNI13 `SAME_AS`), and the relation lists are the plain ones.
@@ -195,15 +196,14 @@ These values come from outputs/exh1/taxonomy.json. It stores the type count as l
 - The encoder: e3v.
 - One model per family.
 - Link work continues beside the stage.
-- The parameter-free reference stays `u7n`, or UNI14's choice if it carries.
+- The parameter-free reference stays `u7n` (UNI14 did not change it).
 
 ## 8. The order of work (the user, 1 Dec)
 
 - **The order.**
-  1. File UNI14 and `u7n`'s held-out read.
-  2. Wait until no row runs.
-  3. Restart the host.
-  4. Declare and run L0.
-  5. Declare L1.
+  1. File UNI14 and `u7n`'s held-out read. **Done 1 Dec** (585d0d9b, 88831f2f); no row of the parameter-free line is left.
+  2. Restart the host.
+  3. Declare and run L0.
+  4. Declare L1.
 - **The families run side by side.** The GNN family (the user's stated priority, 31 Oct) trains on the GPU when the card is free; the MLP family trains on the CPU beside it. If the card is held, the MLP family goes first.
 - **The stress fold {MetaQA, WebQSP}** is read beside the left-one-graph-out reads.
