@@ -196,3 +196,25 @@ On those questions the walker's r is better than it is on the questions the rank
 Node vectors are not added here: on the bench (300 training questions a set), the walker's numbers + set numbers + r + each node's e3v vector through a learned 64-wide projection times the question's read development macro ALL@2500 95.71 to 95.94, R@20 76.92 to 78.22, MRR 65.80 to 65.91, against 96.13 / 78.06 / 65.19 without them: higher at the very top (Prime Hit@1 17.3 to 21.7) and no gain in the pool.
 
 Self-test PASS 25 checks (adds: the gold-sharing groups on a hand case; the pick takes whole groups, is disjoint from the fit and fixed; a set of one group has no pick questions). `zlrn2r.py` sha c0c201bfe2d058ef on `zlrn2w.py` 777e33b61f5a883b and `zlrn2v.py` a7f5d795808d9065.
+
+### 11.3 Result: version 3 CARRIES on fold `in` (filed 2 Dec 2026 06:08 IST)
+
+Rows, all under `zlrn2r.py` c0c201bfe2d058ef, walker `outputs/lrn2/wg/in/true_s0` (version 1's wg true s0) under version 2's frontier and WALK3 (11.1): `lrn2r-wg-in-true-s0` (picked epoch 6), `-s1`, `-s2`, `lrn2r-wg-in-shuf-s0`. Report `zlrn2r.py report --walker outputs/lrn2/wg/in/true_s0` wrote `outputs/lrn2/v3/wg-in-true_s0/report_in.json`. Development chunks, 3,825 questions; a question's flag is the mean over the three `true` seeds.
+
+| set | `u7n` ALL@2500 | `true` ALL@2500 | `true` - `u7n` | `shuf` - `true` | ALL@10000 | PR@5 | PR@20 | against LRN1 MLP / GNN of record |
+|---|---:|---:|---|---|---:|---:|---:|---|
+| 2Wiki | 97.66 | 97.66 | +0.00 [-1.04, +1.04] LEVEL | -92.19 BELOW | 98.18 | 80.10 | 93.88 | LEVEL / LEVEL |
+| HotpotQA | 98.96 | 99.65 | +0.69 [-0.09, +1.65] LEVEL | -60.07 BELOW | 99.74 | 86.85 | 94.01 | LEVEL / LEVEL |
+| MetaQA | 95.57 | 96.09 | +0.52 [-1.56, +2.60] LEVEL | -48.96 BELOW | 96.35 | 67.64 | 82.62 | -2.00 LEVEL / +8.07 ABOVE |
+| MultiHop-RAG | 100.00 | 100.00 | +0.00 LEVEL (no room) | +0.00 LEVEL | 100.00 | 60.30 | 93.14 | LEVEL / LEVEL |
+| MuSiQue | 83.07 | 87.50 | +4.43 [+2.08, +6.86] ABOVE | -87.50 BELOW | 91.93 | 45.33 | 63.23 | LEVEL / LEVEL |
+| SQuAD | 99.48 | 99.91 | +0.43 [-0.17, +1.30] LEVEL (no room) | -9.55 BELOW | 100.00 | 81.86 | 90.36 | LEVEL / LEVEL |
+| WebQSP | 97.40 | 96.79 | -0.61 [-2.08, +0.78] LEVEL | -55.12 BELOW | 96.88 | 63.46 | 82.59 | LEVEL / LEVEL |
+| Prime | 94.58 | 95.84 | +1.26 [-0.81, +3.25] LEVEL | -74.98 BELOW | 97.11 | 41.46 | 63.84 | LEVEL / LEVEL |
+| MAG | 96.35 | 97.74 | +1.39 [-0.09, +3.04] LEVEL | -95.66 BELOW | 98.44 | 57.00 | 79.43 | LEVEL / LEVEL |
+| Amazon | 85.68 | 92.53 | +6.86 [+4.25, +9.64] ABOVE | -92.27 BELOW | 95.57 | 37.43 | 58.26 | LEVEL / LEVEL |
+| **macro** | **94.87** | **96.37** | **+1.50 [+0.95, +2.02] LEVEL** | -61.63 BELOW | 97.42 | 62.14 | 80.14 | |
+
+Seeds (macro ALL@2500): s0 96.26, s1 96.47, s2 96.39; `shuf` s0 34.74. **Carry (6.3): (a) macro +1.50 >= +1.0 yes; (b) lowest set WebQSP -0.61, none below -1.0, yes; (c) `shuf` BELOW `true` on all eight sets with room, yes (no room: MultiHop-RAG, SQuAD). Version 3 CARRIES on fold `in`.** The macro's own call is LEVEL (its lower end +0.95 is under +1.0): the carry asks for the point difference, and that is what is filed.
+
+What this does and does not show. WALK3 was chosen on these same development-chunk questions (11.1, coverage only, no ranker fitted under it); the 3 seeds share one walker and one set of dumps, so the seed spread (0.21) is the ranker's alone. Held-out chunks and whole splits are not read (6.3); a read there is the next record for this version. The ranker is level with LRN1's MLP and GNN of record on nine of ten sets (ABOVE the GNN on MetaQA). Its top of the order is weak against published systems: PR@5 Prime 41.5, Amazon 37.4, MuSiQue 45.3 (see `outputs/lrn2_trial/board.py` for the absolute-best published numbers). Nothing is adopted beyond this filing; the next versions are trials until declared.
