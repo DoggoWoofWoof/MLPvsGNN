@@ -218,3 +218,85 @@ Rows, all under `zlrn2r.py` c0c201bfe2d058ef, walker `outputs/lrn2/wg/in/true_s0
 Seeds (macro ALL@2500): s0 96.26, s1 96.47, s2 96.39; `shuf` s0 34.74. **Carry (6.3): (a) macro +1.50 >= +1.0 yes; (b) lowest set WebQSP -0.61, none below -1.0, yes; (c) `shuf` BELOW `true` on all eight sets with room, yes (no room: MultiHop-RAG, SQuAD). Version 3 CARRIES on fold `in`.** The macro's own call is LEVEL (its lower end +0.95 is under +1.0): the carry asks for the point difference, and that is what is filed.
 
 What this does and does not show. WALK3 was chosen on these same development-chunk questions (11.1, coverage only, no ranker fitted under it); the 3 seeds share one walker and one set of dumps, so the seed spread (0.21) is the ranker's alone. Held-out chunks and whole splits are not read (6.3); a read there is the next record for this version. The ranker is level with LRN1's MLP and GNN of record on nine of ten sets (ABOVE the GNN on MetaQA). Its top of the order is weak against published systems: PR@5 Prime 41.5, Amazon 37.4, MuSiQue 45.3 (see `outputs/lrn2_trial/board.py` for the absolute-best published numbers). Nothing is adopted beyond this filing; the next versions are trials until declared.
+
+## 12. Clean packs: S and R only, e3v only (declared 3 Dec 2026 20:30 IST, before any clean-pack row)
+
+**Why.** An audit on 3 Dec found that the packs of sections 2 to 11 were not on one rule. On the six CRAG sets the `ner` store (s1) is the package's spaCy store (MuSiQue's 800,278 and SQuAD's 156,130 pairs equal pair for pair; the other four equal in count). MuSiQue's and SQuAD's `structural` store is the package's title mentions. No pack of the six holds W2_S, and `knn` (s0) is empty everywhere. Only Prime, MAG, Amazon and MultiHop-RAG carried the rule links (F0T, W2_S). The user, 3 Dec: every set on the e3v fusion and nothing else; links = S and R as declared (R = the rules' W2_S and F0T; S = the dataset's own edges); no spaCy; no dedup; no K. Every model of sections 2 to 11 (walkers, rankers, stage 2) learned on the old packs and is retrained here.
+
+**The packs** (module `outputs/mp_unified/zlrn2c.py`, written to `outputs/lrn2c/g/<set>/` and `outputs/lrn2c/q/<set>/` in `zlrn2p`'s format, read by `zlrn2w` with `LRN2_OUT` set to `outputs/lrn2c`). Three stores, each one rule's pairs, both directions stored, no self pair. A pair made by two rules sits in both stores, and the store is the label the walker reads (its one-hot edge numbers):
+
+| store | rule | source |
+|---|---|---|
+| s0 `R.mention` | W2_S, with the cap below | U2b's on the passage sets, ABL-U's on MetaQA and WebQSP, STK2's on STaRK, MHR1's on MultiHop-RAG |
+| s1 `R.names` | F0T, df [2, 25] (U2r's CN_all and the title runs) | `outputs/ul1/<d>/f0t.npz` + `outputs/u2r/<d>/names.npz` on the six; STK2's and MHR1's `F0T.npz` |
+| s2 `S` | the dataset's own edges, typed where they carry two or more relations (relation names as e3v vectors, `outputs/uni13/<s>/relvec.npy`) | the package's structural edges on 2Wiki, HotpotQA, MetaQA, WebQSP (GRAPH_MANIFEST) and STaRK (equal to STK2's `S.npz`); empty on MuSiQue, SQuAD and MultiHop-RAG |
+
+*The mention cap* (one rule on all ten): R.mention keeps a W2_S pair when the smaller W2_S degree of its two ends is at most 1,000, so only hub-to-hub pairs are dropped. Why: the user (3 Dec) wants links that reach golds and stay small and fast. WebQSP's W2_S holds 500,445,467 pairs (8.5 GB in the pack), and the dense top 128's rows hold a median of 55,642 entries against 1,947 without it. The trial measurement (`outputs/lrn2_trial/lk/report.md`, not a record; missed golds one link from carried stage 2's top 5 and top 10) keeps 33,807,891 of WebQSP's pairs (6.8%) at -1.09 / -1.21 points of reach against the full W2_S. It keeps 99.2 to 100% of the pairs on the other measured sets, within 0.42 points everywhere (2Wiki's row was still running at the declaration). The closest alternative kept every set within 1 point, but at 116,667,380 WebQSP pairs (3.5 times as many): a node's 1,000 rarest W2_S neighbours.
+
+*Gates* (G-C0, in each `graph.json`): every store is symmetric with no self entry; W2_S, F0T and S equal their rule records in pairs (2Wiki 71,483,746 / 39,863,302 / 28,208,857; HotpotQA 32,159,229 / 24,450,229 / 15,095,287; MuSiQue 2,343,920 / 973,013 / 0; SQuAD 878,200 / 176,454 / 0; MetaQA 245,144 / 12,605 / 124,669; WebQSP 500,445,467 / 997,211 / 5,882,501; MultiHop-RAG 2 / 25,080 / 0); the node vectors are e3v manifests of the set's node count; the row table is recomputed on the three stores. The question packs are copied with their sha256, and on 32 questions of each kind the stored dense cosines equal the e3v node vectors' cosines within 2.5e-4, in order.
+
+*Reach, before the cap* (`outputs/lrn2_trial/probe_clean.py`, trial; the eval questions' golds outside the dense top 1,000, within 1 hop of it): 2Wiki 96.8% old to 98.4% clean, MuSiQue 74.7 to 83.3, MetaQA 54.8 to 56.6 (2 hops 93.1 to 97.7), WebQSP 78.5 to 83.2. HotpotQA, SQuAD, Prime, MAG and Amazon are equal. The median entries of the dense top 128's rows rise by 1.0 to 2.8 times on the nine sets other than WebQSP.
+
+*Reach, after the cap* (the same probe on the built packs, 3 Dec 20:53; WebQSP, 2Wiki and MuSiQue, the sets the cap touches):
+- WebQSP's missed golds within 1 / 2 / 3 hops: 82.9 / 99.1 / 99.6%. The old pack reached 78.5 / 97.0 / 99.3% and the uncapped clean pack 83.2 / 95.5 / 95.6%. Without the cap, the hub rows exceed the search budget, so 103 golds were cut against 9 now.
+- The share of all WebQSP golds within 3 hops is 99.68% (old 99.43%).
+- The median entries of the dense top 128's rows are 8,348 (uncapped 55,642, old 1,947).
+- 2Wiki and MuSiQue are unchanged by the cap.
+- So the clean packs reach at least as many golds as the old ones on all ten sets.
+
+**Rows** (module sha recorded in each row's record):
+- *Packs:* `lrn2c-pack2-<set>` (`zlrn2c.py pack --set <set> --host`) and `lrn2c-q-<set>` (`zlrn2c.py q --set <set>`).
+- *Walkers:* version 2's training (`zlrn2v.py train`, section 10) on the clean packs from scratch, without `--init`, because version 1's weights learned store meanings these packs no longer have. `lrn2c-wg-in-true-s0` runs on the card; `lrn2c-wm-in-true-s0` runs on the CPU (4 threads). Both write under `outputs/lrn2c/v2/`.
+- *Ranker:* version 3 (section 11 with amendments 11.1 and 11.2) on the clean wg walker: dumps, `true` s0 to s2 and `shuf` s0.
+- *Stage 2* (the trial `tm_stage` line) follows on the clean ranker.
+
+**The bar.** The filed version 3 (macro ALL@2500 96.37) and `u7n` (94.87) on the same development chunks, with the carry of 6.3. The old line was retired by the user's ruling whatever these rows read, and its numbers are reported beside the clean line's.
+
+### 12.1 Result: version 3 on the clean packs CARRIES on fold `in` (filed 4 Dec 2026 04:58 IST)
+
+**The walker.** `lrn2c-wg-in-true-s0` (`zlrn2v.py` a7f5d795808d9065 on `zlrn2w.py` 777e33b61f5a883b, packs `zlrn2c.py` b7ecae01c1c25fc2) picked epoch 4 at select ALL@2500 95.57 (epochs 0 to 7: 92.88, 93.14, 92.19, 94.44, 95.57, 93.92, 95.40, 94.27). The old pack's best was 93.52.
+
+**The ranker rows.** All run under `zlrn2r.py` c0c201bfe2d058ef (the filed version 3's code, unchanged) on that walker under WALK3 (11.1).
+- `lrn2c-v3-true-s0` ran the ten dumps, then `true` s0 (picked epoch 2).
+- `lrn2c-v3-seeds` ran `true` s1 and s2 (both picked epoch 5) and `shuf` s0.
+- `zlrn2r.py report --walker outputs/lrn2c/v2/wg/in/true_s0` wrote `outputs/lrn2c/v3/v2-wg-in-true_s0/report_in.json`.
+
+The development chunks hold 3,825 questions. A question's flag is the mean over the three `true` seeds. The old-pack column is 11.3's `true`.
+
+| set | `u7n` ALL@2500 | old packs (11.3) | clean `true` ALL@2500 | `true` - `u7n` | `shuf` - `true` | ALL@10000 | PR@5 | PR@20 | against LRN1 MLP / GNN of record |
+|---|---:|---:|---:|---|---|---:|---:|---:|---|
+| 2Wiki | 97.66 | 97.66 | 99.22 | +1.56 [+0.52, +2.86] LEVEL | -83.85 BELOW | 99.48 | 80.56 | 94.21 | LEVEL / LEVEL |
+| HotpotQA | 98.96 | 99.65 | 99.74 | +0.78 [+0.00, +1.82] LEVEL | -43.49 BELOW | 99.74 | 86.33 | 93.53 | LEVEL / LEVEL |
+| MetaQA | 95.57 | 96.09 | 96.18 | +0.61 [-1.30, +2.52] LEVEL | -51.39 BELOW | 97.05 | 67.88 | 81.35 | LEVEL / +8.16 ABOVE |
+| MultiHop-RAG | 100.00 | 100.00 | 100.00 | +0.00 LEVEL (no room) | +0.00 LEVEL | 100.00 | 61.39 | 93.34 | LEVEL / LEVEL |
+| MuSiQue | 83.07 | 87.50 | 89.93 | +6.86 [+4.08, +9.81] ABOVE | -89.93 BELOW | 93.40 | 45.37 | 63.43 | LEVEL / +3.56 ABOVE |
+| SQuAD | 99.48 | 99.91 | 99.74 | +0.26 [+0.00, +0.78] LEVEL (no room) | -80.47 BELOW | 99.74 | 82.73 | 90.62 | LEVEL / LEVEL |
+| WebQSP | 97.40 | 96.79 | 97.57 | +0.17 [-0.95, +1.30] LEVEL | -43.40 BELOW | 97.66 | 63.45 | 82.26 | LEVEL / LEVEL |
+| Prime | 94.58 | 95.84 | 96.03 | +1.45 [-0.54, +3.52] LEVEL | -76.51 BELOW | 97.56 | 42.15 | 65.01 | LEVEL / LEVEL |
+| MAG | 96.35 | 97.74 | 98.18 | +1.82 [+0.52, +3.39] LEVEL | -96.88 BELOW | 98.70 | 59.16 | 80.22 | LEVEL / LEVEL |
+| Amazon | 85.68 | 92.53 | 92.01 | +6.34 [+3.91, +9.20] ABOVE | -92.01 BELOW | 96.09 | 37.98 | 59.66 | LEVEL / LEVEL |
+| **macro** | **94.87** | **96.37** | **96.86** | **+1.98 [+1.44, +2.50] ABOVE** | -65.79 BELOW | 97.94 | 62.70 | 80.36 | |
+
+**Seeds** (macro ALL@2500): s0 96.91, s1 96.75, s2 96.91. `shuf` s0 31.07.
+
+**Carry (6.3): version 3 on the clean packs CARRIES on fold `in`.**
+- (a) The macro is +1.98, at least +1.0: yes. The macro's own call is ABOVE (lower end +1.44). The old packs' call was LEVEL.
+- (b) No set is below `u7n` at the seed mean. Of the sets with room, the lowest is WebQSP at +0.17 (old packs -0.61): yes.
+- (c) `shuf` is BELOW `true` on all eight sets with room: yes. MultiHop-RAG and SQuAD have no room.
+
+**Against the old packs** (point differences of the seed means):
+- MuSiQue +2.43, WebQSP +0.78, 2Wiki +1.56, MAG +0.44, Prime +0.19, HotpotQA +0.09 and MetaQA +0.09 are higher.
+- Amazon -0.52 and SQuAD -0.17 are lower. SQuAD has no room.
+- The macro is +0.49 higher. PR@5 is +0.56 and PR@20 +0.22.
+
+**What this does and does not show.**
+- Same questions as the choices:
+  - WALK3 (11.1) was chosen on these same development-chunk questions.
+  - The mention cap's reach measurement (section 12) also read development questions.
+  - Both choices used coverage only; no ranker was fitted under them.
+- What the seed spread measures: the three seeds share one walker and one set of dumps, so the spread (0.16) is the ranker's alone.
+- Unread so far:
+  - The held-out chunks and whole splits are not read. A read there is the next record for this line.
+  - The retroactive train/eval leak audit (`outputs/lrn2_trial/one/leak.py`, 4 Dec) of what the walker and ranker trained on is not yet read.
+- The top of the order is still weak against published systems: PR@5 Prime 42.2, Amazon 38.0, MuSiQue 45.4. The loss ledger (`outputs/lrn2_trial/ledger/v2/report.md`, trial) places 86 to 98% of the lost points on 8 of 10 sets in the order, not the pool.
+- This line replaces the old-pack line (11.3) as the walker and ranker of record on fold `in`. Nothing else is adopted.
